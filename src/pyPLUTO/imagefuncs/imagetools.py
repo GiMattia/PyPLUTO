@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import importlib
 import inspect
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Unpack
 
@@ -36,6 +36,26 @@ CMAP_PROVIDERS: dict[str, str] = {
     "cblind": "",
     "pastamarkers": "salsa",
     "seaborn": "cm",
+}
+
+# Each color scale: the matplotlib norm that draws it, and the parameter of
+# the norm that tresh sets, None when it has none
+CSCALES: dict[str, tuple[Callable[..., Normalize], str | None]] = {
+    "linear": (mcol.Normalize, None),
+    "log": (mcol.LogNorm, None),
+    "symlog": (mcol.SymLogNorm, "linthresh"),
+    "twoslope": (mcol.TwoSlopeNorm, "vcenter"),
+    "power": (mcol.PowerNorm, "gamma"),
+    "asinh": (mcol.AsinhNorm, "linear_width"),
+}
+
+# The other names set_cscale accepts, and the scale each one is: "norm" and
+# None are what the managers pass when the user set nothing
+CSCALE_ALIASES: dict[str | None, str] = {
+    "lin": "linear",
+    "norm": "linear",
+    None: "linear",
+    "2slope": "twoslope",
 }
 
 # The keywords that lay out a grid of axes: given to a drawing method without
@@ -490,69 +510,52 @@ class ImageToolsManager(ImageMixin):
         vmax: float,
         tresh: float,
     ) -> Normalize:
-        """Set the color scale and limits of a pcolormesh given the scale.
+        """Build the norm of a color scale, from vmin to vmax.
+
+        The norm comes from CSCALES, with tresh on the parameter of the scale
+        where it has one. A name of CSCALE_ALIASES is read as its scale; any
+        other name warns and gives the linear scale.
 
         Parameters
         ----------
-        - cscale : {'linear'/'lin'/'norm','log','symlog','twoslope'/'2slope',
-          'power','asinh'}, default 'linear'
-            Sets the colorbar scale. Default is the linear ('norm') scale.
-            Any other name warns and falls back to the linear scale.
+        - cscale (not optional): str
+            The color scale: 'linear', 'log', 'symlog', 'twoslope', 'power'
+            or 'asinh', or one of their other names ('lin', 'norm', '2slope').
         - tresh (not optional): float
-            Sets the threshold for the colormap. If not defined, the threshold
-            will be set to 1% of the maximum absolute value of the variable.
-            The default cases are the following:
-            - twoslope colorscale: sets the limit between the two linear
-            regimes.
-            - symlog: sets the limit between the logaitrhmic and the linear
-            regime.
+            The parameter of the scale, where it has one: the end of the
+            linear range of symlog, the center of twoslope, the exponent of
+            power and the width of the linear range of asinh.
         - vmax (not optional): float
-            The maximum value of the variable to be computed / plotted.
+            The top of the color scale.
         - vmin (not optional): float
-            The minimum value of the variable to be computed / plotted.
+            The bottom of the color scale.
 
         Returns
         -------
         - Normalize
+            The norm of the scale.
 
         Examples
         --------
-        - Example #1: set a linear colormap between 0 and 1
+        - Example #1: a linear scale between 0 and 1
 
-            >>> _set_cscale("linear", 0.0, 1.0)
+            >>> self.set_cscale("linear", 0.0, 1.0, 0.01)
 
-        - Example #2: set a logarithmic colormap between 0.1 and 1
+        - Example #2: a twoslope scale between -1 and 1, centered at 0.1
 
-            >>> _set_cscale("log", 0.1, 1.0)
-
-        - Example #3: set a twoslope colormap between -1 and 1 with threshold
-            0.1
-
-            >>> _set_cscale("twoslope", -1.0, 1.0, 0.1)
+            >>> self.set_cscale("twoslope", -1.0, 1.0, 0.1)
 
         """
-        norm: Normalize
+        name = CSCALE_ALIASES.get(cscale, cscale)
+        if name not in CSCALES:
+            warn = f"Colorscale '{cscale}' not found. Defaulting to 'linear'."
+            PPWarn.warn(warn, PyPLUTOOptionWarning)
+            name = "linear"
 
-        if cscale == "log":
-            norm = mcol.LogNorm(vmin=vmin, vmax=vmax)
-        elif cscale == "symlog":
-            norm = mcol.SymLogNorm(tresh, vmin=vmin, vmax=vmax)
-        elif cscale in ("twoslope", "2slope"):
-            norm = mcol.TwoSlopeNorm(vmin=vmin, vmax=vmax, vcenter=tresh)
-        elif cscale == "power":
-            norm = mcol.PowerNorm(gamma=tresh, vmin=vmin, vmax=vmax)
-        elif cscale == "asinh":
-            norm = mcol.AsinhNorm(tresh, vmin, vmax)
-        else:
-            # "norm" is the name the managers pass when the user set nothing.
-            if cscale not in ("linear", "lin", "norm", None):
-                warn = (
-                    f"Colorscale '{cscale}' not found. Defaulting to 'linear'."
-                )
-                PPWarn.warn(warn, PyPLUTOOptionWarning)
-            norm = mcol.Normalize(vmin=vmin, vmax=vmax)
-
-        return norm
+        # The parameter of the norm, under its own name, when it has one
+        norm, param = CSCALES[name]
+        extra = {} if param is None else {param: tresh}
+        return norm(vmin=vmin, vmax=vmax, **extra)
 
     def find_cmap(
         self,

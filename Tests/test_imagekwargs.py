@@ -165,15 +165,15 @@ def test_no_conflicting_key_types(name: str) -> None:
 
 
 def test_the_same_type_in_two_tables_is_not_a_conflict() -> None:
-    """Compare `left`, declared as a float in two tables.
+    """Compare `alpha`, declared as a float in two tables.
 
     The guard above compares what each table writes, so the same type
     declared twice is one type. Compared as annotation objects, the two
     would differ on Python 3.14 -- each remembers its own table -- and the
     guard would report a conflict wherever two tables agree.
     """
-    first = kwargs_mod.CreateAxesKwargs.__annotations__["left"]
-    second = kwargs_mod.SetLocKwargs.__annotations__["left"]
+    first = kwargs_mod.PlotKwargs.__annotations__["alpha"]
+    second = kwargs_mod.ColorScaleKwargs.__annotations__["alpha"]
 
     assert _spelling(first) == _spelling(second) == "float"
 
@@ -330,6 +330,36 @@ def test_a_single_string_of_tick_labels_is_declared(
     assert str in get_args(declared)
 
 
+# The keywords that only lay out axes, which zoom never does
+LAYOUT_ONLY = {
+    "figsize",
+    "hratio",
+    "hspace",
+    "ncol",
+    "nrow",
+    "suptitle",
+    "wratio",
+    "wspace",
+}
+# The keywords zoom adds to those of display
+ZOOM_OWN = {"height", "pos", "var", "width", "zoomcolor", "zoomlines"}
+
+
+def test_zoom_takes_the_keywords_of_display_but_the_layout() -> None:
+    """Compare the table of zoom with the table of display.
+
+    zoom forwards its keywords to display, set_axis and colorbar, but
+    lays out no axes, so it takes every keyword of display, with the same
+    type, except those that lay out axes, plus its own. A layout keyword
+    means it is declared again and reaches nothing; a missing or retyped
+    one means the two tables drifted apart.
+    """
+    display = get_type_hints(kwargs_mod.DisplayKwargs)
+    zoom = get_type_hints(kwargs_mod.ZoomKwargs)
+    expected = {k: v for k, v in display.items() if k not in LAYOUT_ONLY}
+    assert {k: v for k, v in zoom.items() if k not in ZOOM_OWN} == expected
+
+
 @pytest.mark.parametrize("method", sorted(DOCUMENTED_KWARGS))
 def test_declared_keywords_are_documented(method: str) -> None:
     """Check one written-up method still documents every keyword it declares.
@@ -393,11 +423,10 @@ def test_method_without_kwargs(method: str) -> None:
 def test_non_facade_kwargs_typeddict(name: str, where: str) -> None:
     """Resolve a table's declared home and check it is unpacked there.
 
-    Two tables belong to no facade method: FigureKwargs to the constructor
-    and SetLocKwargs to a manager method Image never exposes. Rather than
-    excuse them from the reachability test below, they are pinned here by
-    name and place, and resolved from the "module:Class.method" string in the
-    helper so a rename is caught.
+    One table belongs to no facade method: FigureKwargs, to the constructor.
+    Rather than excuse it from the reachability test below, it is pinned here
+    by name and place, and resolved from the "module:Class.method" string in
+    the helper so a rename is caught.
     """
     module_name, _, path = where.partition(":")
     target: object = import_module(module_name)

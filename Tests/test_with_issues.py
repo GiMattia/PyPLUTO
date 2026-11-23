@@ -215,6 +215,37 @@ def test_fourier_without_dx(data_dir: Path) -> None:
     assert data.fourier(data.rho) is not None
 
 
+# ---- imagefuncs/display.py ----
+@pytest.mark.xfail(
+    strict=True,
+    reason="without tresh, twoslope and power get 1% of the largest limit",
+)
+@pytest.mark.parametrize(
+    ("cscale", "offset", "parameter", "expected"),
+    [("twoslope", 0.0, "vcenter", 0.0), ("power", 1.5, "gamma", 1.0)],
+    ids=["twoslope", "power"],
+)
+def test_without_tresh_a_scale_takes_its_neutral_parameter(
+    cscale: str, offset: float, parameter: str, expected: float
+) -> None:
+    """Display with twoslope or power without tresh, and read the norm.
+
+    tresh is the center of twoslope and the exponent of power. When it is
+    not given it is 1% of the largest limit, as for symlog: a center of
+    0.01 instead of 0 on a field from -1 to 1, and an exponent of 0.025 on
+    one from 0.5 to 2.5, which paints nearly the whole field in the top
+    color. The center should be 0 and the exponent 1, a linear drawing.
+    """
+    grid = np.linspace(-1.0, 1.0, 20)
+    image = pp.Image(text=False)
+
+    mesh = image.display(
+        np.outer(grid, grid) + offset, x1=grid, x2=grid, cscale=cscale
+    )
+
+    assert getattr(mesh.norm, parameter) == pytest.approx(expected)
+
+
 # ---- imagefuncs/interactive.py ----
 @pytest.mark.xfail(
     strict=True, reason="the documented lint keyword is read nowhere"

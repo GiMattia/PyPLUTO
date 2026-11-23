@@ -1,0 +1,159 @@
+
+
+.. _sphx_glr_gallery_zoom:
+
+Zooms
+-----
+
+An inset that shows a region of an axis closer: where it goes, what it
+copies, and how its map is restyled or replaced.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="zoom places an inset in the axis and copies the curve into it, seen closer: here a small wiggle the whole curve barely shows. The inset has no ticks unless asked for, as in the second panel.">
+
+.. only:: html
+
+  .. image:: /gallery/zoom/images/thumb/sphx_glr_a_curve_thumb.png
+    :alt:
+
+  :doc:`/gallery/zoom/a_curve`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Zoom into a curve</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="With var the inset draws another quantity in place of the map, on the grid of the map, and nothing else of the axis is copied. It takes its own colormap, scale and colorbar, on the side given with cpos: here the inset shows the product of x and y over the bowl.">
+
+.. only:: html
+
+  .. image:: /gallery/zoom/images/thumb/sphx_glr_another_quantity_thumb.png
+    :alt:
+
+  :doc:`/gallery/zoom/another_quantity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Another quantity in the inset</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The inset is placed in units of its axis. Without a position it starts at 0.6 in both directions and spans 0.15. left, bottom, width and height place it piece by piece, pos gives its four sides at once as [left, right, bottom, top], and an end given alone, here top, moves the start and keeps the size.">
+
+.. only:: html
+
+  .. image:: /gallery/zoom/images/thumb/sphx_glr_placing_the_inset_thumb.png
+    :alt:
+
+  :doc:`/gallery/zoom/placing_the_inset`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Where the inset goes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The copied map keeps the colormap and the scale of the original unless told otherwise. cmap, cscale, vmin and vmax restyle the copy alone: here a logarithmic scale brings out the bottom of the bowl, while the parent keeps its own look. The colorbar of each inset, given with cpos, shows the scale of its copy.">
+
+.. only:: html
+
+  .. image:: /gallery/zoom/images/thumb/sphx_glr_restyling_the_map_thumb.png
+    :alt:
+
+  :doc:`/gallery/zoom/restyling_the_map`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Restyling the zoomed map</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The axis zoomed into stays the last considered axis, so a second zoom without ax zooms into it again, not into the first inset. Each inset is an axis of the image, numbered after the axes before it, so it can be drawn on afterwards: here a dashed line at the top of the wave, in the first inset.">
+
+.. only:: html
+
+  .. image:: /gallery/zoom/images/thumb/sphx_glr_two_zooms_thumb.png
+    :alt:
+
+  :doc:`/gallery/zoom/two_zooms`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Two zooms of one axis</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Without var the inset copies everything drawn on its axis, in the order it was drawn: here a map, its contour lines and a curve on top.">
+
+.. only:: html
+
+  .. image:: /gallery/zoom/images/thumb/sphx_glr_what_is_copied_thumb.png
+    :alt:
+
+  :doc:`/gallery/zoom/what_is_copied`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What the inset shows</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The region the inset shows is marked on its axis and joined to the inset by two lines. zoomcolor colors the mark, the lines and the frame of the inset; zoomlines=False leaves the mark and the lines out.">
+
+.. only:: html
+
+  .. image:: /gallery/zoom/images/thumb/sphx_glr_zoom_lines_thumb.png
+    :alt:
+
+  :doc:`/gallery/zoom/zoom_lines`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The zoom lines</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/zoom/a_curve
+   /gallery/zoom/another_quantity
+   /gallery/zoom/placing_the_inset
+   /gallery/zoom/restyling_the_map
+   /gallery/zoom/two_zooms
+   /gallery/zoom/what_is_copied
+   /gallery/zoom/zoom_lines
+

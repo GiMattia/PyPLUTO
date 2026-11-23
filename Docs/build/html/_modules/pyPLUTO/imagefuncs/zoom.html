@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyPLUTO.imagefuncs.zoom &#8212; PyPLUTO 1.3 documentation</title>
+    <title>pyPLUTO.imagefuncs.zoom &#8212; PyPLUTO</title>
   
   
   
@@ -25,21 +25,21 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=6bda2a82" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=495685db" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
     <script src="../../../_static/documentation_options.js?v=c55cb9cb"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -100,12 +100,12 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
   
-  <div class="col-lg-3 navbar-header-items__start">
+  <div class=" navbar-header-items__start">
     
       <div class="navbar-item">
 
@@ -120,13 +120,13 @@
   
   
   
-    <p class="title logo__title">PyPLUTO 1.3 documentation</p>
+    <p class="title logo__title">PyPLUTO</p>
   
 </a></div>
     
   </div>
   
-  <div class="col-lg-9 navbar-header-items">
+  <div class=" navbar-header-items">
     
     <div class="me-auto navbar-header-items__center">
       
@@ -143,21 +143,21 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../loadclass.html">
-    Loading
+    Load
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../toolsmethods.html">
-    Manipulating
+    Tools
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../imageclass.html">
-    Plotting
+    Plot
   </a>
 </li>
 
@@ -168,44 +168,27 @@
   </a>
 </li>
 
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../gallery/index.html">
-    Gallery
-  </a>
-</li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../examples.html">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples.html">
     Examples
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../faq.html">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../faq.html">
     FAQs
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../contributing.html">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../contributing.html">
     Contribute
   </a>
 </li>
 
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -214,45 +197,47 @@
     
     <div class="navbar-header-items__end">
       
-        <div class="navbar-item navbar-persistent--container">
-          
-
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-        </div>
       
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
       
         <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/GiMattia/PyPLUTO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
       
     </div>
     
   </div>
   
-  
-    <div class="navbar-persistent--mobile">
-
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-    </div>
   
 
   
@@ -268,7 +253,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -293,21 +278,21 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../loadclass.html">
-    Loading
+    Load
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../toolsmethods.html">
-    Manipulating
+    Tools
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../imageclass.html">
-    Plotting
+    Plot
   </a>
 </li>
 
@@ -315,13 +300,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../gui.html">
     GUI
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../gallery/index.html">
-    Gallery
   </a>
 </li>
 
@@ -358,18 +336,39 @@
         
           <div class="navbar-item">
 
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/GiMattia/PyPLUTO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
         
       </div>
     
@@ -407,7 +406,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -435,32 +434,36 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Unpack</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Unpack</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.artist</span><span class="w"> </span><span class="kn">import</span> <span class="n">Artist</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.axes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Axes</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.collections</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">Collection</span><span class="p">,</span>
     <span class="n">LineCollection</span><span class="p">,</span>
     <span class="n">PathCollection</span><span class="p">,</span>
     <span class="n">QuadMesh</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.contour</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContourSet</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">Line2D</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagefuncs.colorbar</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorbarManager</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagefuncs.create_axes</span><span class="w"> </span><span class="kn">import</span> <span class="n">CreateAxesManager</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagefuncs.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">DisplayManager</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagefuncs.imagetools</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImageToolsManager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagefuncs.imagetools</span><span class="w"> </span><span class="kn">import</span> <span class="n">CSCALES</span><span class="p">,</span> <span class="n">ImageToolsManager</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagefuncs.range</span><span class="w"> </span><span class="kn">import</span> <span class="n">RangeManager</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagefuncs.set_axis</span><span class="w"> </span><span class="kn">import</span> <span class="n">AxisManager</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagekwargs</span><span class="w"> </span><span class="kn">import</span> <span class="n">SetLocKwargs</span><span class="p">,</span> <span class="n">ZoomKwargs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagekwargs</span><span class="w"> </span><span class="kn">import</span> <span class="n">ZoomKwargs</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagemixin</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImageMixin</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagestate</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImageState</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.utils.inspector</span><span class="w"> </span><span class="kn">import</span> <span class="n">track_kwargs</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.utils.pperrors</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyPLUTODataError</span><span class="p">,</span> <span class="n">PyPLUTOInternalError</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.utils.ppwarnings</span><span class="w"> </span><span class="kn">import</span> <span class="n">PPWarn</span><span class="p">,</span> <span class="n">PyPLUTOConflictWarning</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.utils.pperrors</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyPLUTODataError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.utils.ppwarnings</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">PPWarn</span><span class="p">,</span>
+    <span class="n">PyPLUTOBehaviorWarning</span><span class="p">,</span>
+    <span class="n">PyPLUTOConflictWarning</span><span class="p">,</span>
+<span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ZoomManager</span><span class="p">(</span><span class="n">ImageMixin</span><span class="p">):</span>
@@ -495,11 +498,11 @@
 <span class="sd">        The inset is an axis inside the parent, filled with what the parent</span>
 <span class="sd">        shows, seen closer: every line and collection -- maps, curves, points,</span>
 <span class="sd">        contour lines, streamlines, grids -- is copied, in the order it was</span>
-<span class="sd">        drawn, and the region it shows is marked on the parent. With var, a</span>
-<span class="sd">        different 2D quantity is drawn in place of the map, on the same grid,</span>
-<span class="sd">        with a colormap, a scale and a colorbar of its own; what was drawn</span>
-<span class="sd">        over the map is still copied on top. Texts, legends and the arrows of</span>
-<span class="sd">        streamlines are not copied.</span>
+<span class="sd">        drawn, and the region it shows is marked on the parent. Texts, legends</span>
+<span class="sd">        and the arrows of streamlines are not copied. With var, only var is</span>
+<span class="sd">        drawn, a 2D quantity on the grid of the map, with a colormap, a scale</span>
+<span class="sd">        and a colorbar of its own; anything else can be drawn on the returned</span>
+<span class="sd">        inset afterwards.</span>
 
 <span class="sd">        The inset is placed in units of its parent: by pos, or by a start and</span>
 <span class="sd">        a size in each direction, from 0.6 and spanning 0.15 unless told</span>
@@ -535,19 +538,20 @@
 <span class="sd">            Sets the label of the colorbar.</span>
 <span class="sd">        - cmap: str, default the map's</span>
 <span class="sd">            The colormap of the map in the inset: it restyles the copy, or is</span>
-<span class="sd">            the colormap of var. Some useful colormaps are: plasma, magma,</span>
-<span class="sd">            seismic. Please avoid colormaps like jet or rainbow, which are not</span>
-<span class="sd">            perceptively uniform and not suited for people with vision</span>
-<span class="sd">            deficiencies.</span>
+<span class="sd">            the colormap of var. With var, the default is 'plasma'. Some</span>
+<span class="sd">            useful colormaps are: plasma, magma, seismic. Please avoid</span>
+<span class="sd">            colormaps like jet or rainbow, which are not perceptively uniform</span>
+<span class="sd">            and not suited for people with vision deficiencies.</span>
 <span class="sd">        - cpad: float, default 0.07</span>
 <span class="sd">            The space between the inset and its colorbar, in inches.</span>
 <span class="sd">        - cpos: {'top','bottom','left','right'}, default None</span>
-<span class="sd">            Gives the map of the inset a colorbar on that side. If not</span>
-<span class="sd">            defined, no colorbar is shown. It switches the tight layout of</span>
-<span class="sd">            the figure off.</span>
-<span class="sd">        - cscale: {'linear','log','symlog','twoslope'}, default the map's</span>
-<span class="sd">            The color scale of the map in the inset: it restyles the copy, or</span>
-<span class="sd">            is the scale of var.</span>
+<span class="sd">            Gives the map of the inset a colorbar on that side, and switches</span>
+<span class="sd">            the tight layout of the figure off. If not defined, no colorbar is</span>
+<span class="sd">            shown; with no map to zoom, none is drawn, with a warning.</span>
+<span class="sd">        - cscale: str, default the map's</span>
+<span class="sd">            The color scale of the map in the inset: 'linear', 'log',</span>
+<span class="sd">            'symlog', 'twoslope', 'power' or 'asinh'. It restyles the copy,</span>
+<span class="sd">            or is the scale of var. With var, the default is 'linear'.</span>
 <span class="sd">        - cticks: {[float], None}, default None</span>
 <span class="sd">            If enabled (and different from None), sets manually the ticks on</span>
 <span class="sd">            the colorbar.</span>
@@ -559,10 +563,6 @@
 <span class="sd">        - extendrect: bool, default False</span>
 <span class="sd">            If True, the colorbar extensions are rectangular instead of</span>
 <span class="sd">            triangular.</span>
-<span class="sd">        - figsize: list[float], default varies</span>
-<span class="sd">            Sets the figure size. The default is [6*sqrt(ncol), 5*sqrt(nrow)],</span>
-<span class="sd">            computed from the number of rows and columns (or [8,5] for a single</span>
-<span class="sd">            plot).</span>
 <span class="sd">        - fillmap: bool, default True</span>
 <span class="sd">            For contour lines only: if True, the colorbar is continuous on</span>
 <span class="sd">            their color scale, as for a map; if False, it is matplotlib's own,</span>
@@ -574,13 +574,6 @@
 <span class="sd">            grids. If 'x' or 'y' it enables only the x- or y-axis grid.</span>
 <span class="sd">        - height: float, default 0.15</span>
 <span class="sd">            The height of the inset, in units of the parent axis.</span>
-<span class="sd">        - hratio: [float], default [1.0]</span>
-<span class="sd">            Ratio between the rows of the plot. The default is that every plot</span>
-<span class="sd">            row has the same height.</span>
-<span class="sd">        - hspace: [float], default []</span>
-<span class="sd">            The space between plot rows (in figure units). If not enough or too</span>
-<span class="sd">            many spaces are considered, the program will remove the excess and</span>
-<span class="sd">            fill the lacks with [0.1].</span>
 <span class="sd">        - labelsize: float, default fontsize</span>
 <span class="sd">            Sets the labels fontsize (which is the same for both labels). The</span>
 <span class="sd">            default value corresponds to the value of the keyword 'fontsize'.</span>
@@ -589,30 +582,26 @@
 <span class="sd">        - minorticks: str, default None</span>
 <span class="sd">            If not None enables the minor ticks on the plot (for both grid</span>
 <span class="sd">            axes).</span>
-<span class="sd">        - ncol: int, default 1</span>
-<span class="sd">            The number of columns of subplots.</span>
-<span class="sd">        - nrow: int, default 1</span>
-<span class="sd">            The number of rows of subplots.</span>
 <span class="sd">        - pos: [float,float,float,float], default None</span>
 <span class="sd">            The four sides of the inset, as [left, right, bottom, top], in</span>
 <span class="sd">            units of the parent axis. If missing, the inset is placed by left,</span>
 <span class="sd">            bottom, right, top, width and height.</span>
 <span class="sd">        - proj: str, default None</span>
-<span class="sd">            Custom projection for the plot (e.g. 3D). Recommended only if</span>
-<span class="sd">            needed. WARNING: pyPLUTO does not support 3D plotting for now, only</span>
-<span class="sd">            3D axes. The 3D plot feature will be available in future releases.</span>
+<span class="sd">            The projection of the inset (e.g. '3d', 'polar').</span>
 <span class="sd">        - right: float, default left + width</span>
 <span class="sd">            The right side of the inset, in units of the parent axis. It wins</span>
 <span class="sd">            over width: alone it moves left, and with a width as well left is</span>
 <span class="sd">            taken back from the two, with a warning.</span>
 <span class="sd">        - shading: {'flat', 'nearest', 'auto', 'gouraud'}, default 'auto'</span>
 <span class="sd">            With var only: the shading of var. A copied map keeps its own.</span>
-<span class="sd">            The shading between the grid points. If not defined, the shading</span>
-<span class="sd">            will be one between 'flat' and 'nearest' depending on the size of</span>
-<span class="sd">            the x, y and z arrays. The 'flat' shading works only if, given a</span>
-<span class="sd">            NxM z-array, the x- and y-arrays have sizes of, respectively, N+1</span>
-<span class="sd">            and M+1. All the other shadings require a N x-array and a M</span>
-<span class="sd">            y-array.</span>
+<span class="sd">            On the grid of the map, var takes the shading of the map: another</span>
+<span class="sd">            one given, except 'auto', is replaced, with a warning. With x1 and</span>
+<span class="sd">            x2, the shading between the grid points. If not defined, the</span>
+<span class="sd">            shading will be one between 'flat' and 'nearest' depending on the</span>
+<span class="sd">            size of the x, y and z arrays. The 'flat' shading works only if,</span>
+<span class="sd">            given a NxM z-array, the x- and y-arrays have sizes of,</span>
+<span class="sd">            respectively, N+1 and M+1. All the other shadings require a N</span>
+<span class="sd">            x-array and a M y-array.</span>
 <span class="sd">        - sharex: bool | int | 'all' | 'row' | 'col' | Axes, default None</span>
 <span class="sd">            Shares the x-axis: True or 'all' with the first axis (in</span>
 <span class="sd">            create_axes, the first of those it makes), an index with that</span>
@@ -625,8 +614,6 @@
 <span class="sd">            Shares the y-axis, as sharex does.</span>
 <span class="sd">        - shareyaxes: bool | int | 'all' | 'row' | 'col' | Axes, default None</span>
 <span class="sd">            Deprecated, use sharey.</span>
-<span class="sd">        - suptitle: str, default None</span>
-<span class="sd">            Creates a figure title over all the subplots.</span>
 <span class="sd">        - ticksdir: {'in', 'out'}, default 'in'</span>
 <span class="sd">            Sets the ticks direction. The default option is 'in'.</span>
 <span class="sd">        - tickssize: float | bool, default True</span>
@@ -650,24 +637,25 @@
 <span class="sd">            is taken back from the two, with a warning.</span>
 <span class="sd">        - transpose: True/False, default False</span>
 <span class="sd">            With var only: declares var as var[y, x] instead of var[x, y].</span>
-<span class="sd">        - tresh: float, default max(abs(vmin),vmax)*0.01</span>
-<span class="sd">            The threshold of a symlog or twoslope scale in the inset.</span>
+<span class="sd">        - tresh: float, default the map's</span>
+<span class="sd">            The parameter of the color scale in the inset: the linear range</span>
+<span class="sd">            of symlog, the center of twoslope, the exponent of power, the</span>
+<span class="sd">            linear width of asinh. A copy keeps the one of its map if the</span>
+<span class="sd">            scale stays the same; otherwise, and for var, it is</span>
+<span class="sd">            max(abs(vmin), vmax)*0.01.</span>
 <span class="sd">        - var: np.ndarray, default None</span>
-<span class="sd">            A 2D quantity, indexed as var[x, y], drawn in place of the map of</span>
-<span class="sd">            the parent, on its grid unless x1 and x2 are given.</span>
+<span class="sd">            A 2D quantity, indexed as var[x, y], drawn alone in the inset in</span>
+<span class="sd">            place of the map of the parent, on its grid unless x1 and x2 are</span>
+<span class="sd">            given. On the grid of the map, var must have a value for each</span>
+<span class="sd">            cell, or an error is raised.</span>
 <span class="sd">        - vmax: float, default the map's</span>
-<span class="sd">            The top of the color scale in the inset.</span>
+<span class="sd">            The top of the color scale in the inset. With var, the default is</span>
+<span class="sd">            the maximum of var.</span>
 <span class="sd">        - vmin: float, default the map's</span>
-<span class="sd">            The bottom of the color scale in the inset.</span>
+<span class="sd">            The bottom of the color scale in the inset. With var, the default</span>
+<span class="sd">            is the minimum of var.</span>
 <span class="sd">        - width: float, default 0.15</span>
 <span class="sd">            The width of the inset, in units of the parent axis.</span>
-<span class="sd">        - wratio: [float], default [1.0]</span>
-<span class="sd">            Ratio between the columns of the plot. The default is that every</span>
-<span class="sd">            plot column has the same width.</span>
-<span class="sd">        - wspace: [float], default []</span>
-<span class="sd">            The space between plot columns (in figure units). If not enough or</span>
-<span class="sd">            too many spaces are considered, the program will remove the excess</span>
-<span class="sd">            and fill the lacks with [0.1].</span>
 <span class="sd">        - x1: np.ndarray, default the grid of the map</span>
 <span class="sd">            With var only, and together with x2: the x-coordinates of var.</span>
 <span class="sd">        - x2: np.ndarray, default the grid of the map</span>
@@ -685,7 +673,7 @@
 <span class="sd">            If enabled (and different from True), sets manually ticks on the</span>
 <span class="sd">            x-axis. In order to completely remove the ticks the keyword should</span>
 <span class="sd">            be used with None.</span>
-<span class="sd">        - xtickslabels: str | list[str] | list[float] | None | bool, default True</span>
+<span class="sd">        - xtickslabels: str | list[str | float] | None | bool, default True</span>
 <span class="sd">            If enabled (and different from True), sets manually the ticks</span>
 <span class="sd">            labels on the x-axis. In order to completely remove the ticks the</span>
 <span class="sd">            keyword should be used with None. Note that fixed tickslabels</span>
@@ -707,7 +695,7 @@
 <span class="sd">            If enabled (and different from True), sets manually ticks on the</span>
 <span class="sd">            y-axis. In order to completely remove the ticks the keyword should</span>
 <span class="sd">            be used with None.</span>
-<span class="sd">        - ytickslabels: str | list[str] | list[float] | None | bool, default True</span>
+<span class="sd">        - ytickslabels: str | list[str | float] | None | bool, default True</span>
 <span class="sd">            If enabled (and different from True), sets manually the ticks</span>
 <span class="sd">            labels on the y-axis. In order to completely remove the ticks the</span>
 <span class="sd">            keyword should be used with None. Note that fixed tickslabels</span>
@@ -717,7 +705,8 @@
 <span class="sd">        - ytresh: float</span>
 <span class="sd">            The threshold parameter for the y-axis symlog/asinh scale.</span>
 <span class="sd">        - zoomcolor: str, default 'k'</span>
-<span class="sd">            Sets the color of the inset zoom lines.</span>
+<span class="sd">            The color of the zoom lines and, when given, of the frame of the</span>
+<span class="sd">            inset.</span>
 <span class="sd">        - zoomlines: bool, default True</span>
 <span class="sd">            Keyword in order to add/remove the inset zoom lines. The default</span>
 <span class="sd">            option is True.</span>
@@ -757,59 +746,84 @@
 <span class="sd">            &gt;&gt;&gt; I.zoom(var=var2, xrange=[1, 10], yrange=[10, 20])</span>
 
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">fig</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">PyPLUTOInternalError</span><span class="p">(</span><span class="s2">"No figure is present."</span><span class="p">)</span>
-
-        <span class="c1"># The colorbar of an inset is an axis tight_layout cannot handle, so</span>
-        <span class="c1"># it would warn on every later layout: switched off for the figure,</span>
-        <span class="c1"># but only then, since an inset alone lays out fine</span>
-        <span class="k">if</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cpos"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">tight</span> <span class="o">=</span> <span class="kc">False</span>
-
         <span class="c1"># Find the axis to zoom into: its keywords are not passed, since left,</span>
         <span class="c1"># right, top and bottom place the inset and must not lay out new axes</span>
         <span class="n">ax</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ImageToolsManager</span><span class="o">.</span><span class="n">assign_ax</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">_check</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-        <span class="c1"># Sets position of the zoom</span>
-        <span class="k">if</span> <span class="n">pos</span> <span class="o">:=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pos"</span><span class="p">):</span>
-            <span class="n">axins</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">place_inset_pos</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">pos</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">axins</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">place_inset_loc</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">_check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="n">kwargs</span><span class="p">[</span><span class="s2">"fontsize"</span><span class="p">]</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fontsize"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">fontsize</span><span class="p">)</span>
-        <span class="n">kwargs</span><span class="p">[</span><span class="s2">"titlesize"</span><span class="p">]</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"titlesize"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">fontsize</span><span class="p">)</span>
+        <span class="c1"># Where the inset goes, in units of the parent, and its projection</span>
+        <span class="n">bounds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inset_bounds</span><span class="p">(</span>
+            <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pos"</span><span class="p">),</span>
+            <span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"left"</span><span class="p">),</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">),</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"right"</span><span class="p">)),</span>
+            <span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"bottom"</span><span class="p">),</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"height"</span><span class="p">),</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"top"</span><span class="p">)),</span>
+        <span class="p">)</span>
+        <span class="n">axins</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">inset_axes</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"proj"</span><span class="p">))</span>
+        <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"fontsize"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">fontsize</span><span class="p">)</span>
+        <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"titlesize"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">fontsize</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">axins</span><span class="p">)</span>
+        <span class="c1"># The inset is numbered before it joins the axes, as in create_axes</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">CreateAxesManager</span><span class="o">.</span><span class="n">add_ax</span><span class="p">(</span><span class="n">axins</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">ax</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">axins</span><span class="p">)</span>
 
-        <span class="c1"># Set ticks (None is the default value)</span>
-        <span class="k">if</span> <span class="s2">"xticks"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-            <span class="n">kwargs</span><span class="p">[</span><span class="s2">"xticks"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">if</span> <span class="s2">"yticks"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-            <span class="n">kwargs</span><span class="p">[</span><span class="s2">"yticks"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="c1"># An inset has no ticks unless asked for</span>
+        <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"xticks"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"yticks"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">AxisManager</span><span class="o">.</span><span class="n">set_axis</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axins</span><span class="p">,</span> <span class="n">_check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">ImageToolsManager</span><span class="o">.</span><span class="n">hide_text</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">axins</span><span class="p">),</span> <span class="n">axins</span><span class="o">.</span><span class="n">texts</span>
         <span class="p">)</span>
 
-        <span class="c1"># The inset shows what the parent shows, or var in place of its map</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">zoomcopy</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">axins</span><span class="p">,</span> <span class="n">_check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="c1"># The inset shows var in place of the map, or a copy of the parent</span>
+        <span class="k">if</span> <span class="s2">"var"</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="s2">"var"</span><span class="p">],</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">"x1"</span><span class="p">],</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">"x2"</span><span class="p">],</span> <span class="n">shading</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">zoomgrid</span><span class="p">(</span>
+                <span class="n">ax</span><span class="p">,</span>
+                <span class="n">kwargs</span><span class="p">[</span><span class="s2">"var"</span><span class="p">],</span>
+                <span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"x1"</span><span class="p">),</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"x2"</span><span class="p">)),</span>
+                <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"transpose"</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="s2">"shading"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">zoomshading</span><span class="p">(</span><span class="n">shading</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"shading"</span><span class="p">))</span>
+            <span class="c1"># The bar of an inset breaks tight_layout, now and later</span>
+            <span class="k">if</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cpos"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">tight</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">DisplayManager</span><span class="o">.</span><span class="n">display</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axins</span><span class="p">,</span> <span class="n">_check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">meshes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">zoomcopy</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">axins</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
-        <span class="c1"># The copies are made after set_axis, so they take the inset's</span>
-        <span class="c1"># axalpha now</span>
+            <span class="c1"># The map keywords restyle the copied maps</span>
+            <span class="n">cmap</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ImageToolsManager</span><span class="o">.</span><span class="n">find_cmap</span><span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cmap"</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">cmap</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">mesh</span> <span class="ow">in</span> <span class="n">meshes</span><span class="p">:</span>
+                    <span class="n">mesh</span><span class="o">.</span><span class="n">set_cmap</span><span class="p">(</span><span class="n">cmap</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">&amp;</span> <span class="p">{</span><span class="s2">"cscale"</span><span class="p">,</span> <span class="s2">"vmin"</span><span class="p">,</span> <span class="s2">"vmax"</span><span class="p">,</span> <span class="s2">"tresh"</span><span class="p">}:</span>
+                <span class="k">for</span> <span class="n">mesh</span> <span class="ow">in</span> <span class="n">meshes</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">rescale</span><span class="p">(</span>
+                        <span class="n">mesh</span><span class="p">,</span>
+                        <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cscale"</span><span class="p">),</span>
+                        <span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"vmin"</span><span class="p">),</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"vmax"</span><span class="p">)),</span>
+                        <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"tresh"</span><span class="p">),</span>
+                    <span class="p">)</span>
+            <span class="k">if</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cpos"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">meshes</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">tight</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ColorbarManager</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">meshes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">_check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cpos"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">warn</span> <span class="o">=</span> <span class="s2">"The axis has no map to zoom: no colorbar is drawn."</span>
+                <span class="n">PPWarn</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">warn</span><span class="p">,</span> <span class="n">PyPLUTOBehaviorWarning</span><span class="p">)</span>
+
+        <span class="c1"># The inset shows the window of the parent unless one is given, and</span>
+        <span class="c1"># the copies, made after set_axis, take the inset's axalpha now</span>
         <span class="n">nins</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">axins</span><span class="p">)</span>
+        <span class="n">fix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">RangeManager</span><span class="o">.</span><span class="n">fixrange</span>
+        <span class="k">if</span> <span class="s2">"xrange"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">RangeManager</span><span class="o">.</span><span class="n">set_xrange</span><span class="p">(</span><span class="n">axins</span><span class="p">,</span> <span class="n">nins</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">get_xlim</span><span class="p">()),</span> <span class="n">fix</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"yrange"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">RangeManager</span><span class="o">.</span><span class="n">set_yrange</span><span class="p">(</span><span class="n">axins</span><span class="p">,</span> <span class="n">nins</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">()),</span> <span class="n">fix</span><span class="p">)</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">axalpha</span> <span class="o">:=</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">axalpha</span><span class="p">[</span><span class="n">nins</span><span class="p">])</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">AxisManager</span><span class="o">.</span><span class="n">set_axalpha</span><span class="p">(</span><span class="n">axins</span><span class="p">,</span> <span class="n">nins</span><span class="p">,</span> <span class="n">axalpha</span><span class="p">)</span>
 
-        <span class="c1"># Indicates the inset zoom</span>
-        <span class="n">zoomc</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"zoomcolor"</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"zoomlines"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">ax</span><span class="o">.</span><span class="n">indicate_inset_zoom</span><span class="p">(</span><span class="n">axins</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="n">zoomc</span><span class="p">)</span>
-
-        <span class="n">axins</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s2">"left"</span><span class="p">]</span><span class="o">.</span><span class="n">set_color</span><span class="p">(</span><span class="n">zoomc</span><span class="p">)</span>
-        <span class="n">axins</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s2">"bottom"</span><span class="p">]</span><span class="o">.</span><span class="n">set_color</span><span class="p">(</span><span class="n">zoomc</span><span class="p">)</span>
-        <span class="n">axins</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s2">"right"</span><span class="p">]</span><span class="o">.</span><span class="n">set_color</span><span class="p">(</span><span class="n">zoomc</span><span class="p">)</span>
-        <span class="n">axins</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s2">"top"</span><span class="p">]</span><span class="o">.</span><span class="n">set_color</span><span class="p">(</span><span class="n">zoomc</span><span class="p">)</span>
+        <span class="c1"># The zoom lines on the parent, and the frame of the inset</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mark_inset</span><span class="p">(</span>
+            <span class="n">ax</span><span class="p">,</span> <span class="n">axins</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"zoomcolor"</span><span class="p">),</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"zoomlines"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+        <span class="p">)</span>
 
         <span class="c1"># An inset is a detail of its panel: the panel stays the last</span>
         <span class="c1"># considered axis</span>
@@ -818,26 +832,14 @@
         <span class="k">return</span> <span class="n">axins</span></div>
 
 
-    <span class="nd">@track_kwargs</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">zoomcopy</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span>
-        <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span>
-        <span class="n">axins</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span>
-        <span class="n">_check</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Unpack</span><span class="p">[</span><span class="n">ZoomKwargs</span><span class="p">],</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Fill the inset with what the parent axis shows.</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">axins</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">skip</span><span class="p">:</span> <span class="n">Artist</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">QuadMesh</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Copy every line and collection of the parent axis into the inset.</span>
 
-<span class="sd">        Every line and collection of the parent -- maps, curves, points,</span>
-<span class="sd">        contour lines, streamlines, grids -- is copied into the inset in the</span>
-<span class="sd">        order it was drawn, so the inset is exactly the parent, seen closer.</span>
-<span class="sd">        With var, another quantity is drawn in place of the map, on its</span>
-<span class="sd">        grid, and everything drawn over the map is still copied on top.</span>
-
-<span class="sd">        Without var, the map keywords restyle the copied maps: cmap changes</span>
-<span class="sd">        the colormap, and cscale, vmin, vmax and tresh rebuild the color</span>
-<span class="sd">        scale from the one the map had. The inset shows the same window as</span>
-<span class="sd">        the parent unless xrange or yrange are given.</span>
+<span class="sd">        Maps, curves, points, contour lines, streamlines and grids are copied,</span>
+<span class="sd">        so the inset is exactly the parent, seen closer. skip, when given, is</span>
+<span class="sd">        left out.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -845,82 +847,27 @@
 <span class="sd">            The parent axis, whose artists are copied.</span>
 <span class="sd">        - axins (not optional): Axes</span>
 <span class="sd">            The inset axis, which is filled.</span>
-<span class="sd">        - cmap: str, default the map's</span>
-<span class="sd">            Restyles the copied maps with this colormap.</span>
-<span class="sd">        - cpos: {'top','bottom','left','right'}, default None</span>
-<span class="sd">            Gives the inset map a colorbar on that side.</span>
-<span class="sd">        - cscale: {'linear','log','symlog','twoslope'}, default the map's</span>
-<span class="sd">            Restyles the copied maps with this color scale.</span>
-<span class="sd">        - tresh: float, default max(abs(vmin),vmax)*0.01</span>
-<span class="sd">            The threshold of a restyled symlog or twoslope scale.</span>
-<span class="sd">        - var: np.ndarray, default None</span>
-<span class="sd">            A 2D quantity drawn in place of the map of the parent.</span>
-<span class="sd">        - vmax: float, default the map's</span>
-<span class="sd">            The top of the color scale of the restyled maps.</span>
-<span class="sd">        - vmin: float, default the map's</span>
-<span class="sd">            The bottom of the color scale of the restyled maps.</span>
-<span class="sd">        - xrange: [float, float], default the parent's</span>
-<span class="sd">            The x-range of the inset.</span>
-<span class="sd">        - yrange: [float, float], default the parent's</span>
-<span class="sd">            The y-range of the inset.</span>
+<span class="sd">        - skip (not optional): Artist | None</span>
+<span class="sd">            The artist not to copy, or None to copy everything.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        - None</span>
+<span class="sd">        - list[QuadMesh]</span>
+<span class="sd">            The maps among the copies, for the map keywords to restyle.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        - Example #1: copy an axis into an inset of it</span>
 
-<span class="sd">            &gt;&gt;&gt; self.zoomcopy(ax, axins)</span>
+<span class="sd">            &gt;&gt;&gt; self.zoomcopy(ax, axins, None)</span>
 
 <span class="sd">        """</span>
-        <span class="n">maps</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">ax</span><span class="o">.</span><span class="n">collections</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">QuadMesh</span><span class="p">)]</span>
-        <span class="n">base</span> <span class="o">=</span> <span class="n">maps</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">maps</span> <span class="k">else</span> <span class="kc">None</span>
-
-        <span class="c1"># With var, another quantity takes the place of the map</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">swap</span> <span class="o">:=</span> <span class="s2">"var"</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">zoomdisplay</span><span class="p">(</span><span class="n">axins</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">_check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-
-        <span class="c1"># Every other line and collection, in the order they were drawn</span>
         <span class="n">copies</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="n">new</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">copyartist</span><span class="p">(</span><span class="n">artist</span><span class="p">,</span> <span class="n">axins</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">artist</span> <span class="ow">in</span> <span class="p">[</span><span class="o">*</span><span class="n">ax</span><span class="o">.</span><span class="n">collections</span><span class="p">,</span> <span class="o">*</span><span class="n">ax</span><span class="o">.</span><span class="n">lines</span><span class="p">]</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">swap</span> <span class="ow">and</span> <span class="n">artist</span> <span class="ow">is</span> <span class="n">base</span><span class="p">)</span>
-            <span class="ow">and</span> <span class="p">(</span><span class="n">new</span> <span class="o">:=</span> <span class="bp">self</span><span class="o">.</span><span class="n">copyartist</span><span class="p">(</span><span class="n">artist</span><span class="p">,</span> <span class="n">axins</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">artist</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">skip</span>
         <span class="p">]</span>
-        <span class="n">meshes</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">copies</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">QuadMesh</span><span class="p">)]</span>
-
-        <span class="c1"># Without var, the map keywords restyle the copied maps</span>
-        <span class="n">cmap</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ImageToolsManager</span><span class="o">.</span><span class="n">find_cmap</span><span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cmap"</span><span class="p">))</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">swap</span> <span class="ow">and</span> <span class="n">cmap</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">mesh</span> <span class="ow">in</span> <span class="n">meshes</span><span class="p">:</span>
-                <span class="n">mesh</span><span class="o">.</span><span class="n">set_cmap</span><span class="p">(</span><span class="n">cmap</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">swap</span> <span class="ow">and</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">&amp;</span> <span class="p">{</span><span class="s2">"cscale"</span><span class="p">,</span> <span class="s2">"vmin"</span><span class="p">,</span> <span class="s2">"vmax"</span><span class="p">,</span> <span class="s2">"tresh"</span><span class="p">}:</span>
-            <span class="k">for</span> <span class="n">mesh</span> <span class="ow">in</span> <span class="n">meshes</span><span class="p">:</span>
-                <span class="n">scale</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"LogNorm"</span><span class="p">:</span> <span class="s2">"log"</span><span class="p">,</span> <span class="s2">"SymLogNorm"</span><span class="p">:</span> <span class="s2">"symlog"</span><span class="p">}</span>
-                <span class="n">scale</span> <span class="o">|=</span> <span class="p">{</span><span class="s2">"TwoSlopeNorm"</span><span class="p">:</span> <span class="s2">"twoslope"</span><span class="p">}</span>
-                <span class="n">name</span> <span class="o">=</span> <span class="n">scale</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">norm</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"norm"</span><span class="p">)</span>
-                <span class="n">lims</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">get_clim</span><span class="p">()</span>
-                <span class="n">vmin</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"vmin"</span><span class="p">,</span> <span class="n">lims</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-                <span class="n">vmax</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"vmax"</span><span class="p">,</span> <span class="n">lims</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-                <span class="n">tresh</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"tresh"</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">vmin</span><span class="p">),</span> <span class="n">vmax</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.01</span><span class="p">)</span>
-                <span class="n">norm</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ImageToolsManager</span><span class="o">.</span><span class="n">set_cscale</span><span class="p">(</span>
-                    <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cscale"</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">,</span> <span class="n">tresh</span>
-                <span class="p">)</span>
-                <span class="n">mesh</span><span class="o">.</span><span class="n">set_norm</span><span class="p">(</span><span class="n">norm</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">swap</span> <span class="ow">and</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cpos"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">meshes</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">ColorbarManager</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">meshes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">_check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-
-        <span class="c1"># The inset shows the window of the parent unless one is given</span>
-        <span class="n">nins</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">axins</span><span class="p">)</span>
-        <span class="n">fix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">RangeManager</span><span class="o">.</span><span class="n">fixrange</span>
-        <span class="k">if</span> <span class="s2">"xrange"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-            <span class="n">xlim</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">get_xlim</span><span class="p">())</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">RangeManager</span><span class="o">.</span><span class="n">set_xrange</span><span class="p">(</span><span class="n">axins</span><span class="p">,</span> <span class="n">nins</span><span class="p">,</span> <span class="n">xlim</span><span class="p">,</span> <span class="n">fix</span><span class="p">)</span>
-        <span class="k">if</span> <span class="s2">"yrange"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-            <span class="n">ylim</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">())</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">RangeManager</span><span class="o">.</span><span class="n">set_yrange</span><span class="p">(</span><span class="n">axins</span><span class="p">,</span> <span class="n">nins</span><span class="p">,</span> <span class="n">ylim</span><span class="p">,</span> <span class="n">fix</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">copies</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">QuadMesh</span><span class="p">)]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">copyartist</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">artist</span><span class="p">:</span> <span class="n">Artist</span><span class="p">,</span> <span class="n">axins</span><span class="p">:</span> <span class="n">Axes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Artist</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Copy one line or collection of the parent axis into the inset.</span>
@@ -954,23 +901,24 @@
 <span class="sd">            &gt;&gt;&gt; self.copyartist(ax.collections[0], axins)</span>
 
 <span class="sd">        """</span>
-        <span class="n">new</span><span class="p">:</span> <span class="n">Line2D</span> <span class="o">|</span> <span class="n">Collection</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">artist</span><span class="p">,</span> <span class="n">Line2D</span><span class="p">):</span>
+            <span class="c1"># A plot</span>
             <span class="n">new</span> <span class="o">=</span> <span class="n">Line2D</span><span class="p">(</span><span class="n">artist</span><span class="o">.</span><span class="n">get_xdata</span><span class="p">(),</span> <span class="n">artist</span><span class="o">.</span><span class="n">get_ydata</span><span class="p">())</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">artist</span><span class="p">,</span> <span class="n">QuadMesh</span><span class="p">):</span>
-            <span class="c1"># A mesh keeps its antialiasing apart from its style: pcolormesh</span>
-            <span class="c1"># turns it off, a bare QuadMesh on, which shows the cell edges</span>
-            <span class="n">gouraud</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">artist</span><span class="p">,</span> <span class="s2">"_shading"</span><span class="p">,</span> <span class="s2">"flat"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"gouraud"</span>
+            <span class="c1"># A display: pcolormesh turns antialiasing off, a bare QuadMesh on</span>
             <span class="n">new</span> <span class="o">=</span> <span class="n">QuadMesh</span><span class="p">(</span>
                 <span class="n">artist</span><span class="o">.</span><span class="n">get_coordinates</span><span class="p">(),</span>
                 <span class="n">antialiased</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">artist</span><span class="p">,</span> <span class="s2">"_antialiased"</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
-                <span class="n">shading</span><span class="o">=</span><span class="s2">"gouraud"</span> <span class="k">if</span> <span class="n">gouraud</span> <span class="k">else</span> <span class="s2">"flat"</span><span class="p">,</span>
+                <span class="n">shading</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">artist</span><span class="p">,</span> <span class="s2">"_shading"</span><span class="p">,</span> <span class="s2">"flat"</span><span class="p">),</span>
             <span class="p">)</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">artist</span><span class="p">,</span> <span class="n">ContourSet</span><span class="p">):</span>
+            <span class="c1"># A contour</span>
             <span class="n">new</span> <span class="o">=</span> <span class="n">PathCollection</span><span class="p">(</span><span class="n">artist</span><span class="o">.</span><span class="n">get_paths</span><span class="p">())</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">artist</span><span class="p">,</span> <span class="n">LineCollection</span><span class="p">):</span>
+            <span class="c1"># The lines of a streamplot</span>
             <span class="n">new</span> <span class="o">=</span> <span class="n">LineCollection</span><span class="p">(</span><span class="n">artist</span><span class="o">.</span><span class="n">get_segments</span><span class="p">())</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">artist</span><span class="p">,</span> <span class="n">PathCollection</span><span class="p">):</span>
+            <span class="c1"># A scatter</span>
             <span class="n">new</span> <span class="o">=</span> <span class="n">PathCollection</span><span class="p">(</span>
                 <span class="n">artist</span><span class="o">.</span><span class="n">get_paths</span><span class="p">(),</span>
                 <span class="n">sizes</span><span class="o">=</span><span class="n">artist</span><span class="o">.</span><span class="n">get_sizes</span><span class="p">(),</span>
@@ -996,38 +944,143 @@
         <span class="n">new</span><span class="o">.</span><span class="n">set_clip_path</span><span class="p">(</span><span class="n">axins</span><span class="o">.</span><span class="n">patch</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">new</span>
 
-    <span class="nd">@track_kwargs</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">zoomdisplay</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">zoomgrid</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">axins</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span>
-        <span class="n">base</span><span class="p">:</span> <span class="n">QuadMesh</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">_check</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Unpack</span><span class="p">[</span><span class="n">ZoomKwargs</span><span class="p">],</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Display another quantity in the inset, on the grid of the map.</span>
+        <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span>
+        <span class="n">var</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span>
+        <span class="n">coords</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span>
+        <span class="n">transpose</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span>
+        <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"flat"</span><span class="p">,</span> <span class="s2">"gouraud"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return var and the grid it is drawn on in the inset.</span>
 
-<span class="sd">        The inset of a map can show a different 2D quantity of the same</span>
-<span class="sd">        region -- a velocity next to a density -- with a colormap, a color</span>
-<span class="sd">        scale and a colorbar of its own. It is drawn by display, on the grid</span>
-<span class="sd">        of the map of the parent axis unless x1 and x2 are given together;</span>
-<span class="sd">        everything drawn over that map is copied on top of it afterwards by</span>
-<span class="sd">        zoomcopy. A gouraud map holds a vertex on each border with the value</span>
-<span class="sd">        of its cell, so var is given the same border, as display does for a</span>
-<span class="sd">        map, and lies on exactly the same grid.</span>
+<span class="sd">        A grid given, x1 and x2 together, is var's own: the border and the</span>
+<span class="sd">        shading of the map have nothing to do with it. Otherwise var lies on</span>
+<span class="sd">        the grid of the map of the parent. A gouraud map has a vertex on each</span>
+<span class="sd">        border holding the value of its cell, so var is given the same</span>
+<span class="sd">        border, as display does for a map, and is drawn gouraud too.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        - axins (not optional): Axes</span>
-<span class="sd">            The inset axis, where var is drawn.</span>
-<span class="sd">        - base (not optional): QuadMesh | None</span>
-<span class="sd">            The map of the parent axis, whose grid is used, or None.</span>
-<span class="sd">        - x1: np.ndarray, default the grid of the map</span>
-<span class="sd">            The x-coordinates of var, given together with x2.</span>
-<span class="sd">        - x2: np.ndarray, default the grid of the map</span>
-<span class="sd">            The y-coordinates of var, given together with x1.</span>
+<span class="sd">        - ax (not optional): Axes</span>
+<span class="sd">            The parent axis, whose map gives the grid when none is given.</span>
+<span class="sd">        - var (not optional): ArrayLike</span>
+<span class="sd">            The 2D quantity drawn in the inset.</span>
+<span class="sd">        - coords (not optional): tuple[np.ndarray | None, np.ndarray | None]</span>
+<span class="sd">            The x and y coordinates of var, x1 and x2, each one or None.</span>
+<span class="sd">        - transpose (not optional): bool</span>
+<span class="sd">            True if display transposes var before drawing it.</span>
 
-<span class="sd">        The other keywords are passed on to display, which draws var, and are</span>
-<span class="sd">        documented there.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        - tuple[ArrayLike, np.ndarray, np.ndarray, 'flat' | 'gouraud' | None]</span>
+<span class="sd">            var, its x and y coordinates, and the shading the grid of the map</span>
+<span class="sd">            needs, or None for a given grid, left to display.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        - Example #1: a velocity on the grid of a map of the density</span>
+
+<span class="sd">            &gt;&gt;&gt; self.zoomgrid(ax, D.vx1, (None, None), False)</span>
+
+<span class="sd">        """</span>
+        <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">coords</span>
+        <span class="c1"># A grid is given whole or not at all: half of one would be completed</span>
+        <span class="c1"># from the map's, which has another shape</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">x1</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">x2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">PyPLUTODataError</span><span class="p">(</span><span class="s2">"x1 and x2 must be given together."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">x1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">x2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">var</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="kc">None</span>
+        <span class="c1"># The map of the parent, whose grid var lies on</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">ax</span><span class="o">.</span><span class="n">collections</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">QuadMesh</span><span class="p">)),</span> <span class="kc">None</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">base</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">text</span> <span class="o">=</span> <span class="s2">"The zoom of var needs a grid: a map on the axis, or x1, x2."</span>
+            <span class="k">raise</span> <span class="n">PyPLUTODataError</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        <span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">get_coordinates</span><span class="p">())</span>
+        <span class="n">gouraud</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"_shading"</span><span class="p">,</span> <span class="s2">"flat"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"gouraud"</span>
+        <span class="c1"># A value per cell: a vertex less on each side, two if gouraud</span>
+        <span class="n">border</span> <span class="o">=</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">gouraud</span> <span class="k">else</span> <span class="mi">1</span>
+        <span class="n">cells</span> <span class="o">=</span> <span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">border</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">border</span><span class="p">)</span>
+        <span class="n">shape</span> <span class="o">=</span> <span class="n">cells</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">transpose</span> <span class="k">else</span> <span class="n">cells</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">var</span><span class="p">)</span> <span class="o">!=</span> <span class="n">shape</span><span class="p">:</span>
+            <span class="n">text</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"var must be </span><span class="si">{</span><span class="n">shape</span><span class="si">}</span><span class="s2">, as the map, not </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">var</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
+            <span class="k">raise</span> <span class="n">PyPLUTODataError</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">gouraud</span><span class="p">:</span>
+            <span class="n">var</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">var</span><span class="p">),</span> <span class="mi">1</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"edge"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">var</span><span class="p">,</span> <span class="n">grid</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">grid</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"gouraud"</span>
+        <span class="k">return</span> <span class="n">var</span><span class="p">,</span> <span class="n">grid</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">grid</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"flat"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">zoomshading</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">needed</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"flat"</span><span class="p">,</span> <span class="s2">"gouraud"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">given</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"flat"</span><span class="p">,</span> <span class="s2">"nearest"</span><span class="p">,</span> <span class="s2">"gouraud"</span><span class="p">,</span> <span class="s2">"auto"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"flat"</span><span class="p">,</span> <span class="s2">"nearest"</span><span class="p">,</span> <span class="s2">"gouraud"</span><span class="p">,</span> <span class="s2">"auto"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the shading var is drawn with in the inset.</span>
+
+<span class="sd">        On the grid of the map only the shading of the map can draw var, so</span>
+<span class="sd">        it replaces any other given one, with a warning. 'auto' asks for the</span>
+<span class="sd">        right one and gets it without a warning. A grid given to zoom needs</span>
+<span class="sd">        nothing: the given shading, or none, is left to display.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        - needed (not optional): 'flat' | 'gouraud' | None</span>
+<span class="sd">            The shading of the grid of the map, or None for a given grid.</span>
+<span class="sd">        - given (not optional): 'flat' | 'nearest' | 'gouraud' | 'auto' | None</span>
+<span class="sd">            The shading given to zoom, or None.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        - 'flat' | 'nearest' | 'gouraud' | 'auto' | None</span>
+<span class="sd">            The shading passed to display.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        - Example #1: var on the grid of a gouraud map, drawn flat by request</span>
+
+<span class="sd">            &gt;&gt;&gt; self.zoomshading("gouraud", "flat")</span>
+<span class="sd">            'gouraud'</span>
+
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">needed</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">given</span>
+        <span class="c1"># auto lets pyPLUTO choose, so only another shading conflicts</span>
+        <span class="k">if</span> <span class="n">given</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"auto"</span><span class="p">,</span> <span class="n">needed</span><span class="p">):</span>
+            <span class="n">warn</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"var lies on the grid of a </span><span class="si">{</span><span class="n">needed</span><span class="si">}</span><span class="s2"> map: "</span>
+                <span class="sa">f</span><span class="s2">"shading is set to '</span><span class="si">{</span><span class="n">needed</span><span class="si">}</span><span class="s2">'."</span>
+            <span class="p">)</span>
+            <span class="n">PPWarn</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">warn</span><span class="p">,</span> <span class="n">PyPLUTOConflictWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">needed</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">rescale</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">mesh</span><span class="p">:</span> <span class="n">QuadMesh</span><span class="p">,</span>
+        <span class="n">cscale</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">lims</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span>
+        <span class="n">tresh</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Rebuild the color scale of a copied map with the keywords given.</span>
+
+<span class="sd">        What is not given is the map's own: its scale, its limits, and the</span>
+<span class="sd">        parameter of its scale (the threshold of symlog, the center of</span>
+<span class="sd">        twoslope, the exponent of power, the linear width of asinh), kept</span>
+<span class="sd">        while the scale stays the same. A scale changed without tresh gets</span>
+<span class="sd">        1% of the largest limit, as display gives it.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        - cscale (not optional): str | None</span>
+<span class="sd">            The color scale given, or None.</span>
+<span class="sd">        - lims (not optional): tuple[float | None, float | None]</span>
+<span class="sd">            vmin and vmax as given, each one or None.</span>
+<span class="sd">        - mesh (not optional): QuadMesh</span>
+<span class="sd">            The copied map.</span>
+<span class="sd">        - tresh (not optional): float | None</span>
+<span class="sd">            The parameter of the scale given, or None.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -1035,131 +1088,165 @@
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
-<span class="sd">        - Example #1: a velocity in the inset of a map of the density</span>
+<span class="sd">        - Example #1: a copied map shown from 0.1 on</span>
 
-<span class="sd">            &gt;&gt;&gt; self.zoomdisplay(axins, base, var=D.vx1, cmap="RdBu_r")</span>
-
-<span class="sd">        """</span>
-        <span class="c1"># A grid is given whole or not at all: half of one would be completed</span>
-        <span class="c1"># from the map's, which has another shape</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">&amp;</span> <span class="p">{</span><span class="s2">"x1"</span><span class="p">,</span> <span class="s2">"x2"</span><span class="p">})</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">PyPLUTODataError</span><span class="p">(</span><span class="s2">"x1 and x2 must be given together."</span><span class="p">)</span>
-
-        <span class="c1"># The grid of the map, unless one is given. A gouraud map has a vertex</span>
-        <span class="c1"># on each border holding the value of its cell, so var is given the</span>
-        <span class="c1"># same border, as display does, and the inset reaches the same edges</span>
-        <span class="k">if</span> <span class="n">base</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">get_coordinates</span><span class="p">())</span>
-            <span class="n">gouraud</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"_shading"</span><span class="p">,</span> <span class="s2">"flat"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"gouraud"</span>
-            <span class="k">if</span> <span class="n">gouraud</span> <span class="ow">and</span> <span class="s2">"x1"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="ow">and</span> <span class="s2">"x2"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-                <span class="n">var</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"var"</span><span class="p">))</span>
-                <span class="n">kwargs</span><span class="p">[</span><span class="s2">"var"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"edge"</span><span class="p">)</span>
-                <span class="n">kwargs</span><span class="p">[</span><span class="s2">"shading"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"gouraud"</span>
-            <span class="n">kwargs</span><span class="p">[</span><span class="s2">"x1"</span><span class="p">]</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"x1"</span><span class="p">,</span> <span class="n">grid</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">])</span>
-            <span class="n">kwargs</span><span class="p">[</span><span class="s2">"x2"</span><span class="p">]</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"x2"</span><span class="p">,</span> <span class="n">grid</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">1</span><span class="p">])</span>
-        <span class="k">elif</span> <span class="s2">"x1"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="ow">or</span> <span class="s2">"x2"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-            <span class="n">text</span> <span class="o">=</span> <span class="s2">"The zoom of var needs a grid: a map on the axis, or x1, x2."</span>
-            <span class="k">raise</span> <span class="n">PyPLUTODataError</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">DisplayManager</span><span class="o">.</span><span class="n">display</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axins</span><span class="p">,</span> <span class="n">_check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">place_inset_pos</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Axes</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Place an inset axes given the position (left, top, bottom, right).</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        - ax: ax object</span>
-<span class="sd">            The axis where the inset axes is placed.</span>
-<span class="sd">        - pos: list[float]</span>
-<span class="sd">            The position of the inset axes.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        - Axes</span>
+<span class="sd">            &gt;&gt;&gt; self.rescale(mesh, None, (0.1, None), None)</span>
 
 <span class="sd">        """</span>
-        <span class="c1"># Compute the position of the inset axis and return it</span>
-        <span class="n">left</span> <span class="o">=</span> <span class="n">pos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">bottom</span> <span class="o">=</span> <span class="n">pos</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
-        <span class="n">width</span> <span class="o">=</span> <span class="n">pos</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">pos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">height</span> <span class="o">=</span> <span class="n">pos</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">-</span> <span class="n">pos</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">ax</span><span class="o">.</span><span class="n">inset_axes</span><span class="p">((</span><span class="n">left</span><span class="p">,</span> <span class="n">bottom</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">))</span>
+        <span class="n">name</span><span class="p">,</span> <span class="n">param</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
+            <span class="p">(</span>
+                <span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="ow">in</span> <span class="n">CSCALES</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+                <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">norm</span><span class="p">)</span> <span class="ow">is</span> <span class="bp">cls</span>
+            <span class="p">),</span>
+            <span class="p">(</span><span class="s2">"linear"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">scale</span> <span class="o">=</span> <span class="n">name</span> <span class="k">if</span> <span class="n">cscale</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">cscale</span>
+        <span class="n">vmin</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">get_clim</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">lims</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">lims</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">vmax</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">get_clim</span><span class="p">()[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">lims</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">lims</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">tresh</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="n">tresh</span>
+        <span class="k">elif</span> <span class="n">param</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">scale</span> <span class="o">==</span> <span class="n">name</span><span class="p">:</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">norm</span><span class="p">,</span> <span class="n">param</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">vmin</span><span class="p">),</span> <span class="n">vmax</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.01</span>
+        <span class="n">mesh</span><span class="o">.</span><span class="n">set_norm</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ImageToolsManager</span><span class="o">.</span><span class="n">set_cscale</span><span class="p">(</span><span class="n">scale</span><span class="p">,</span> <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+        <span class="p">)</span>
 
-    <span class="nd">@track_kwargs</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">place_inset_loc</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">inset_bounds</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span>
-        <span class="n">_check</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Unpack</span><span class="p">[</span><span class="n">SetLocKwargs</span><span class="p">],</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Axes</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Place an inset axes given different keywords.</span>
+        <span class="n">pos</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">x</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span>
+        <span class="n">y</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Compute where the inset goes inside its parent, in its units.</span>
 
-<span class="sd">        In case both top and bottom are given, the top is given priority and a</span>
-<span class="sd">        warning is raised.</span>
+<span class="sd">        pos gives the four sides at once, as [left, right, bottom, top].</span>
+<span class="sd">        Without it, each direction is placed by its start, size and end, as</span>
+<span class="sd">        inset_span explains.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        - ax: ax object</span>
-<span class="sd">            The axis where the inset axes is placed.</span>
-<span class="sd">        - left: float, default varies</span>
-<span class="sd">            The left limit of the axis / axes set. For the figure layout it is</span>
-<span class="sd">            the space from the left border to the plot (default 0.125); for an</span>
-<span class="sd">            inset zoom it is the left position of the inset (default 0.6).</span>
-<span class="sd">        - bottom: float, default varies</span>
-<span class="sd">            The bottom limit of the axis / axes set. For the figure layout it</span>
-<span class="sd">            is the space from the bottom border to the plot (default 0.1); for</span>
-<span class="sd">            an inset zoom it is the bottom position of the inset (default 0.6 +</span>
-<span class="sd">            height).</span>
-<span class="sd">        - right: float, default varies</span>
-<span class="sd">            The right limit of the axis / axes set. For the figure layout it is</span>
-<span class="sd">            the space from the right border to the plot (default 0.9); for an</span>
-<span class="sd">            inset zoom it is the right position of the inset (default left +</span>
-<span class="sd">            0.15).</span>
-<span class="sd">        - top: float, default varies</span>
-<span class="sd">            The top limit of the axis / axes set. For the figure layout it is</span>
-<span class="sd">            the space from the top border to the plot (default 0.9); for an</span>
-<span class="sd">            inset zoom it is the top position of the inset (default bottom +</span>
-<span class="sd">            height).</span>
-<span class="sd">        - width: float, default 0.15</span>
-<span class="sd">            The width of the axis / axes set (used for an inset zoom).</span>
-<span class="sd">        - height: float, default 0.15</span>
-<span class="sd">            The height of the axis / axes set (used for an inset zoom).</span>
+<span class="sd">        - pos (not optional): list[float] | None</span>
+<span class="sd">            The four sides, or None.</span>
+<span class="sd">        - x (not optional): tuple[float | None, float | None, float | None]</span>
+<span class="sd">            left, width and right as given, each one or None.</span>
+<span class="sd">        - y (not optional): tuple[float | None, float | None, float | None]</span>
+<span class="sd">            bottom, height and top as given, each one or None.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        - Axes</span>
+<span class="sd">        - tuple[float, float, float, float]</span>
+<span class="sd">            The left, bottom, width and height of the inset.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        - Example #1: an inset from 0.1 to 0.4 of the parent, both ways</span>
+
+<span class="sd">            &gt;&gt;&gt; self.inset_bounds([0.1, 0.4, 0.1, 0.4], x, y)</span>
 
 <span class="sd">        """</span>
-        <span class="c1"># The inset starts at 0.6 of its parent and spans 0.15</span>
-        <span class="n">left</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)</span>
-        <span class="n">bottom</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"bottom"</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)</span>
-        <span class="n">width</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">)</span>
-        <span class="n">height</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"height"</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">pos</span><span class="p">:</span>
+            <span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">bottom</span><span class="p">,</span> <span class="n">top</span> <span class="o">=</span> <span class="n">pos</span>
+            <span class="k">return</span> <span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">bottom</span><span class="p">,</span> <span class="n">right</span> <span class="o">-</span> <span class="n">left</span><span class="p">,</span> <span class="n">top</span> <span class="o">-</span> <span class="n">bottom</span><span class="p">)</span>
+        <span class="n">left</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inset_span</span><span class="p">(</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">))</span>
+        <span class="n">bottom</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inset_span</span><span class="p">(</span><span class="o">*</span><span class="n">y</span><span class="p">,</span> <span class="p">(</span><span class="s2">"bottom"</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">,</span> <span class="s2">"top"</span><span class="p">))</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">bottom</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
 
-        <span class="c1"># An end given wins: with a size as well the box is over-determined</span>
-        <span class="c1"># and the start is taken back from the two; with a start it sets the</span>
-        <span class="c1"># size, and alone it moves the start, keeping the default size</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">right</span> <span class="o">:=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"right"</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">if</span> <span class="s2">"width"</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-                <span class="n">warn</span> <span class="o">=</span> <span class="s2">"Both right and width are specified: left is set to "</span>
-                <span class="n">warn</span> <span class="o">+=</span> <span class="s2">"right - width."</span>
-                <span class="n">PPWarn</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">warn</span><span class="p">,</span> <span class="n">PyPLUTOConflictWarning</span><span class="p">)</span>
-            <span class="k">if</span> <span class="s2">"left"</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="ow">and</span> <span class="s2">"width"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-                <span class="n">width</span> <span class="o">=</span> <span class="n">right</span> <span class="o">-</span> <span class="n">left</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">left</span> <span class="o">=</span> <span class="n">right</span> <span class="o">-</span> <span class="n">width</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">mark_inset</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">axins</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">zoomcolor</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">zoomlines</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Mark the region the inset shows on the parent, and frame the inset.</span>
 
-        <span class="k">if</span> <span class="p">(</span><span class="n">top</span> <span class="o">:=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"top"</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">if</span> <span class="s2">"height"</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-                <span class="n">warn</span> <span class="o">=</span> <span class="s2">"Both top and height are specified: bottom is set to "</span>
-                <span class="n">warn</span> <span class="o">+=</span> <span class="s2">"top - height."</span>
-                <span class="n">PPWarn</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">warn</span><span class="p">,</span> <span class="n">PyPLUTOConflictWarning</span><span class="p">)</span>
-            <span class="k">if</span> <span class="s2">"bottom"</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="ow">and</span> <span class="s2">"height"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-                <span class="n">height</span> <span class="o">=</span> <span class="n">top</span> <span class="o">-</span> <span class="n">bottom</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">bottom</span> <span class="o">=</span> <span class="n">top</span> <span class="o">-</span> <span class="n">height</span>
+<span class="sd">        The zoom lines join the region to the inset, in zoomcolor or black.</span>
+<span class="sd">        The frame of the inset takes zoomcolor only when it is given, and</span>
+<span class="sd">        otherwise keeps the color of the style.</span>
 
-        <span class="k">return</span> <span class="n">ax</span><span class="o">.</span><span class="n">inset_axes</span><span class="p">((</span><span class="n">left</span><span class="p">,</span> <span class="n">bottom</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">))</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        - ax (not optional): Axes</span>
+<span class="sd">            The parent axis.</span>
+<span class="sd">        - axins (not optional): Axes</span>
+<span class="sd">            The inset axis.</span>
+<span class="sd">        - zoomcolor (not optional): str | None</span>
+<span class="sd">            The color of the zoom lines and of the frame, or None.</span>
+<span class="sd">        - zoomlines (not optional): bool</span>
+<span class="sd">            Whether to draw the zoom lines.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        - None</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        - Example #1: red zoom lines and frame</span>
+
+<span class="sd">            &gt;&gt;&gt; self.mark_inset(ax, axins, "r", True)</span>
+
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">zoomlines</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">color</span> <span class="o">=</span> <span class="s2">"k"</span> <span class="k">if</span> <span class="n">zoomcolor</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">zoomcolor</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">indicate_inset_zoom</span><span class="p">(</span><span class="n">axins</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">zoomcolor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">spine</span> <span class="ow">in</span> <span class="n">axins</span><span class="o">.</span><span class="n">spines</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+                <span class="n">spine</span><span class="o">.</span><span class="n">set_color</span><span class="p">(</span><span class="n">zoomcolor</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">inset_span</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">start</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">end</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the start and the size of the inset in one direction.</span>
+
+<span class="sd">        The inset starts at 0.6 of its parent and spans 0.15 unless told</span>
+<span class="sd">        otherwise. An end given wins: with a size as well the span is</span>
+<span class="sd">        over-determined, and the start is taken back from the two with a</span>
+<span class="sd">        warning; with a start it sets the size; alone it moves the start,</span>
+<span class="sd">        keeping the default size.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        - end (not optional): float | None</span>
+<span class="sd">            The end of the inset, right or top, or None if not given.</span>
+<span class="sd">        - names (not optional): tuple[str, str, str]</span>
+<span class="sd">            The names of start, size and end, for the warning:</span>
+<span class="sd">            ("left", "width", "right") or ("bottom", "height", "top").</span>
+<span class="sd">        - size (not optional): float | None</span>
+<span class="sd">            The size of the inset, width or height, or None if not given.</span>
+<span class="sd">        - start (not optional): float | None</span>
+<span class="sd">            The start of the inset, left or bottom, or None if not given.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        - tuple[float, float]</span>
+<span class="sd">            The start and the size, in units of the parent.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        - Example #1: an inset ending at 0.9 of its parent</span>
+
+<span class="sd">            &gt;&gt;&gt; self.inset_span(None, None, 0.9, ("left", "width", "right"))</span>
+<span class="sd">            (0.75, 0.15)</span>
+
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">(</span><span class="mf">0.6</span> <span class="k">if</span> <span class="n">start</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">start</span><span class="p">),</span> <span class="p">(</span>
+                <span class="mf">0.15</span> <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">size</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">first</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">names</span>
+            <span class="n">warn</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Both </span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">length</span><span class="si">}</span><span class="s2"> are specified: </span><span class="si">{</span><span class="n">first</span><span class="si">}</span><span class="s2"> is set to "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">length</span><span class="si">}</span><span class="s2">."</span>
+            <span class="p">)</span>
+            <span class="n">PPWarn</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">warn</span><span class="p">,</span> <span class="n">PyPLUTOConflictWarning</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">end</span> <span class="o">-</span> <span class="n">size</span><span class="p">,</span> <span class="n">size</span>
+        <span class="k">if</span> <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">-</span> <span class="n">start</span>
+        <span class="k">return</span> <span class="n">end</span> <span class="o">-</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.15</span>
 </pre></div>
 
                 </article>
@@ -1189,8 +1276,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1223,7 +1310,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>

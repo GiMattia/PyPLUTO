@@ -209,6 +209,42 @@ def test_a_single_space_is_used_between_every_column() -> None:
     assert np.isclose(axes[2].get_position().bounds[0], 0.7)
 
 
+@pytest.mark.parametrize(
+    ("given", "as_lists"),
+    [
+        pytest.param(
+            {"nrow": 3, "hspace": (0.2, 0.1), "hratio": (1, 2, 1)},
+            {"nrow": 3, "hspace": [0.2, 0.1], "hratio": [1, 2, 1]},
+            id="tuples",
+        ),
+        pytest.param(
+            {"ncol": 2, "wratio": 2.0},
+            {"ncol": 2, "wratio": [2.0]},
+            id="one-ratio",
+        ),
+    ],
+)
+def test_every_declared_form_of_ratios_and_spaces(
+    given: image_kwargs.CreateAxesKwargs,
+    as_lists: image_kwargs.CreateAxesKwargs,
+) -> None:
+    """Give the ratios and spaces as a tuple or one number, and compare.
+
+    CreateAxesKwargs declares a sequence or a number for hratio, wratio,
+    hspace and wspace. A tuple is the same layout as the list, and one
+    number as a ratio is the first ratio, the others staying 1.0. Both used
+    to raise a TypeError, so a failure is that crash, or a layout that
+    differs from the list it stands for.
+    """
+    boxes = []
+    for layout in (given, as_lists):
+        axes = _image().create_axes(**layout)
+        assert isinstance(axes, list)
+        boxes.append([axis.get_position().bounds for axis in axes])
+
+    assert np.allclose(boxes[0], boxes[1])
+
+
 def test_a_second_set_of_axes_beside_the_first() -> None:
     """Place two sets of axes side by side with their own borders.
 

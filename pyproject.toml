@@ -47,6 +47,12 @@ cmaps = [
     "seaborn>=0.13.2",
 ]
 
+# The Rust field-line tracer. Optional for now, while its compatibility
+# is tried; a hard dependency once pyPLUTO is built on it.
+rastra = [
+    "rastra>=0.1.3",
+]
+
 [dependency-groups]
 docs = [
     "sphinx>=9.0.0",
@@ -211,6 +217,9 @@ no-build-package = [
     "pillow",
     "scipy",
 
+    # optional deps
+    "rastra",
+
     # dev deps
     "ruff",
     "pre-commit",
@@ -244,13 +253,17 @@ py-pluto = { path = ".", editable = true, extras = ["gui"] }
 [tool.pixi.feature.cmaps.pypi-dependencies]
 py-pluto = { path = ".", editable = true, extras = ["cmaps"] }
 
+[tool.pixi.feature.rastra.pypi-dependencies]
+py-pluto = { path = ".", editable = true, extras = ["rastra"] }
+
 [tool.pixi.feature.full.pypi-dependencies]
-py-pluto = { path = ".", editable = true, extras = ["gui", "cmaps"] }
+py-pluto = { path = ".", editable = true, extras = ["gui", "cmaps", "rastra"] }
 
 [tool.pixi.environments]
 default = { features = [] }
 gui = { features = ["gui"] }
 cmaps = { features = ["cmaps"] }
+rastra = { features = ["rastra"] }
 full = { features = ["full"] }
 
 dev = { features = ["dev"] }

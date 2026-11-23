@@ -40,7 +40,7 @@ asked for after the zoom describes the parent's map.
  .. code-block:: none
 
 
-    <matplotlib.colorbar.Colorbar object at 0x74facb79e7b0>
+    <matplotlib.colorbar.Colorbar object at 0x71cbc45de900>
 
 
 
@@ -91,7 +91,7 @@ asked for after the zoom describes the parent's map.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.307 seconds)
+   **Total running time of the script:** (0 minutes 0.312 seconds)
 
 
 .. _sphx_glr_download_gallery_colorbar_zoom.py:

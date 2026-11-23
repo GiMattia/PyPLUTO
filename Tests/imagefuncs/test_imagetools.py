@@ -176,6 +176,22 @@ def test_set_cscale_keeps_the_limits() -> None:
     assert (norm.vmin, norm.vmax) == (0.0, 2.0)
 
 
+def test_the_table_of_the_scales_is_the_expected_one() -> None:
+    """Compare CSCALES of imagetools, entry by entry, with the table here.
+
+    set_cscale builds every norm from it and zoom reads it back from a map,
+    so a scale missing there is drawn and restyled as linear, and a scale
+    added there without an expectation here goes untested. The other names
+    of a scale are left out, since they are not entries of CSCALES.
+    """
+    expected = {
+        name: entry
+        for name, entry in CSCALES.items()
+        if name not in imagetools.CSCALE_ALIASES
+    }
+    assert expected == imagetools.CSCALES
+
+
 # ---- Colormaps ----
 def test_find_cmap_none_is_returned_unchanged() -> None:
     """Pass None and get None back.

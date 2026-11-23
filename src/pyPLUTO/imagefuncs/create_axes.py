@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import copy
-from itertools import islice
-from typing import Any, Unpack
+from collections.abc import Sequence
+from typing import Unpack
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -22,17 +22,6 @@ from pyPLUTO.utils.ppwarnings import (
     PyPLUTOOptionWarning,
 )
 
-defaults: dict[str, Any] = {
-    "left": 0.125,
-    "right": 0.9,
-    "top": 0.9,
-    "bottom": 0.1,
-    "hspace": [],
-    "wspace": [],
-    "hratio": [1.0],
-    "wratio": [1.0],
-}
-
 
 class CreateAxesManager(ImageMixin):
     """Class to manage the creation of axes in the image.
@@ -46,7 +35,7 @@ class CreateAxesManager(ImageMixin):
         """Initialize the CreateAxesManager class."""
         self.state: ImageState = state
 
-    @track_kwargs(extra_keys=set(defaults.keys()))
+    @track_kwargs
     def create_axes(
         self,
         _check: bool = True,
@@ -177,15 +166,48 @@ class CreateAxesManager(ImageMixin):
         nrow = kwargs.get("nrow", 1)
         ncol = kwargs.get("ncol", 1)
 
-        custom_plot = bool(defaults.keys() & kwargs.keys())
+        # The keywords of a layout placed by hand
+        layout = {
+            "left",
+            "right",
+            "top",
+            "bottom",
+            "hspace",
+            "wspace",
+            "hratio",
+            "wratio",
+        }
+        custom_plot = bool(layout & kwargs.keys())
 
         # A layout placed by hand cannot also be a tight one: the layout wins
         if custom_plot:
-            filtered_kwargs = {
-                key: kwargs.get(key, value) for key, value in defaults.items()
-            }
-            wplot, hplot = self.set_custom_axes(
-                filtered_kwargs, nrow, ncol, kwargs.get("tight")
+            if kwargs.get("tight") is True:
+                warn = "A custom layout cannot be tight: tight is set to False."
+                PPWarn.warn(warn, PyPLUTOConflictWarning)
+            hspace, hratio = self.check_rowcol(
+                kwargs.get("hratio", [1.0]),
+                kwargs.get("hspace", []),
+                nrow,
+                "rows",
+            )
+            wspace, wratio = self.check_rowcol(
+                kwargs.get("wratio", [1.0]),
+                kwargs.get("wspace", []),
+                ncol,
+                "cols",
+            )
+            # Columns run from left to right, rows from top to bottom
+            wplot = self.spans(
+                kwargs.get("left", 0.125),
+                kwargs.get("right", 0.9),
+                wspace,
+                wratio,
+            )
+            hplot = self.spans(
+                kwargs.get("top", 0.9),
+                kwargs.get("bottom", 0.1),
+                hspace,
+                hratio,
             )
             kwargs["tight"] = False
         else:
@@ -269,149 +291,129 @@ class CreateAxesManager(ImageMixin):
 
         return ret_ax
 
-    def set_custom_axes(
+    def spans(
         self,
-        custom: dict[str, Any],
-        nrow: int,
-        ncol: int,
-        tight: bool | None = None,
-    ) -> tuple[list[list[float]], list[list[float]]]:
-        """Compute the position of every axis of a layout placed by hand.
+        start: float,
+        end: float,
+        spaces: list[float],
+        ratios: list[float],
+    ) -> list[list[float]]:
+        """Divide the stretch from start to end among the rows or columns.
 
-        The borders, spaces and ratios given -- or their defaults -- fix the
-        left side and width of every column and the bottom and height of
-        every row, in figure units. Such a layout cannot also be tight,
-        since a tight layout moves the axes: create_axes switches it off,
-        and a tight asked for with the layout is refused with a warning.
+        The stretch, less the spaces between them, is split by the ratios.
+        Columns go from left to right and rows from top to bottom, so each
+        one is given by its lower side and its size, in either direction:
+        [left, width] for a column, [bottom, height] for a row.
 
         Parameters
         ----------
-        - custom (not optional): dict[str, Any]
-            The layout keywords with their defaults: left, right, top,
-            bottom, hspace, wspace, hratio, wratio.
-        - ncol (not optional): int
-            The number of columns.
-        - nrow (not optional): int
-            The number of rows.
-        - tight: bool | None, default None
-            The tight keyword given with the layout, if any.
+        - end (not optional): float
+            Where the last row or column ends: right, or bottom.
+        - ratios (not optional): list[float]
+            The ratio of each row or column, one more than the spaces.
+        - spaces (not optional): list[float]
+            The space between two rows or columns.
+        - start (not optional): float
+            Where the first row or column starts: left, or top.
 
         Returns
         -------
-        - tuple[list[list[float]], list[list[float]]]
-            The [left, width] of every column and [bottom, height] of every
-            row.
+        - list[list[float]]
+            The [lower side, size] of every row or column, in order.
 
         Examples
         --------
-        - Example #1: two columns with a wider left border
+        - Example #1: two columns between 0.1 and 0.9, the first twice as wide
 
-            >>> self.set_custom_axes(dict(defaults, left=0.2), 1, 2)
+            >>> self.spans(0.1, 0.9, [0.2], [2.0, 1.0])
+            [[0.1, 0.4], [0.7, 0.2]]
+
+        - Example #2: two equal rows between 0.9 and 0.1, from the top
+
+            >>> self.spans(0.9, 0.1, [0.2], [1.0, 1.0])
+            [[0.6, 0.3], [0.1, 0.3]]
 
         """
-        if tight is True:
-            warn = "A custom layout cannot be tight: tight is set to False."
-            PPWarn.warn(warn, PyPLUTOConflictWarning)
+        step = 1.0 if end > start else -1.0
+        free = abs(end - start) - sum(spaces)
+        total = sum(ratios)
+        sides = []
+        position = start
+        for ratio, space in zip(ratios, [*spaces, 0.0], strict=True):
+            size = free * ratio / total
+            sides.append([position if step > 0 else position - size, size])
+            position += step * (size + space)
+        return sides
 
-        hspace, hratio = self._check_rowcol(
-            custom["hratio"],
-            custom["hspace"],
-            nrow,
-            "rows",
-        )
-        wspace, wratio = self._check_rowcol(
-            custom["wratio"],
-            custom["wspace"],
-            ncol,
-            "cols",
-        )
-
-        hsize = custom["top"] - custom["bottom"] - sum(hspace)
-        wsize = custom["right"] - custom["left"] - sum(wspace)
-        htot, wtot = sum(hratio), sum(wratio)
-        ll, tt = custom["left"], custom["top"]
-        hplot, wplot = [], []
-
-        # Computes left, right of every ax
-        for i in islice(range(ncol), ncol - 1):
-            rr = wsize * wratio[i] / wtot
-            wplot.append([ll, rr])
-            ll += rr + wspace[i]
-
-        # Computes top, bottom of every ax
-        for i in islice(range(nrow), nrow - 1):
-            bb = tt - hsize * hratio[i] / htot
-            hplot.append([bb, tt - bb])
-            tt = bb - hspace[i]
-
-        # Append the last items without extra space
-        rr = wsize * wratio[ncol - 1] / wtot
-        wplot.append([ll, rr])
-
-        bb = tt - hsize * hratio[nrow - 1] / htot
-        hplot.append([bb, tt - bb])
-        return wplot, hplot
-
-    def _check_rowcol(
+    def check_rowcol(
         self,
-        ratio: list[float],
-        space: float | list[float | int],
+        ratio: Sequence[float] | float,
+        space: Sequence[float] | float,
         length: int,
         func: str,
-    ) -> tuple[list[float | int], list[float | int]]:
-        """Check the width and spacing of the plots on a single row or column.
+    ) -> tuple[list[float], list[float]]:
+        """Check the ratios and spaces of the rows or of the columns.
+
+        A sequence is a value per row or column, a number is one ratio, or
+        the same space between every row or column. What is missing is
+        filled with a ratio of 1.0 and a space of 0.1; what is left over is
+        dropped, with a warning.
 
         Parameters
         ----------
-        - ratio: list[float]
-            the ratio of the rows or columns
-        - space: list[float]
-            the space between the rows or columns
-        - length: int
-            the number of rows or columns in the single row or column
-        - func: str
-            the function to check (rows or cols)
+        - func (not optional): str
+            Which of the two is checked: 'rows' or 'cols'.
+        - length (not optional): int
+            The number of rows or columns.
+        - ratio (not optional): Sequence[float] | float
+            The ratios of the rows or columns.
+        - space (not optional): Sequence[float] | float
+            The spaces between the rows or columns.
 
         Returns
         -------
         - tuple[list[float], list[float]]
+            The length - 1 spaces and the length ratios.
 
         Examples
         --------
-        - Example #1: ratio and space are given correctly (rows)
+        - Example #1: three rows, given in full
 
-            >>> _check_rowcol([1, 2, 3], [0.1, 0.2], 3, "rows")
+            >>> self.check_rowcol([1, 2, 3], [0.1, 0.2], 3, "rows")
 
-        - Example #2: ratio and space are given incorrectly (rows) (warning)
+        - Example #2: three rows, the same space between them
 
-            >>> _check_rowcol([], 0.1, 3, "rows")
+            >>> self.check_rowcol([], 0.1, 3, "rows")
 
-        - Example #3: ratio and space are given correctly (cols)
+        - Example #3: two columns, the first twice as wide
 
-            >>> _check_rowcol([1, 2, 3], [0.1, 0.2], 3, "cols")
+            >>> self.check_rowcol(2.0, (), 2, "cols")
 
         """
         rat = {"rows": "hratio", "cols": "wratio"}
         spc = {"rows": "hspace", "cols": "wspace"}
 
-        # Check if space is a list
-        newspace = space if isinstance(space, list) else [space]
-        space = space if isinstance(space, list) else newspace * (length - 1)
+        # A number is one ratio, or the same space between every row or column
+        ratios = list(ratio) if isinstance(ratio, Sequence) else [float(ratio)]
+        spaces = (
+            list(space)
+            if isinstance(space, Sequence)
+            else [float(space)] * (length - 1)
+        )
 
         # Fill the lists with the default values
-        ratio = ratio + [1.0] * (length - len(ratio))
-        space = space + [0.1] * (length - len(space) - 1)
+        ratios += [1.0] * (length - len(ratios))
+        spaces += [0.1] * (length - len(spaces) - 1)
 
         # Check if the lists have the correct length
-        if len(ratio) != length:
+        if len(ratios) != length:
             warn = f"WARNING! {rat[func]} has wrong length!"
             PPWarn.warn(warn, PyPLUTOOptionWarning)
-        if len(space) + 1 != length:
+        if len(spaces) + 1 != length:
             warn = f"WARNING! {spc[func]} has wrong length!"
             PPWarn.warn(warn, PyPLUTOOptionWarning)
 
-        # End of the function. Return the lists
-        return space[: length - 1], ratio[:length]
+        return spaces[: length - 1], ratios[:length]
 
     def add_ax(self, ax: Axes, i: int) -> None:
         """Add the axhes properties to the class info variables.

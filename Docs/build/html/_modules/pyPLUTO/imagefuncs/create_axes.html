@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pyPLUTO.imagefuncs.create_axes &#8212; PyPLUTO 1.3 documentation</title>
+    <title>pyPLUTO.imagefuncs.create_axes &#8212; PyPLUTO</title>
   
   
   
@@ -25,21 +25,21 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=6bda2a82" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=495685db" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
     <script src="../../../_static/documentation_options.js?v=c55cb9cb"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -100,12 +100,12 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
   
-  <div class="col-lg-3 navbar-header-items__start">
+  <div class=" navbar-header-items__start">
     
       <div class="navbar-item">
 
@@ -120,13 +120,13 @@
   
   
   
-    <p class="title logo__title">PyPLUTO 1.3 documentation</p>
+    <p class="title logo__title">PyPLUTO</p>
   
 </a></div>
     
   </div>
   
-  <div class="col-lg-9 navbar-header-items">
+  <div class=" navbar-header-items">
     
     <div class="me-auto navbar-header-items__center">
       
@@ -143,21 +143,21 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../loadclass.html">
-    Loading
+    Load
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../toolsmethods.html">
-    Manipulating
+    Tools
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../imageclass.html">
-    Plotting
+    Plot
   </a>
 </li>
 
@@ -168,44 +168,27 @@
   </a>
 </li>
 
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../gallery/index.html">
-    Gallery
-  </a>
-</li>
 
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../examples.html">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples.html">
     Examples
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../faq.html">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../faq.html">
     FAQs
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../contributing.html">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../contributing.html">
     Contribute
   </a>
 </li>
 
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -214,45 +197,47 @@
     
     <div class="navbar-header-items__end">
       
-        <div class="navbar-item navbar-persistent--container">
-          
-
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-        </div>
       
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
       
         <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/GiMattia/PyPLUTO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
       
     </div>
     
   </div>
   
-  
-    <div class="navbar-persistent--mobile">
-
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-    </div>
   
 
   
@@ -268,7 +253,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -293,21 +278,21 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../loadclass.html">
-    Loading
+    Load
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../toolsmethods.html">
-    Manipulating
+    Tools
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../imageclass.html">
-    Plotting
+    Plot
   </a>
 </li>
 
@@ -315,13 +300,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../gui.html">
     GUI
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../gallery/index.html">
-    Gallery
   </a>
 </li>
 
@@ -358,18 +336,39 @@
         
           <div class="navbar-item">
 
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/GiMattia/PyPLUTO" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
         
       </div>
     
@@ -407,7 +406,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -436,8 +435,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">islice</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Unpack</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Unpack</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -447,24 +446,13 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagemixin</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImageMixin</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagestate</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImageState</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.utils.inspector</span><span class="w"> </span><span class="kn">import</span> <span class="n">track_kwargs</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.utils.pperrors</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyPLUTOAxisError</span><span class="p">,</span> <span class="n">PyPLUTOInternalError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.utils.pperrors</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyPLUTOAxisError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.utils.ppwarnings</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">PPWarn</span><span class="p">,</span>
     <span class="n">PyPLUTOConflictWarning</span><span class="p">,</span>
     <span class="n">PyPLUTODeprecationWarning</span><span class="p">,</span>
     <span class="n">PyPLUTOOptionWarning</span><span class="p">,</span>
 <span class="p">)</span>
-
-<span class="n">defaults</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"left"</span><span class="p">:</span> <span class="mf">0.125</span><span class="p">,</span>
-    <span class="s2">"right"</span><span class="p">:</span> <span class="mf">0.9</span><span class="p">,</span>
-    <span class="s2">"top"</span><span class="p">:</span> <span class="mf">0.9</span><span class="p">,</span>
-    <span class="s2">"bottom"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
-    <span class="s2">"hspace"</span><span class="p">:</span> <span class="p">[],</span>
-    <span class="s2">"wspace"</span><span class="p">:</span> <span class="p">[],</span>
-    <span class="s2">"hratio"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">],</span>
-    <span class="s2">"wratio"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">],</span>
-<span class="p">}</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">CreateAxesManager</span><span class="p">(</span><span class="n">ImageMixin</span><span class="p">):</span>
@@ -481,7 +469,7 @@
 
 <div class="viewcode-block" id="CreateAxesManager.create_axes">
 <a class="viewcode-back" href="../../../create_axes.html#pyPLUTO.imagefuncs.create_axes.CreateAxesManager.create_axes">[docs]</a>
-    <span class="nd">@track_kwargs</span><span class="p">(</span><span class="n">extra_keys</span><span class="o">=</span><span class="nb">set</span><span class="p">(</span><span class="n">defaults</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+    <span class="nd">@track_kwargs</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">create_axes</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">_check</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
@@ -612,25 +600,52 @@
         <span class="n">nrow</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"nrow"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
         <span class="n">ncol</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ncol"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 
-        <span class="n">custom_plot</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">defaults</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+        <span class="c1"># The keywords of a layout placed by hand</span>
+        <span class="n">layout</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"left"</span><span class="p">,</span>
+            <span class="s2">"right"</span><span class="p">,</span>
+            <span class="s2">"top"</span><span class="p">,</span>
+            <span class="s2">"bottom"</span><span class="p">,</span>
+            <span class="s2">"hspace"</span><span class="p">,</span>
+            <span class="s2">"wspace"</span><span class="p">,</span>
+            <span class="s2">"hratio"</span><span class="p">,</span>
+            <span class="s2">"wratio"</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">custom_plot</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">layout</span> <span class="o">&amp;</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
 
         <span class="c1"># A layout placed by hand cannot also be a tight one: the layout wins</span>
         <span class="k">if</span> <span class="n">custom_plot</span><span class="p">:</span>
-            <span class="n">filtered_kwargs</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="n">key</span><span class="p">:</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">defaults</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
-            <span class="p">}</span>
-            <span class="n">wplot</span><span class="p">,</span> <span class="n">hplot</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">set_custom_axes</span><span class="p">(</span>
-                <span class="n">filtered_kwargs</span><span class="p">,</span> <span class="n">nrow</span><span class="p">,</span> <span class="n">ncol</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"tight"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"tight"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="n">warn</span> <span class="o">=</span> <span class="s2">"A custom layout cannot be tight: tight is set to False."</span>
+                <span class="n">PPWarn</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">warn</span><span class="p">,</span> <span class="n">PyPLUTOConflictWarning</span><span class="p">)</span>
+            <span class="n">hspace</span><span class="p">,</span> <span class="n">hratio</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">check_rowcol</span><span class="p">(</span>
+                <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"hratio"</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]),</span>
+                <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"hspace"</span><span class="p">,</span> <span class="p">[]),</span>
+                <span class="n">nrow</span><span class="p">,</span>
+                <span class="s2">"rows"</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">wspace</span><span class="p">,</span> <span class="n">wratio</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">check_rowcol</span><span class="p">(</span>
+                <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"wratio"</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]),</span>
+                <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"wspace"</span><span class="p">,</span> <span class="p">[]),</span>
+                <span class="n">ncol</span><span class="p">,</span>
+                <span class="s2">"cols"</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="c1"># Columns run from left to right, rows from top to bottom</span>
+            <span class="n">wplot</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">spans</span><span class="p">(</span>
+                <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="mf">0.125</span><span class="p">),</span>
+                <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"right"</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">),</span>
+                <span class="n">wspace</span><span class="p">,</span>
+                <span class="n">wratio</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">hplot</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">spans</span><span class="p">(</span>
+                <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"top"</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">),</span>
+                <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"bottom"</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span>
+                <span class="n">hspace</span><span class="p">,</span>
+                <span class="n">hratio</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="n">kwargs</span><span class="p">[</span><span class="s2">"tight"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">wplot</span><span class="p">,</span> <span class="n">hplot</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
-
-        <span class="c1"># Set figure size</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">fig</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">PyPLUTOInternalError</span><span class="p">(</span>
-                <span class="s2">"You need to create a figure before creating axes."</span><span class="p">,</span>
-            <span class="p">)</span>
 
         <span class="c1"># A size given is marked as chosen, so later calls keep it rather</span>
         <span class="c1"># than computing one from their rows and columns</span>
@@ -711,149 +726,129 @@
         <span class="k">return</span> <span class="n">ret_ax</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">set_custom_axes</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">spans</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">custom</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
-        <span class="n">nrow</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-        <span class="n">ncol</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-        <span class="n">tight</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]]:</span>
-<span class="w">        </span><span class="sd">"""Compute the position of every axis of a layout placed by hand.</span>
+        <span class="n">start</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">end</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">spaces</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+        <span class="n">ratios</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Divide the stretch from start to end among the rows or columns.</span>
 
-<span class="sd">        The borders, spaces and ratios given -- or their defaults -- fix the</span>
-<span class="sd">        left side and width of every column and the bottom and height of</span>
-<span class="sd">        every row, in figure units. Such a layout cannot also be tight,</span>
-<span class="sd">        since a tight layout moves the axes: create_axes switches it off,</span>
-<span class="sd">        and a tight asked for with the layout is refused with a warning.</span>
+<span class="sd">        The stretch, less the spaces between them, is split by the ratios.</span>
+<span class="sd">        Columns go from left to right and rows from top to bottom, so each</span>
+<span class="sd">        one is given by its lower side and its size, in either direction:</span>
+<span class="sd">        [left, width] for a column, [bottom, height] for a row.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        - custom (not optional): dict[str, Any]</span>
-<span class="sd">            The layout keywords with their defaults: left, right, top,</span>
-<span class="sd">            bottom, hspace, wspace, hratio, wratio.</span>
-<span class="sd">        - ncol (not optional): int</span>
-<span class="sd">            The number of columns.</span>
-<span class="sd">        - nrow (not optional): int</span>
-<span class="sd">            The number of rows.</span>
-<span class="sd">        - tight: bool | None, default None</span>
-<span class="sd">            The tight keyword given with the layout, if any.</span>
+<span class="sd">        - end (not optional): float</span>
+<span class="sd">            Where the last row or column ends: right, or bottom.</span>
+<span class="sd">        - ratios (not optional): list[float]</span>
+<span class="sd">            The ratio of each row or column, one more than the spaces.</span>
+<span class="sd">        - spaces (not optional): list[float]</span>
+<span class="sd">            The space between two rows or columns.</span>
+<span class="sd">        - start (not optional): float</span>
+<span class="sd">            Where the first row or column starts: left, or top.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        - tuple[list[list[float]], list[list[float]]]</span>
-<span class="sd">            The [left, width] of every column and [bottom, height] of every</span>
-<span class="sd">            row.</span>
+<span class="sd">        - list[list[float]]</span>
+<span class="sd">            The [lower side, size] of every row or column, in order.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
-<span class="sd">        - Example #1: two columns with a wider left border</span>
+<span class="sd">        - Example #1: two columns between 0.1 and 0.9, the first twice as wide</span>
 
-<span class="sd">            &gt;&gt;&gt; self.set_custom_axes(dict(defaults, left=0.2), 1, 2)</span>
+<span class="sd">            &gt;&gt;&gt; self.spans(0.1, 0.9, [0.2], [2.0, 1.0])</span>
+<span class="sd">            [[0.1, 0.4], [0.7, 0.2]]</span>
+
+<span class="sd">        - Example #2: two equal rows between 0.9 and 0.1, from the top</span>
+
+<span class="sd">            &gt;&gt;&gt; self.spans(0.9, 0.1, [0.2], [1.0, 1.0])</span>
+<span class="sd">            [[0.6, 0.3], [0.1, 0.3]]</span>
 
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">tight</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">warn</span> <span class="o">=</span> <span class="s2">"A custom layout cannot be tight: tight is set to False."</span>
-            <span class="n">PPWarn</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">warn</span><span class="p">,</span> <span class="n">PyPLUTOConflictWarning</span><span class="p">)</span>
+        <span class="n">step</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">end</span> <span class="o">&gt;</span> <span class="n">start</span> <span class="k">else</span> <span class="o">-</span><span class="mf">1.0</span>
+        <span class="n">free</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">end</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span> <span class="o">-</span> <span class="nb">sum</span><span class="p">(</span><span class="n">spaces</span><span class="p">)</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">ratios</span><span class="p">)</span>
+        <span class="n">sides</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">position</span> <span class="o">=</span> <span class="n">start</span>
+        <span class="k">for</span> <span class="n">ratio</span><span class="p">,</span> <span class="n">space</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ratios</span><span class="p">,</span> <span class="p">[</span><span class="o">*</span><span class="n">spaces</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">size</span> <span class="o">=</span> <span class="n">free</span> <span class="o">*</span> <span class="n">ratio</span> <span class="o">/</span> <span class="n">total</span>
+            <span class="n">sides</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">position</span> <span class="k">if</span> <span class="n">step</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">position</span> <span class="o">-</span> <span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">])</span>
+            <span class="n">position</span> <span class="o">+=</span> <span class="n">step</span> <span class="o">*</span> <span class="p">(</span><span class="n">size</span> <span class="o">+</span> <span class="n">space</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">sides</span>
 
-        <span class="n">hspace</span><span class="p">,</span> <span class="n">hratio</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_check_rowcol</span><span class="p">(</span>
-            <span class="n">custom</span><span class="p">[</span><span class="s2">"hratio"</span><span class="p">],</span>
-            <span class="n">custom</span><span class="p">[</span><span class="s2">"hspace"</span><span class="p">],</span>
-            <span class="n">nrow</span><span class="p">,</span>
-            <span class="s2">"rows"</span><span class="p">,</span>
-        <span class="p">)</span>
-        <span class="n">wspace</span><span class="p">,</span> <span class="n">wratio</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_check_rowcol</span><span class="p">(</span>
-            <span class="n">custom</span><span class="p">[</span><span class="s2">"wratio"</span><span class="p">],</span>
-            <span class="n">custom</span><span class="p">[</span><span class="s2">"wspace"</span><span class="p">],</span>
-            <span class="n">ncol</span><span class="p">,</span>
-            <span class="s2">"cols"</span><span class="p">,</span>
-        <span class="p">)</span>
-
-        <span class="n">hsize</span> <span class="o">=</span> <span class="n">custom</span><span class="p">[</span><span class="s2">"top"</span><span class="p">]</span> <span class="o">-</span> <span class="n">custom</span><span class="p">[</span><span class="s2">"bottom"</span><span class="p">]</span> <span class="o">-</span> <span class="nb">sum</span><span class="p">(</span><span class="n">hspace</span><span class="p">)</span>
-        <span class="n">wsize</span> <span class="o">=</span> <span class="n">custom</span><span class="p">[</span><span class="s2">"right"</span><span class="p">]</span> <span class="o">-</span> <span class="n">custom</span><span class="p">[</span><span class="s2">"left"</span><span class="p">]</span> <span class="o">-</span> <span class="nb">sum</span><span class="p">(</span><span class="n">wspace</span><span class="p">)</span>
-        <span class="n">htot</span><span class="p">,</span> <span class="n">wtot</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">hratio</span><span class="p">),</span> <span class="nb">sum</span><span class="p">(</span><span class="n">wratio</span><span class="p">)</span>
-        <span class="n">ll</span><span class="p">,</span> <span class="n">tt</span> <span class="o">=</span> <span class="n">custom</span><span class="p">[</span><span class="s2">"left"</span><span class="p">],</span> <span class="n">custom</span><span class="p">[</span><span class="s2">"top"</span><span class="p">]</span>
-        <span class="n">hplot</span><span class="p">,</span> <span class="n">wplot</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
-
-        <span class="c1"># Computes left, right of every ax</span>
-        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">islice</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">ncol</span><span class="p">),</span> <span class="n">ncol</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
-            <span class="n">rr</span> <span class="o">=</span> <span class="n">wsize</span> <span class="o">*</span> <span class="n">wratio</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">wtot</span>
-            <span class="n">wplot</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">ll</span><span class="p">,</span> <span class="n">rr</span><span class="p">])</span>
-            <span class="n">ll</span> <span class="o">+=</span> <span class="n">rr</span> <span class="o">+</span> <span class="n">wspace</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-
-        <span class="c1"># Computes top, bottom of every ax</span>
-        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">islice</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">nrow</span><span class="p">),</span> <span class="n">nrow</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
-            <span class="n">bb</span> <span class="o">=</span> <span class="n">tt</span> <span class="o">-</span> <span class="n">hsize</span> <span class="o">*</span> <span class="n">hratio</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">htot</span>
-            <span class="n">hplot</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">bb</span><span class="p">,</span> <span class="n">tt</span> <span class="o">-</span> <span class="n">bb</span><span class="p">])</span>
-            <span class="n">tt</span> <span class="o">=</span> <span class="n">bb</span> <span class="o">-</span> <span class="n">hspace</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-
-        <span class="c1"># Append the last items without extra space</span>
-        <span class="n">rr</span> <span class="o">=</span> <span class="n">wsize</span> <span class="o">*</span> <span class="n">wratio</span><span class="p">[</span><span class="n">ncol</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">wtot</span>
-        <span class="n">wplot</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">ll</span><span class="p">,</span> <span class="n">rr</span><span class="p">])</span>
-
-        <span class="n">bb</span> <span class="o">=</span> <span class="n">tt</span> <span class="o">-</span> <span class="n">hsize</span> <span class="o">*</span> <span class="n">hratio</span><span class="p">[</span><span class="n">nrow</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">htot</span>
-        <span class="n">hplot</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">bb</span><span class="p">,</span> <span class="n">tt</span> <span class="o">-</span> <span class="n">bb</span><span class="p">])</span>
-        <span class="k">return</span> <span class="n">wplot</span><span class="p">,</span> <span class="n">hplot</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_check_rowcol</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_rowcol</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">ratio</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
-        <span class="n">space</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">],</span>
+        <span class="n">ratio</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">space</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span>
         <span class="n">length</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
         <span class="n">func</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">"""Check the width and spacing of the plots on a single row or column.</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Check the ratios and spaces of the rows or of the columns.</span>
+
+<span class="sd">        A sequence is a value per row or column, a number is one ratio, or</span>
+<span class="sd">        the same space between every row or column. What is missing is</span>
+<span class="sd">        filled with a ratio of 1.0 and a space of 0.1; what is left over is</span>
+<span class="sd">        dropped, with a warning.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        - ratio: list[float]</span>
-<span class="sd">            the ratio of the rows or columns</span>
-<span class="sd">        - space: list[float]</span>
-<span class="sd">            the space between the rows or columns</span>
-<span class="sd">        - length: int</span>
-<span class="sd">            the number of rows or columns in the single row or column</span>
-<span class="sd">        - func: str</span>
-<span class="sd">            the function to check (rows or cols)</span>
+<span class="sd">        - func (not optional): str</span>
+<span class="sd">            Which of the two is checked: 'rows' or 'cols'.</span>
+<span class="sd">        - length (not optional): int</span>
+<span class="sd">            The number of rows or columns.</span>
+<span class="sd">        - ratio (not optional): Sequence[float] | float</span>
+<span class="sd">            The ratios of the rows or columns.</span>
+<span class="sd">        - space (not optional): Sequence[float] | float</span>
+<span class="sd">            The spaces between the rows or columns.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        - tuple[list[float], list[float]]</span>
+<span class="sd">            The length - 1 spaces and the length ratios.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
-<span class="sd">        - Example #1: ratio and space are given correctly (rows)</span>
+<span class="sd">        - Example #1: three rows, given in full</span>
 
-<span class="sd">            &gt;&gt;&gt; _check_rowcol([1, 2, 3], [0.1, 0.2], 3, "rows")</span>
+<span class="sd">            &gt;&gt;&gt; self.check_rowcol([1, 2, 3], [0.1, 0.2], 3, "rows")</span>
 
-<span class="sd">        - Example #2: ratio and space are given incorrectly (rows) (warning)</span>
+<span class="sd">        - Example #2: three rows, the same space between them</span>
 
-<span class="sd">            &gt;&gt;&gt; _check_rowcol([], 0.1, 3, "rows")</span>
+<span class="sd">            &gt;&gt;&gt; self.check_rowcol([], 0.1, 3, "rows")</span>
 
-<span class="sd">        - Example #3: ratio and space are given correctly (cols)</span>
+<span class="sd">        - Example #3: two columns, the first twice as wide</span>
 
-<span class="sd">            &gt;&gt;&gt; _check_rowcol([1, 2, 3], [0.1, 0.2], 3, "cols")</span>
+<span class="sd">            &gt;&gt;&gt; self.check_rowcol(2.0, (), 2, "cols")</span>
 
 <span class="sd">        """</span>
         <span class="n">rat</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"rows"</span><span class="p">:</span> <span class="s2">"hratio"</span><span class="p">,</span> <span class="s2">"cols"</span><span class="p">:</span> <span class="s2">"wratio"</span><span class="p">}</span>
         <span class="n">spc</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"rows"</span><span class="p">:</span> <span class="s2">"hspace"</span><span class="p">,</span> <span class="s2">"cols"</span><span class="p">:</span> <span class="s2">"wspace"</span><span class="p">}</span>
 
-        <span class="c1"># Check if space is a list</span>
-        <span class="n">newspace</span> <span class="o">=</span> <span class="n">space</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">space</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="k">else</span> <span class="p">[</span><span class="n">space</span><span class="p">]</span>
-        <span class="n">space</span> <span class="o">=</span> <span class="n">space</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">space</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="k">else</span> <span class="n">newspace</span> <span class="o">*</span> <span class="p">(</span><span class="n">length</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="c1"># A number is one ratio, or the same space between every row or column</span>
+        <span class="n">ratios</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ratio</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ratio</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">)</span> <span class="k">else</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">ratio</span><span class="p">)]</span>
+        <span class="n">spaces</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">list</span><span class="p">(</span><span class="n">space</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">space</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">)</span>
+            <span class="k">else</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">space</span><span class="p">)]</span> <span class="o">*</span> <span class="p">(</span><span class="n">length</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="p">)</span>
 
         <span class="c1"># Fill the lists with the default values</span>
-        <span class="n">ratio</span> <span class="o">=</span> <span class="n">ratio</span> <span class="o">+</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">length</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">ratio</span><span class="p">))</span>
-        <span class="n">space</span> <span class="o">=</span> <span class="n">space</span> <span class="o">+</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">length</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">space</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">ratios</span> <span class="o">+=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">length</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">ratios</span><span class="p">))</span>
+        <span class="n">spaces</span> <span class="o">+=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">length</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">spaces</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
 
         <span class="c1"># Check if the lists have the correct length</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ratio</span><span class="p">)</span> <span class="o">!=</span> <span class="n">length</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ratios</span><span class="p">)</span> <span class="o">!=</span> <span class="n">length</span><span class="p">:</span>
             <span class="n">warn</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"WARNING! </span><span class="si">{</span><span class="n">rat</span><span class="p">[</span><span class="n">func</span><span class="p">]</span><span class="si">}</span><span class="s2"> has wrong length!"</span>
             <span class="n">PPWarn</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">warn</span><span class="p">,</span> <span class="n">PyPLUTOOptionWarning</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">space</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">!=</span> <span class="n">length</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">spaces</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">!=</span> <span class="n">length</span><span class="p">:</span>
             <span class="n">warn</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"WARNING! </span><span class="si">{</span><span class="n">spc</span><span class="p">[</span><span class="n">func</span><span class="p">]</span><span class="si">}</span><span class="s2"> has wrong length!"</span>
             <span class="n">PPWarn</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">warn</span><span class="p">,</span> <span class="n">PyPLUTOOptionWarning</span><span class="p">)</span>
 
-        <span class="c1"># End of the function. Return the lists</span>
-        <span class="k">return</span> <span class="n">space</span><span class="p">[:</span> <span class="n">length</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="n">ratio</span><span class="p">[:</span><span class="n">length</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">spaces</span><span class="p">[:</span> <span class="n">length</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="n">ratios</span><span class="p">[:</span><span class="n">length</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">add_ax</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">i</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Add the axhes properties to the class info variables.</span>
@@ -1028,8 +1023,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1062,7 +1057,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>

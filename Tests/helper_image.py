@@ -193,11 +193,10 @@ GHOST_KWARGS: dict[str, set[str]] = {}
 NO_KWARGS = {"animate", "savefig"}
 
 # The tables that no facade method unpacks, and where they are unpacked
-# instead: the constructor, and a manager method Image never exposes. Written
-# as "module:Class.method" so the test can resolve and check each one.
+# instead: the constructor. Written as "module:Class.method" so the test can
+# resolve and check each one.
 OTHER_KWARGS: dict[str, str] = {
     "FigureKwargs": "pyPLUTO.image:Image.__init__",
-    "SetLocKwargs": "pyPLUTO.imagefuncs.zoom:ZoomManager.place_inset_loc",
 }
 
 # The keywords read only when the Image is built, so the constructor takes

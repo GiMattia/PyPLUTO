@@ -241,17 +241,19 @@ class ColorbarManager(ImageMixin):
         # Contour lines keep their levels even when drawn in a fixed color:in
         # that case colors is not None (while it is None for a colormap)
         if pcm is None:
-            drawn = [
-                c
-                for c in axs.collections
-                if c.get_array() is not None
-                and getattr(c, "colors", None) is None
-            ]
-            if len(drawn) == 0:
+            mappable = next(
+                (
+                    c
+                    for c in reversed(axs.collections)
+                    if c.get_array() is not None
+                    and getattr(c, "colors", None) is None
+                ),
+                None,
+            )
+            if mappable is None:
                 raise PyPLUTODataError(
                     "No collection colored by data is present on the axis.",
                 )
-            mappable = drawn[-1]
         else:
             mappable = pcm
 
@@ -262,7 +264,6 @@ class ColorbarManager(ImageMixin):
             mappable = ScalarMappable(norm=mappable.norm, cmap=mappable.cmap)
 
         # Assign the colorbar axis, if cax is None create a new one
-        bar: Axes
         if cax is None:
             # The gap starts past the tick labels and titles on that side
             pad = kwargs.get("cpad", 0.07) + self.side_space(axs, cpos)

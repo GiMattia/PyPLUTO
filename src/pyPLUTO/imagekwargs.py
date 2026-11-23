@@ -58,15 +58,11 @@ class FigureKwargs(ImageKwargs, total=False):
     withwhite: bool
 
 
-class CreateAxesKwargs(ImageKwargs, total=False):
-    """Keyword arguments for creating axes."""
+class PlaceKwargs(TypedDict, total=False):
+    """Keywords that place, project and share an axis, laying out no others."""
 
     bottom: float
-    hratio: Sequence[float] | float
-    hspace: Sequence[float] | float
     left: float
-    ncol: int
-    nrow: int
     proj: str
     right: float
     sharex: bool | int | Literal["all", "row", "col"] | Axes | None
@@ -78,6 +74,15 @@ class CreateAxesKwargs(ImageKwargs, total=False):
         bool | int | Literal["all", "row", "col"] | Axes | None
     )  # deprecated, use "sharey"
     top: float
+
+
+class CreateAxesKwargs(ImageKwargs, PlaceKwargs, total=False):
+    """Keyword arguments for creating axes."""
+
+    hratio: Sequence[float] | float
+    hspace: Sequence[float] | float
+    ncol: int
+    nrow: int
     wratio: Sequence[float] | float
     wspace: Sequence[float] | float
 
@@ -127,15 +132,14 @@ class SetTitleKwargs(TypedDict, total=False):
     ytitle: str | None
 
 
-class SetAxisKwargs(
-    CreateAxesKwargs,
+class AxisKwargs(
     MinorTicksKwargs,
     SetTitleKwargs,
     CheckRangeKwargs,
     SetScalesKwargs,
     total=False,
 ):
-    """Keyword argument for set axis."""
+    """Keywords that style an axis already there."""
 
     aspect: float | Literal["auto", "equal"]
     axalpha: float
@@ -146,6 +150,10 @@ class SetAxisKwargs(
     xtickslabels: str | list[str] | list[float] | bool | None
     yticks: list[float] | bool | None
     ytickslabels: str | list[str] | list[float] | bool | None
+
+
+class SetAxisKwargs(CreateAxesKwargs, AxisKwargs, total=False):
+    """Keyword argument for set axis."""
 
 
 class LegendKwargs(CreateAxesKwargs, total=False):
@@ -188,8 +196,8 @@ class ShowGridKwargs(PlotKwargs, total=False):
     everyy: int
 
 
-class ColorbarKwargs(CreateAxesKwargs, total=False):
-    """Keyword arguments for setting colorbars."""
+class BarKwargs(TypedDict, total=False):
+    """Keywords that draw a colorbar, without laying out its axis."""
 
     clabel: str
     cpad: float
@@ -201,7 +209,11 @@ class ColorbarKwargs(CreateAxesKwargs, total=False):
     fillmap: bool
 
 
-class ColorScaleKwargs(ColorbarKwargs, SetAxisKwargs, total=False):
+class ColorbarKwargs(CreateAxesKwargs, BarKwargs, total=False):
+    """Keyword arguments for setting colorbars."""
+
+
+class ColorScaleKwargs(BarKwargs, AxisKwargs, total=False):
     """Keyword arguments for the colour scale of a plot coloured by a value."""
 
     alpha: float
@@ -212,12 +224,18 @@ class ColorScaleKwargs(ColorbarKwargs, SetAxisKwargs, total=False):
     vmax: float
 
 
-class Base2DplotKwargs(ColorScaleKwargs, total=False):
-    """Keyword arguments for base 2D plots, drawn on a grid."""
+class GridKwargs(TypedDict, total=False):
+    """Keywords that give a 2D quantity its grid."""
 
     transpose: bool
     x1: np.ndarray
     x2: np.ndarray
+
+
+class Base2DplotKwargs(
+    ColorScaleKwargs, GridKwargs, CreateAxesKwargs, total=False
+):
+    """Keyword arguments for base 2D plots, drawn on a grid."""
 
 
 class DisplayKwargs(Base2DplotKwargs, total=False):
@@ -280,22 +298,14 @@ class VolumeKwargs(Base2DplotKwargs, total=False):
     roll: float
 
 
-class SetLocKwargs(TypedDict, total=False):
-    """Keyword arguments for setting location."""
+class ZoomKwargs(ColorScaleKwargs, GridKwargs, PlaceKwargs, total=False):
+    """Keyword arguments for zoom: it places an inset, and lays out no axes."""
 
-    left: float
-    bottom: float
-    right: float
-    top: float
-    width: float
-    height: float
-
-
-class ZoomKwargs(DisplayKwargs, total=False):
-    """Keyword arguments for base zoom functionality."""
-
+    fontsize: float | int
     height: float
     pos: list[float]
+    shading: Literal["flat", "nearest", "gouraud", "auto"] | None
+    tight: bool
     var: ArrayLike
     width: float
     zoomcolor: str

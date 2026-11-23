@@ -2,32 +2,36 @@
 
 from __future__ import annotations
 
-from typing import Unpack
+from typing import Literal, Unpack
 
 import numpy as np
 from matplotlib.artist import Artist
 from matplotlib.axes import Axes
 from matplotlib.collections import (
-    Collection,
     LineCollection,
     PathCollection,
     QuadMesh,
 )
 from matplotlib.contour import ContourSet
 from matplotlib.lines import Line2D
+from numpy.typing import ArrayLike
 
 from pyPLUTO.imagefuncs.colorbar import ColorbarManager
 from pyPLUTO.imagefuncs.create_axes import CreateAxesManager
 from pyPLUTO.imagefuncs.display import DisplayManager
-from pyPLUTO.imagefuncs.imagetools import ImageToolsManager
+from pyPLUTO.imagefuncs.imagetools import CSCALES, ImageToolsManager
 from pyPLUTO.imagefuncs.range import RangeManager
 from pyPLUTO.imagefuncs.set_axis import AxisManager
-from pyPLUTO.imagekwargs import SetLocKwargs, ZoomKwargs
+from pyPLUTO.imagekwargs import ZoomKwargs
 from pyPLUTO.imagemixin import ImageMixin
 from pyPLUTO.imagestate import ImageState
 from pyPLUTO.utils.inspector import track_kwargs
 from pyPLUTO.utils.pperrors import PyPLUTODataError
-from pyPLUTO.utils.ppwarnings import PPWarn, PyPLUTOConflictWarning
+from pyPLUTO.utils.ppwarnings import (
+    PPWarn,
+    PyPLUTOBehaviorWarning,
+    PyPLUTOConflictWarning,
+)
 
 
 class ZoomManager(ImageMixin):
@@ -60,11 +64,11 @@ class ZoomManager(ImageMixin):
         The inset is an axis inside the parent, filled with what the parent
         shows, seen closer: every line and collection -- maps, curves, points,
         contour lines, streamlines, grids -- is copied, in the order it was
-        drawn, and the region it shows is marked on the parent. With var, a
-        different 2D quantity is drawn in place of the map, on the same grid,
-        with a colormap, a scale and a colorbar of its own; what was drawn
-        over the map is still copied on top. Texts, legends and the arrows of
-        streamlines are not copied.
+        drawn, and the region it shows is marked on the parent. Texts, legends
+        and the arrows of streamlines are not copied. With var, only var is
+        drawn, a 2D quantity on the grid of the map, with a colormap, a scale
+        and a colorbar of its own; anything else can be drawn on the returned
+        inset afterwards.
 
         The inset is placed in units of its parent: by pos, or by a start and
         a size in each direction, from 0.6 and spanning 0.15 unless told
@@ -100,19 +104,20 @@ class ZoomManager(ImageMixin):
             Sets the label of the colorbar.
         - cmap: str, default the map's
             The colormap of the map in the inset: it restyles the copy, or is
-            the colormap of var. Some useful colormaps are: plasma, magma,
-            seismic. Please avoid colormaps like jet or rainbow, which are not
-            perceptively uniform and not suited for people with vision
-            deficiencies.
+            the colormap of var. With var, the default is 'plasma'. Some
+            useful colormaps are: plasma, magma, seismic. Please avoid
+            colormaps like jet or rainbow, which are not perceptively uniform
+            and not suited for people with vision deficiencies.
         - cpad: float, default 0.07
             The space between the inset and its colorbar, in inches.
         - cpos: {'top','bottom','left','right'}, default None
-            Gives the map of the inset a colorbar on that side. If not
-            defined, no colorbar is shown. It switches the tight layout of
-            the figure off.
-        - cscale: {'linear','log','symlog','twoslope'}, default the map's
-            The color scale of the map in the inset: it restyles the copy, or
-            is the scale of var.
+            Gives the map of the inset a colorbar on that side, and switches
+            the tight layout of the figure off. If not defined, no colorbar is
+            shown; with no map to zoom, none is drawn, with a warning.
+        - cscale: str, default the map's
+            The color scale of the map in the inset: 'linear', 'log',
+            'symlog', 'twoslope', 'power' or 'asinh'. It restyles the copy,
+            or is the scale of var. With var, the default is 'linear'.
         - cticks: {[float], None}, default None
             If enabled (and different from None), sets manually the ticks on
             the colorbar.
@@ -124,10 +129,6 @@ class ZoomManager(ImageMixin):
         - extendrect: bool, default False
             If True, the colorbar extensions are rectangular instead of
             triangular.
-        - figsize: list[float], default varies
-            Sets the figure size. The default is [6*sqrt(ncol), 5*sqrt(nrow)],
-            computed from the number of rows and columns (or [8,5] for a single
-            plot).
         - fillmap: bool, default True
             For contour lines only: if True, the colorbar is continuous on
             their color scale, as for a map; if False, it is matplotlib's own,
@@ -139,13 +140,6 @@ class ZoomManager(ImageMixin):
             grids. If 'x' or 'y' it enables only the x- or y-axis grid.
         - height: float, default 0.15
             The height of the inset, in units of the parent axis.
-        - hratio: [float], default [1.0]
-            Ratio between the rows of the plot. The default is that every plot
-            row has the same height.
-        - hspace: [float], default []
-            The space between plot rows (in figure units). If not enough or too
-            many spaces are considered, the program will remove the excess and
-            fill the lacks with [0.1].
         - labelsize: float, default fontsize
             Sets the labels fontsize (which is the same for both labels). The
             default value corresponds to the value of the keyword 'fontsize'.
@@ -154,30 +148,26 @@ class ZoomManager(ImageMixin):
         - minorticks: str, default None
             If not None enables the minor ticks on the plot (for both grid
             axes).
-        - ncol: int, default 1
-            The number of columns of subplots.
-        - nrow: int, default 1
-            The number of rows of subplots.
         - pos: [float,float,float,float], default None
             The four sides of the inset, as [left, right, bottom, top], in
             units of the parent axis. If missing, the inset is placed by left,
             bottom, right, top, width and height.
         - proj: str, default None
-            Custom projection for the plot (e.g. 3D). Recommended only if
-            needed. WARNING: pyPLUTO does not support 3D plotting for now, only
-            3D axes. The 3D plot feature will be available in future releases.
+            The projection of the inset (e.g. '3d', 'polar').
         - right: float, default left + width
             The right side of the inset, in units of the parent axis. It wins
             over width: alone it moves left, and with a width as well left is
             taken back from the two, with a warning.
         - shading: {'flat', 'nearest', 'auto', 'gouraud'}, default 'auto'
             With var only: the shading of var. A copied map keeps its own.
-            The shading between the grid points. If not defined, the shading
-            will be one between 'flat' and 'nearest' depending on the size of
-            the x, y and z arrays. The 'flat' shading works only if, given a
-            NxM z-array, the x- and y-arrays have sizes of, respectively, N+1
-            and M+1. All the other shadings require a N x-array and a M
-            y-array.
+            On the grid of the map, var takes the shading of the map: another
+            one given, except 'auto', is replaced, with a warning. With x1 and
+            x2, the shading between the grid points. If not defined, the
+            shading will be one between 'flat' and 'nearest' depending on the
+            size of the x, y and z arrays. The 'flat' shading works only if,
+            given a NxM z-array, the x- and y-arrays have sizes of,
+            respectively, N+1 and M+1. All the other shadings require a N
+            x-array and a M y-array.
         - sharex: bool | int | 'all' | 'row' | 'col' | Axes, default None
             Shares the x-axis: True or 'all' with the first axis (in
             create_axes, the first of those it makes), an index with that
@@ -190,8 +180,6 @@ class ZoomManager(ImageMixin):
             Shares the y-axis, as sharex does.
         - shareyaxes: bool | int | 'all' | 'row' | 'col' | Axes, default None
             Deprecated, use sharey.
-        - suptitle: str, default None
-            Creates a figure title over all the subplots.
         - ticksdir: {'in', 'out'}, default 'in'
             Sets the ticks direction. The default option is 'in'.
         - tickssize: float | bool, default True
@@ -215,24 +203,25 @@ class ZoomManager(ImageMixin):
             is taken back from the two, with a warning.
         - transpose: True/False, default False
             With var only: declares var as var[y, x] instead of var[x, y].
-        - tresh: float, default max(abs(vmin),vmax)*0.01
-            The threshold of a symlog or twoslope scale in the inset.
+        - tresh: float, default the map's
+            The parameter of the color scale in the inset: the linear range
+            of symlog, the center of twoslope, the exponent of power, the
+            linear width of asinh. A copy keeps the one of its map if the
+            scale stays the same; otherwise, and for var, it is
+            max(abs(vmin), vmax)*0.01.
         - var: np.ndarray, default None
-            A 2D quantity, indexed as var[x, y], drawn in place of the map of
-            the parent, on its grid unless x1 and x2 are given.
+            A 2D quantity, indexed as var[x, y], drawn alone in the inset in
+            place of the map of the parent, on its grid unless x1 and x2 are
+            given. On the grid of the map, var must have a value for each
+            cell, or an error is raised.
         - vmax: float, default the map's
-            The top of the color scale in the inset.
+            The top of the color scale in the inset. With var, the default is
+            the maximum of var.
         - vmin: float, default the map's
-            The bottom of the color scale in the inset.
+            The bottom of the color scale in the inset. With var, the default
+            is the minimum of var.
         - width: float, default 0.15
             The width of the inset, in units of the parent axis.
-        - wratio: [float], default [1.0]
-            Ratio between the columns of the plot. The default is that every
-            plot column has the same width.
-        - wspace: [float], default []
-            The space between plot columns (in figure units). If not enough or
-            too many spaces are considered, the program will remove the excess
-            and fill the lacks with [0.1].
         - x1: np.ndarray, default the grid of the map
             With var only, and together with x2: the x-coordinates of var.
         - x2: np.ndarray, default the grid of the map
@@ -282,7 +271,8 @@ class ZoomManager(ImageMixin):
         - ytresh: float
             The threshold parameter for the y-axis symlog/asinh scale.
         - zoomcolor: str, default 'k'
-            Sets the color of the inset zoom lines.
+            The color of the zoom lines and, when given, of the frame of the
+            inset.
         - zoomlines: bool, default True
             Keyword in order to add/remove the inset zoom lines. The default
             option is True.
@@ -322,56 +312,84 @@ class ZoomManager(ImageMixin):
             >>> I.zoom(var=var2, xrange=[1, 10], yrange=[10, 20])
 
         """
-        # The colorbar of an inset is an axis tight_layout cannot handle, so
-        # it would warn on every later layout: switched off for the figure,
-        # but only then, since an inset alone lays out fine
-        if kwargs.get("cpos") is not None:
-            self.state.tight = False
-
         # Find the axis to zoom into: its keywords are not passed, since left,
         # right, top and bottom place the inset and must not lay out new axes
         ax, _ = self.ImageToolsManager.assign_ax(ax, _check=False)
 
-        # Sets position of the zoom
-        if pos := kwargs.get("pos"):
-            axins = self.place_inset_pos(ax, pos)
-        else:
-            axins = self.place_inset_loc(ax, _check=False, **kwargs)
-        kwargs["fontsize"] = kwargs.get("fontsize", self.state.fontsize)
-        kwargs["titlesize"] = kwargs.get("titlesize", self.state.fontsize)
+        # Where the inset goes, in units of the parent, and its projection
+        bounds = self.inset_bounds(
+            kwargs.get("pos"),
+            (kwargs.get("left"), kwargs.get("width"), kwargs.get("right")),
+            (kwargs.get("bottom"), kwargs.get("height"), kwargs.get("top")),
+        )
+        axins = ax.inset_axes(bounds, projection=kwargs.get("proj"))
+        kwargs.setdefault("fontsize", self.state.fontsize)
+        kwargs.setdefault("titlesize", self.state.fontsize)
 
-        self.state.ax.append(axins)
+        # The inset is numbered before it joins the axes, as in create_axes
         self.CreateAxesManager.add_ax(axins, len(self.state.ax))
+        self.state.ax.append(axins)
 
-        # Set ticks (None is the default value)
-        if "xticks" not in kwargs:
-            kwargs["xticks"] = None
-        if "yticks" not in kwargs:
-            kwargs["yticks"] = None
+        # An inset has no ticks unless asked for
+        kwargs.setdefault("xticks", None)
+        kwargs.setdefault("yticks", None)
 
         self.AxisManager.set_axis(ax=axins, _check=False, **kwargs)
         self.ImageToolsManager.hide_text(
             self.state.ax.index(axins), axins.texts
         )
 
-        # The inset shows what the parent shows, or var in place of its map
-        self.zoomcopy(ax, axins, _check=False, **kwargs)
+        # The inset shows var in place of the map, or a copy of the parent
+        if "var" in kwargs:
+            kwargs["var"], kwargs["x1"], kwargs["x2"], shading = self.zoomgrid(
+                ax,
+                kwargs["var"],
+                (kwargs.get("x1"), kwargs.get("x2")),
+                kwargs.get("transpose", False),
+            )
+            kwargs["shading"] = self.zoomshading(shading, kwargs.get("shading"))
+            # The bar of an inset breaks tight_layout, now and later
+            if kwargs.get("cpos") is not None:
+                self.state.tight = False
+            self.DisplayManager.display(ax=axins, _check=False, **kwargs)
+        else:
+            meshes = self.zoomcopy(ax, axins, None)
 
-        # The copies are made after set_axis, so they take the inset's
-        # axalpha now
+            # The map keywords restyle the copied maps
+            cmap = self.ImageToolsManager.find_cmap(kwargs.get("cmap"))
+            if cmap is not None:
+                for mesh in meshes:
+                    mesh.set_cmap(cmap)
+            if kwargs.keys() & {"cscale", "vmin", "vmax", "tresh"}:
+                for mesh in meshes:
+                    self.rescale(
+                        mesh,
+                        kwargs.get("cscale"),
+                        (kwargs.get("vmin"), kwargs.get("vmax")),
+                        kwargs.get("tresh"),
+                    )
+            if kwargs.get("cpos") is not None and meshes:
+                self.state.tight = False
+                self.ColorbarManager.colorbar(meshes[0], _check=False, **kwargs)
+            elif kwargs.get("cpos") is not None:
+                warn = "The axis has no map to zoom: no colorbar is drawn."
+                PPWarn.warn(warn, PyPLUTOBehaviorWarning)
+
+        # The inset shows the window of the parent unless one is given, and
+        # the copies, made after set_axis, take the inset's axalpha now
         nins = self.state.ax.index(axins)
+        fix = self.RangeManager.fixrange
+        if "xrange" not in kwargs:
+            self.RangeManager.set_xrange(axins, nins, list(ax.get_xlim()), fix)
+        if "yrange" not in kwargs:
+            self.RangeManager.set_yrange(axins, nins, list(ax.get_ylim()), fix)
         if (axalpha := self.state.axalpha[nins]) is not None:
             self.AxisManager.set_axalpha(axins, nins, axalpha)
 
-        # Indicates the inset zoom
-        zoomc = kwargs.get("zoomcolor", "k")
-        if kwargs.get("zoomlines", True) is True:
-            ax.indicate_inset_zoom(axins, edgecolor=zoomc)
-
-        axins.spines["left"].set_color(zoomc)
-        axins.spines["bottom"].set_color(zoomc)
-        axins.spines["right"].set_color(zoomc)
-        axins.spines["top"].set_color(zoomc)
+        # The zoom lines on the parent, and the frame of the inset
+        self.mark_inset(
+            ax, axins, kwargs.get("zoomcolor"), kwargs.get("zoomlines", True)
+        )
 
         # An inset is a detail of its panel: the panel stays the last
         # considered axis
@@ -379,26 +397,14 @@ class ZoomManager(ImageMixin):
 
         return axins
 
-    @track_kwargs
     def zoomcopy(
-        self,
-        ax: Axes,
-        axins: Axes,
-        _check: bool = True,
-        **kwargs: Unpack[ZoomKwargs],
-    ) -> None:
-        """Fill the inset with what the parent axis shows.
+        self, ax: Axes, axins: Axes, skip: Artist | None
+    ) -> list[QuadMesh]:
+        """Copy every line and collection of the parent axis into the inset.
 
-        Every line and collection of the parent -- maps, curves, points,
-        contour lines, streamlines, grids -- is copied into the inset in the
-        order it was drawn, so the inset is exactly the parent, seen closer.
-        With var, another quantity is drawn in place of the map, on its
-        grid, and everything drawn over the map is still copied on top.
-
-        Without var, the map keywords restyle the copied maps: cmap changes
-        the colormap, and cscale, vmin, vmax and tresh rebuild the color
-        scale from the one the map had. The inset shows the same window as
-        the parent unless xrange or yrange are given.
+        Maps, curves, points, contour lines, streamlines and grids are copied,
+        so the inset is exactly the parent, seen closer. skip, when given, is
+        left out.
 
         Parameters
         ----------
@@ -406,82 +412,27 @@ class ZoomManager(ImageMixin):
             The parent axis, whose artists are copied.
         - axins (not optional): Axes
             The inset axis, which is filled.
-        - cmap: str, default the map's
-            Restyles the copied maps with this colormap.
-        - cpos: {'top','bottom','left','right'}, default None
-            Gives the inset map a colorbar on that side.
-        - cscale: {'linear','log','symlog','twoslope'}, default the map's
-            Restyles the copied maps with this color scale.
-        - tresh: float, default max(abs(vmin),vmax)*0.01
-            The threshold of a restyled symlog or twoslope scale.
-        - var: np.ndarray, default None
-            A 2D quantity drawn in place of the map of the parent.
-        - vmax: float, default the map's
-            The top of the color scale of the restyled maps.
-        - vmin: float, default the map's
-            The bottom of the color scale of the restyled maps.
-        - xrange: [float, float], default the parent's
-            The x-range of the inset.
-        - yrange: [float, float], default the parent's
-            The y-range of the inset.
+        - skip (not optional): Artist | None
+            The artist not to copy, or None to copy everything.
 
         Returns
         -------
-        - None
+        - list[QuadMesh]
+            The maps among the copies, for the map keywords to restyle.
 
         Examples
         --------
         - Example #1: copy an axis into an inset of it
 
-            >>> self.zoomcopy(ax, axins)
+            >>> self.zoomcopy(ax, axins, None)
 
         """
-        maps = [c for c in ax.collections if isinstance(c, QuadMesh)]
-        base = maps[0] if maps else None
-
-        # With var, another quantity takes the place of the map
-        if (swap := "var" in kwargs) is True:
-            self.zoomdisplay(axins, base, _check=False, **kwargs)
-
-        # Every other line and collection, in the order they were drawn
         copies = [
-            new
+            self.copyartist(artist, axins)
             for artist in [*ax.collections, *ax.lines]
-            if not (swap and artist is base)
-            and (new := self.copyartist(artist, axins)) is not None
+            if artist is not skip
         ]
-        meshes = [c for c in copies if isinstance(c, QuadMesh)]
-
-        # Without var, the map keywords restyle the copied maps
-        cmap = self.ImageToolsManager.find_cmap(kwargs.get("cmap"))
-        if not swap and cmap is not None:
-            for mesh in meshes:
-                mesh.set_cmap(cmap)
-        if not swap and kwargs.keys() & {"cscale", "vmin", "vmax", "tresh"}:
-            for mesh in meshes:
-                scale = {"LogNorm": "log", "SymLogNorm": "symlog"}
-                scale |= {"TwoSlopeNorm": "twoslope"}
-                name = scale.get(type(mesh.norm).__name__, "norm")
-                lims = mesh.get_clim()
-                vmin = kwargs.get("vmin", lims[0])
-                vmax = kwargs.get("vmax", lims[1])
-                tresh = kwargs.get("tresh", max(abs(vmin), vmax) * 0.01)
-                norm = self.ImageToolsManager.set_cscale(
-                    kwargs.get("cscale", name), vmin, vmax, tresh
-                )
-                mesh.set_norm(norm)
-        if not swap and kwargs.get("cpos") is not None and meshes:
-            self.ColorbarManager.colorbar(meshes[0], _check=False, **kwargs)
-
-        # The inset shows the window of the parent unless one is given
-        nins = self.state.ax.index(axins)
-        fix = self.RangeManager.fixrange
-        if "xrange" not in kwargs:
-            xlim = list(ax.get_xlim())
-            self.RangeManager.set_xrange(axins, nins, xlim, fix)
-        if "yrange" not in kwargs:
-            ylim = list(ax.get_ylim())
-            self.RangeManager.set_yrange(axins, nins, ylim, fix)
+        return [c for c in copies if isinstance(c, QuadMesh)]
 
     def copyartist(self, artist: Artist, axins: Axes) -> Artist | None:
         """Copy one line or collection of the parent axis into the inset.
@@ -515,23 +466,24 @@ class ZoomManager(ImageMixin):
             >>> self.copyartist(ax.collections[0], axins)
 
         """
-        new: Line2D | Collection
         if isinstance(artist, Line2D):
+            # A plot
             new = Line2D(artist.get_xdata(), artist.get_ydata())
         elif isinstance(artist, QuadMesh):
-            # A mesh keeps its antialiasing apart from its style: pcolormesh
-            # turns it off, a bare QuadMesh on, which shows the cell edges
-            gouraud = getattr(artist, "_shading", "flat") == "gouraud"
+            # A display: pcolormesh turns antialiasing off, a bare QuadMesh on
             new = QuadMesh(
                 artist.get_coordinates(),
                 antialiased=getattr(artist, "_antialiased", False),
-                shading="gouraud" if gouraud else "flat",
+                shading=getattr(artist, "_shading", "flat"),
             )
         elif isinstance(artist, ContourSet):
+            # A contour
             new = PathCollection(artist.get_paths())
         elif isinstance(artist, LineCollection):
+            # The lines of a streamplot
             new = LineCollection(artist.get_segments())
         elif isinstance(artist, PathCollection):
+            # A scatter
             new = PathCollection(
                 artist.get_paths(),
                 sizes=artist.get_sizes(),
@@ -557,38 +509,143 @@ class ZoomManager(ImageMixin):
         new.set_clip_path(axins.patch)
         return new
 
-    @track_kwargs
-    def zoomdisplay(
+    def zoomgrid(
         self,
-        axins: Axes,
-        base: QuadMesh | None,
-        _check: bool = True,
-        **kwargs: Unpack[ZoomKwargs],
-    ) -> None:
-        """Display another quantity in the inset, on the grid of the map.
+        ax: Axes,
+        var: ArrayLike,
+        coords: tuple[np.ndarray | None, np.ndarray | None],
+        transpose: bool,
+    ) -> tuple[
+        ArrayLike, np.ndarray, np.ndarray, Literal["flat", "gouraud"] | None
+    ]:
+        """Return var and the grid it is drawn on in the inset.
 
-        The inset of a map can show a different 2D quantity of the same
-        region -- a velocity next to a density -- with a colormap, a color
-        scale and a colorbar of its own. It is drawn by display, on the grid
-        of the map of the parent axis unless x1 and x2 are given together;
-        everything drawn over that map is copied on top of it afterwards by
-        zoomcopy. A gouraud map holds a vertex on each border with the value
-        of its cell, so var is given the same border, as display does for a
-        map, and lies on exactly the same grid.
+        A grid given, x1 and x2 together, is var's own: the border and the
+        shading of the map have nothing to do with it. Otherwise var lies on
+        the grid of the map of the parent. A gouraud map has a vertex on each
+        border holding the value of its cell, so var is given the same
+        border, as display does for a map, and is drawn gouraud too.
 
         Parameters
         ----------
-        - axins (not optional): Axes
-            The inset axis, where var is drawn.
-        - base (not optional): QuadMesh | None
-            The map of the parent axis, whose grid is used, or None.
-        - x1: np.ndarray, default the grid of the map
-            The x-coordinates of var, given together with x2.
-        - x2: np.ndarray, default the grid of the map
-            The y-coordinates of var, given together with x1.
+        - ax (not optional): Axes
+            The parent axis, whose map gives the grid when none is given.
+        - var (not optional): ArrayLike
+            The 2D quantity drawn in the inset.
+        - coords (not optional): tuple[np.ndarray | None, np.ndarray | None]
+            The x and y coordinates of var, x1 and x2, each one or None.
+        - transpose (not optional): bool
+            True if display transposes var before drawing it.
 
-        The other keywords are passed on to display, which draws var, and are
-        documented there.
+        Returns
+        -------
+        - tuple[ArrayLike, np.ndarray, np.ndarray, 'flat' | 'gouraud' | None]
+            var, its x and y coordinates, and the shading the grid of the map
+            needs, or None for a given grid, left to display.
+
+        Examples
+        --------
+        - Example #1: a velocity on the grid of a map of the density
+
+            >>> self.zoomgrid(ax, D.vx1, (None, None), False)
+
+        """
+        x1, x2 = coords
+        # A grid is given whole or not at all: half of one would be completed
+        # from the map's, which has another shape
+        if (x1 is None) != (x2 is None):
+            raise PyPLUTODataError("x1 and x2 must be given together.")
+        if x1 is not None and x2 is not None:
+            return var, x1, x2, None
+        # The map of the parent, whose grid var lies on
+        base = next(
+            (c for c in ax.collections if isinstance(c, QuadMesh)), None
+        )
+        if base is None:
+            text = "The zoom of var needs a grid: a map on the axis, or x1, x2."
+            raise PyPLUTODataError(text)
+        grid = np.asarray(base.get_coordinates())
+        gouraud = getattr(base, "_shading", "flat") == "gouraud"
+        # A value per cell: a vertex less on each side, two if gouraud
+        border = 2 if gouraud else 1
+        cells = (grid.shape[1] - border, grid.shape[0] - border)
+        shape = cells[::-1] if transpose else cells
+        if np.shape(var) != shape:
+            text = f"var must be {shape}, as the map, not {np.shape(var)}."
+            raise PyPLUTODataError(text)
+        if gouraud:
+            var = np.pad(np.asarray(var), 1, mode="edge")
+            return var, grid[:, :, 0], grid[:, :, 1], "gouraud"
+        return var, grid[:, :, 0], grid[:, :, 1], "flat"
+
+    def zoomshading(
+        self,
+        needed: Literal["flat", "gouraud"] | None,
+        given: Literal["flat", "nearest", "gouraud", "auto"] | None,
+    ) -> Literal["flat", "nearest", "gouraud", "auto"] | None:
+        """Return the shading var is drawn with in the inset.
+
+        On the grid of the map only the shading of the map can draw var, so
+        it replaces any other given one, with a warning. 'auto' asks for the
+        right one and gets it without a warning. A grid given to zoom needs
+        nothing: the given shading, or none, is left to display.
+
+        Parameters
+        ----------
+        - needed (not optional): 'flat' | 'gouraud' | None
+            The shading of the grid of the map, or None for a given grid.
+        - given (not optional): 'flat' | 'nearest' | 'gouraud' | 'auto' | None
+            The shading given to zoom, or None.
+
+        Returns
+        -------
+        - 'flat' | 'nearest' | 'gouraud' | 'auto' | None
+            The shading passed to display.
+
+        Examples
+        --------
+        - Example #1: var on the grid of a gouraud map, drawn flat by request
+
+            >>> self.zoomshading("gouraud", "flat")
+            'gouraud'
+
+        """
+        if needed is None:
+            return given
+        # auto lets pyPLUTO choose, so only another shading conflicts
+        if given not in (None, "auto", needed):
+            warn = (
+                f"var lies on the grid of a {needed} map: "
+                f"shading is set to '{needed}'."
+            )
+            PPWarn.warn(warn, PyPLUTOConflictWarning)
+        return needed
+
+    def rescale(
+        self,
+        mesh: QuadMesh,
+        cscale: str | None,
+        lims: tuple[float | None, float | None],
+        tresh: float | None,
+    ) -> None:
+        """Rebuild the color scale of a copied map with the keywords given.
+
+        What is not given is the map's own: its scale, its limits, and the
+        parameter of its scale (the threshold of symlog, the center of
+        twoslope, the exponent of power, the linear width of asinh), kept
+        while the scale stays the same. A scale changed without tresh gets
+        1% of the largest limit, as display gives it.
+
+        Parameters
+        ----------
+        - cscale (not optional): str | None
+            The color scale given, or None.
+        - lims (not optional): tuple[float | None, float | None]
+            vmin and vmax as given, each one or None.
+        - mesh (not optional): QuadMesh
+            The copied map.
+        - tresh (not optional): float | None
+            The parameter of the scale given, or None.
 
         Returns
         -------
@@ -596,128 +653,162 @@ class ZoomManager(ImageMixin):
 
         Examples
         --------
-        - Example #1: a velocity in the inset of a map of the density
+        - Example #1: a copied map shown from 0.1 on
 
-            >>> self.zoomdisplay(axins, base, var=D.vx1, cmap="RdBu_r")
-
-        """
-        # A grid is given whole or not at all: half of one would be completed
-        # from the map's, which has another shape
-        if len(kwargs.keys() & {"x1", "x2"}) == 1:
-            raise PyPLUTODataError("x1 and x2 must be given together.")
-
-        # The grid of the map, unless one is given. A gouraud map has a vertex
-        # on each border holding the value of its cell, so var is given the
-        # same border, as display does, and the inset reaches the same edges
-        if base is not None:
-            grid = np.asarray(base.get_coordinates())
-            gouraud = getattr(base, "_shading", "flat") == "gouraud"
-            if gouraud and "x1" not in kwargs and "x2" not in kwargs:
-                var = np.asarray(kwargs.get("var"))
-                kwargs["var"] = np.pad(var, 1, mode="edge")
-                kwargs["shading"] = "gouraud"
-            kwargs["x1"] = kwargs.get("x1", grid[:, :, 0])
-            kwargs["x2"] = kwargs.get("x2", grid[:, :, 1])
-        elif "x1" not in kwargs or "x2" not in kwargs:
-            text = "The zoom of var needs a grid: a map on the axis, or x1, x2."
-            raise PyPLUTODataError(text)
-
-        self.DisplayManager.display(ax=axins, _check=False, **kwargs)
-
-    def place_inset_pos(self, ax: Axes, pos: list[float]) -> Axes:
-        """Place an inset axes given the position (left, top, bottom, right).
-
-        Parameters
-        ----------
-        - ax: ax object
-            The axis where the inset axes is placed.
-        - pos: list[float]
-            The position of the inset axes.
-
-        Returns
-        -------
-        - Axes
+            >>> self.rescale(mesh, None, (0.1, None), None)
 
         """
-        # Compute the position of the inset axis and return it
-        left = pos[0]
-        bottom = pos[2]
-        width = pos[1] - pos[0]
-        height = pos[3] - pos[2]
-        return ax.inset_axes((left, bottom, width, height))
+        name, param = next(
+            (
+                (n, p)
+                for n, (cls, p) in CSCALES.items()
+                if type(mesh.norm) is cls
+            ),
+            ("linear", None),
+        )
+        scale = name if cscale is None else cscale
+        vmin = mesh.get_clim()[0] if lims[0] is None else lims[0]
+        vmax = mesh.get_clim()[1] if lims[1] is None else lims[1]
+        if tresh is not None:
+            value = tresh
+        elif param is not None and scale == name:
+            value = float(getattr(mesh.norm, param))
+        else:
+            value = max(abs(vmin), vmax) * 0.01
+        mesh.set_norm(
+            self.ImageToolsManager.set_cscale(scale, vmin, vmax, value)
+        )
 
-    @track_kwargs
-    def place_inset_loc(
+    def inset_bounds(
         self,
-        ax: Axes,
-        _check: bool = True,
-        **kwargs: Unpack[SetLocKwargs],
-    ) -> Axes:
-        """Place an inset axes given different keywords.
+        pos: list[float] | None,
+        x: tuple[float | None, float | None, float | None],
+        y: tuple[float | None, float | None, float | None],
+    ) -> tuple[float, float, float, float]:
+        """Compute where the inset goes inside its parent, in its units.
 
-        In case both top and bottom are given, the top is given priority and a
-        warning is raised.
+        pos gives the four sides at once, as [left, right, bottom, top].
+        Without it, each direction is placed by its start, size and end, as
+        inset_span explains.
 
         Parameters
         ----------
-        - ax: ax object
-            The axis where the inset axes is placed.
-        - left: float, default varies
-            The left limit of the axis / axes set. For the figure layout it is
-            the space from the left border to the plot (default 0.125); for an
-            inset zoom it is the left position of the inset (default 0.6).
-        - bottom: float, default varies
-            The bottom limit of the axis / axes set. For the figure layout it
-            is the space from the bottom border to the plot (default 0.1); for
-            an inset zoom it is the bottom position of the inset (default 0.6 +
-            height).
-        - right: float, default varies
-            The right limit of the axis / axes set. For the figure layout it is
-            the space from the right border to the plot (default 0.9); for an
-            inset zoom it is the right position of the inset (default left +
-            0.15).
-        - top: float, default varies
-            The top limit of the axis / axes set. For the figure layout it is
-            the space from the top border to the plot (default 0.9); for an
-            inset zoom it is the top position of the inset (default bottom +
-            height).
-        - width: float, default 0.15
-            The width of the axis / axes set (used for an inset zoom).
-        - height: float, default 0.15
-            The height of the axis / axes set (used for an inset zoom).
+        - pos (not optional): list[float] | None
+            The four sides, or None.
+        - x (not optional): tuple[float | None, float | None, float | None]
+            left, width and right as given, each one or None.
+        - y (not optional): tuple[float | None, float | None, float | None]
+            bottom, height and top as given, each one or None.
 
         Returns
         -------
-        - Axes
+        - tuple[float, float, float, float]
+            The left, bottom, width and height of the inset.
+
+        Examples
+        --------
+        - Example #1: an inset from 0.1 to 0.4 of the parent, both ways
+
+            >>> self.inset_bounds([0.1, 0.4, 0.1, 0.4], x, y)
 
         """
-        # The inset starts at 0.6 of its parent and spans 0.15
-        left = kwargs.get("left", 0.6)
-        bottom = kwargs.get("bottom", 0.6)
-        width = kwargs.get("width", 0.15)
-        height = kwargs.get("height", 0.15)
+        if pos:
+            left, right, bottom, top = pos
+            return (left, bottom, right - left, top - bottom)
+        left, width = self.inset_span(*x, ("left", "width", "right"))
+        bottom, height = self.inset_span(*y, ("bottom", "height", "top"))
+        return (left, bottom, width, height)
 
-        # An end given wins: with a size as well the box is over-determined
-        # and the start is taken back from the two; with a start it sets the
-        # size, and alone it moves the start, keeping the default size
-        if (right := kwargs.get("right")) is not None:
-            if "width" in kwargs:
-                warn = "Both right and width are specified: left is set to "
-                warn += "right - width."
-                PPWarn.warn(warn, PyPLUTOConflictWarning)
-            if "left" in kwargs and "width" not in kwargs:
-                width = right - left
-            else:
-                left = right - width
+    def mark_inset(
+        self, ax: Axes, axins: Axes, zoomcolor: str | None, zoomlines: bool
+    ) -> None:
+        """Mark the region the inset shows on the parent, and frame the inset.
 
-        if (top := kwargs.get("top")) is not None:
-            if "height" in kwargs:
-                warn = "Both top and height are specified: bottom is set to "
-                warn += "top - height."
-                PPWarn.warn(warn, PyPLUTOConflictWarning)
-            if "bottom" in kwargs and "height" not in kwargs:
-                height = top - bottom
-            else:
-                bottom = top - height
+        The zoom lines join the region to the inset, in zoomcolor or black.
+        The frame of the inset takes zoomcolor only when it is given, and
+        otherwise keeps the color of the style.
 
-        return ax.inset_axes((left, bottom, width, height))
+        Parameters
+        ----------
+        - ax (not optional): Axes
+            The parent axis.
+        - axins (not optional): Axes
+            The inset axis.
+        - zoomcolor (not optional): str | None
+            The color of the zoom lines and of the frame, or None.
+        - zoomlines (not optional): bool
+            Whether to draw the zoom lines.
+
+        Returns
+        -------
+        - None
+
+        Examples
+        --------
+        - Example #1: red zoom lines and frame
+
+            >>> self.mark_inset(ax, axins, "r", True)
+
+        """
+        if zoomlines is True:
+            color = "k" if zoomcolor is None else zoomcolor
+            ax.indicate_inset_zoom(axins, edgecolor=color)
+        if zoomcolor is not None:
+            for spine in axins.spines.values():
+                spine.set_color(zoomcolor)
+
+    def inset_span(
+        self,
+        start: float | None,
+        size: float | None,
+        end: float | None,
+        names: tuple[str, str, str],
+    ) -> tuple[float, float]:
+        """Return the start and the size of the inset in one direction.
+
+        The inset starts at 0.6 of its parent and spans 0.15 unless told
+        otherwise. An end given wins: with a size as well the span is
+        over-determined, and the start is taken back from the two with a
+        warning; with a start it sets the size; alone it moves the start,
+        keeping the default size.
+
+        Parameters
+        ----------
+        - end (not optional): float | None
+            The end of the inset, right or top, or None if not given.
+        - names (not optional): tuple[str, str, str]
+            The names of start, size and end, for the warning:
+            ("left", "width", "right") or ("bottom", "height", "top").
+        - size (not optional): float | None
+            The size of the inset, width or height, or None if not given.
+        - start (not optional): float | None
+            The start of the inset, left or bottom, or None if not given.
+
+        Returns
+        -------
+        - tuple[float, float]
+            The start and the size, in units of the parent.
+
+        Examples
+        --------
+        - Example #1: an inset ending at 0.9 of its parent
+
+            >>> self.inset_span(None, None, 0.9, ("left", "width", "right"))
+            (0.75, 0.15)
+
+        """
+        if end is None:
+            return (0.6 if start is None else start), (
+                0.15 if size is None else size
+            )
+        if size is not None:
+            first, length, last = names
+            warn = (
+                f"Both {last} and {length} are specified: {first} is set to "
+                f"{last} - {length}."
+            )
+            PPWarn.warn(warn, PyPLUTOConflictWarning)
+            return end - size, size
+        if start is not None:
+            return start, end - start
+        return end - 0.15, 0.15

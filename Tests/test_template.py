@@ -45,8 +45,8 @@ SOURCE = Path(template.__file__).read_text(encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
 BASES = [ROOT, ROOT / "src", ROOT / "src" / "pyPLUTO", ROOT / "Docs" / "source"]
 
-# Files the template names as hypothetical rather than real: the angle-bracket
-# placeholders, plus the manager file the worked example pretends to add.
+# Paths in the template that are not real files: the angle-bracket
+# placeholders, and the manager file the worked example pretends to add.
 PLACEHOLDER = "pyPLUTO/imagefuncs/example.py"
 
 # Every file the template points a reader at, taken from the backticked paths
@@ -113,7 +113,7 @@ def test_rescale_defaults_to_no_change() -> None:
 def test_last_factor_is_unset_before_rescale() -> None:
     """Read the init=False field on a fresh state and expect AttributeError.
 
-    The template declares `last_factor` as a result rather than a setting, so
+    The template declares `last_factor` as a result, not a setting, so
     before anything has run there is no honest value for it. This is the
     behaviour the real state files rely on, demonstrated in miniature.
     """
@@ -161,7 +161,7 @@ def test_label_kwarg_is_optional() -> None:
     """Leave the keyword out and check the state was not touched.
 
     The guard in the example is `is not None`, so omitting the keyword must
-    leave the previous value alone rather than overwrite it with None.
+    leave the previous value alone, not overwrite it with None.
     """
     state = ExampleState(label="before")
     ExampleManager(state).rescale()
@@ -223,8 +223,8 @@ def test_rescale_warns_from_the_users_line(
 ) -> None:
     """Rescale by 0, with and without a label, and check the warnings.
 
-    The plain one is a PyPLUTOBehaviorWarning, the keyword one, given only with a
-    label, a PyPLUTOKeywordWarning, and all point at this file, the caller's
+    The plain one is a PyPLUTOBehaviorWarning, the keyword one, given only with
+    a label, a PyPLUTOKeywordWarning, and all point at this file, the caller's
     line, as PPWarn.warn promises.
     """
     state = ExampleState(values=[1.0])
@@ -323,30 +323,74 @@ def test_kwargs_does_not_repeat_an_explicit_parameter() -> None:
     assert not clash, f"declared both as parameter and kwarg: {sorted(clash)}"
 
 
-def test_mixin_property_reads_and_writes_the_state() -> None:
-    """Read and write one field through the mixin property.
+@pytest.mark.parametrize(
+    ("field", "first", "second"),
+    [
+        ("classlog", None, "verbose"),
+        ("label", "first", "second"),
+        ("last_factor", 1.0, 2.0),
+        ("values", [1.0], [2.0]),
+    ],
+    ids=["classlog", "label", "last_factor", "values"],
+)
+def test_mixin_property_reads_and_writes_the_state(
+    field: str, first: object, second: object
+) -> None:
+    """Read and write each field through its mixin property.
 
-    Both directions in one test, since the example has a single property.
-    The real mixin tests split this into three and run it over every field;
-    the point demonstrated here is the same: the property keeps no value of
-    its own, the state is the single copy.
+    Both directions in one test, run over the four properties. The real
+    mixin tests split this into three and run it over every field; the point
+    demonstrated here is the same: the property keeps no value of its own,
+    the state is the single copy. A failure means a property reads or writes
+    somewhere other than the state.
     """
-    state = ExampleState(label="first")
+    state = ExampleState()
+    setattr(state, field, first)
     manager = ExampleManager(state)
-    assert manager.label == "first"
-    manager.label = "second"
-    assert state.label == "second"
+    assert getattr(manager, field) == first
+    setattr(manager, field, second)
+    assert getattr(state, field) == second
 
 
 def test_manager_inherits_the_mixin() -> None:
     """Check the manager inherits the mixin.
 
-    This is what lets a manager write `self.label` rather than
+    This is what lets a manager write `self.label` in place of
     `self.state.label`, and it is the half of the mixin arrangement that is
     easy to forget: a manager that skipped it would still work, just more
     verbosely, and the codebase would drift into two styles.
     """
     assert issubclass(ExampleManager, ExampleMixin)
+
+
+def test_the_helper_takes_values_not_kwargs() -> None:
+    """Check the helper takes named values only, and few of them.
+
+    The template teaches that a helper, which only the code calls, takes the
+    values it uses as parameters: no kwargs, no _check, at most four besides
+    self, and no keyword tracking. A failure means the example breaks the
+    rule it states, and every contributor copying it would break it too.
+    """
+    parameters = inspect.signature(ExampleManager.scaled).parameters
+    kinds = {p.kind for p in parameters.values()}
+    assert inspect.Parameter.VAR_KEYWORD not in kinds
+    assert "_check" not in parameters
+    # self plus at most four, as ruff's PLR0913 allows
+    assert len(parameters) <= 5
+    assert not hasattr(ExampleManager.scaled, "__tracked_keys__")
+
+
+def test_scaled_leaves_the_state_alone() -> None:
+    """Scale through the helper and check the state is unchanged.
+
+    The helper returns the scaled values and leaves storing them to its
+    caller, rescale. A failure means the helper writes the state too, so two
+    places would change it and the example would teach that.
+    """
+    state = ExampleState(values=[1.0, 2.0])
+    manager = ExampleManager(state)
+    assert manager.scaled([1.0, 2.0], 3.0) == [3.0, 6.0]
+    assert state.values == [1.0, 2.0]
 
 
 # ---- The template stays honest ----
@@ -364,7 +408,7 @@ def test_docstring_examples_run() -> None:
 def test_template_references_other_files() -> None:
     """Find the referenced paths, so the test below is not vacuous.
 
-    An empty list would turn it into a skip rather than a failure, and the
+    An empty list would turn it into a skip, not a failure, and the
     template could then point anywhere without anyone noticing.
     """
     assert REFERENCED

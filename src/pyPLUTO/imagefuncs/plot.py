@@ -30,11 +30,7 @@ from pyPLUTO.imagekwargs import PlotKwargs
 from pyPLUTO.imagemixin import ImageMixin
 from pyPLUTO.imagestate import ImageState
 from pyPLUTO.utils.inspector import track_kwargs
-from pyPLUTO.utils.ppwarnings import (
-    PPWarn,
-    PyPLUTOBehaviorWarning,
-    PyPLUTOOptionWarning,
-)
+from pyPLUTO.utils.ppwarnings import PPWarn, PyPLUTOOptionWarning
 
 
 class PlotManager(ImageMixin):
@@ -56,7 +52,7 @@ class PlotManager(ImageMixin):
         self.LegendManager = LegendManager(state)
         self.RangeManager = RangeManager(state)
 
-    @track_kwargs(switch_keys={"legpos": LegendManager.legend})
+    @track_kwargs
     def plot(
         self,
         x: ArrayLike,
@@ -398,22 +394,12 @@ class PlotManager(ImageMixin):
             for i, line in enumerate(lines):
                 line.set_color(colours[i % len(colours)])
 
-        # Creation of the legend, only if something on the axis has a label
-        self.state.legpos[nax] = kwargs.get("legpos", self.state.legpos[nax])
-        if self.state.legpos[nax] is not None:
-            if ax.get_legend_handles_labels()[1]:
-                copy_label = kwargs.get("label")
-                kwargs["label"] = None
-                self.LegendManager.legend(
-                    ax, _check=False, fromplot=True, **kwargs
-                )
-                kwargs["label"] = copy_label
-            else:
-                warn = (
-                    "legpos is set but nothing on the axis has a label: "
-                    "no legend is drawn."
-                )
-                PPWarn.warn(warn, PyPLUTOBehaviorWarning)
+        # The legend takes the position, given (even None) or remembered
+        if "legpos" in kwargs or self.state.legpos[nax] is not None:
+            copy_label = kwargs.get("label")
+            kwargs["label"] = None
+            self.LegendManager.legend(ax, _check=False, fromplot=True, **kwargs)
+            kwargs["label"] = copy_label
 
         # If tight_layout is enabled, is re-inforced
         if self.state.tight:

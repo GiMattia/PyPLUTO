@@ -14,6 +14,7 @@ from pyPLUTO.imagekwargs import LegendKwargs
 from pyPLUTO.imagemixin import ImageMixin
 from pyPLUTO.imagestate import ImageState
 from pyPLUTO.utils.inspector import track_kwargs
+from pyPLUTO.utils.ppwarnings import PPWarn, PyPLUTOBehaviorWarning
 
 
 class LegendManager(ImageMixin):
@@ -211,6 +212,19 @@ class LegendManager(ImageMixin):
 
         # Finds the legend parameters (position, columns, size, spacing and pad)
         self.state.legpos[nax] = kwargs.get("legpos", self.state.legpos[nax])
+
+        # A plot draws no legend without a position, or with nothing labeled
+        if fromplot is True:
+            if self.state.legpos[nax] is None:
+                return
+            if not ax.get_legend_handles_labels()[1]:
+                warn = (
+                    "legpos is set but nothing on the axis has a label: "
+                    "no legend is drawn."
+                )
+                PPWarn.warn(warn, PyPLUTOBehaviorWarning)
+                return
+
         self.state.legpar[nax][0] = kwargs.get(
             "legsize",
             self.state.legpar[nax][0],

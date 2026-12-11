@@ -25,11 +25,13 @@ in the shared files (steps 1-3) and a couple of wrapper lines in the facade
 (step 5).
 """
 
+# Always import annotation for full typing
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import TypedDict, Unpack
 
+# Never use relative paths in the import
 from pyPLUTO.utils.inspector import track_kwargs
 from pyPLUTO.utils.pperrors import PyPLUTOOptionError
 from pyPLUTO.utils.pplogging import PPLog
@@ -38,13 +40,14 @@ from pyPLUTO.utils.ppwarnings import (
     PyPLUTOBehaviorWarning,
     PyPLUTOKeywordWarning,
 )
+from pyPLUTO.utils.settings import TextValue
 
 # ---------------------------------------------------------------------------
 # 1. STATE - normally in its own file, e.g. `pyPLUTO/imagestate.py`.
 #
-# The single source of truth, shared BY REFERENCE across every manager and
-# the top-level class: each manager's `__init__` receives this same
-# instance, so mutating `self.state.foo` in one manager is immediately
+# The single source of variables and attributes, shared BY REFERENCE across
+# every manager and the top-level class: each manager's `__init__` receives this
+# same instance, so mutating `self.state.foo` in one manager is immediately
 # visible to every other manager and to the top-level class. Plain
 # dataclass, no behavior - compare to the real `ImageState`/`LoadState`.
 # ---------------------------------------------------------------------------
@@ -67,7 +70,8 @@ class ExampleState:
     raising on the first such field.
 
     A mutable default must use `default_factory`, or every instance would
-    share one object -- the classic dataclass trap.
+    share one object -- this is a dataclass feature and not a behavior limited
+    to the PyPLUTO package.
     """
 
     # What this example is called, a setting the user may choose
@@ -76,9 +80,8 @@ class ExampleState:
     # The values to be rescaled, a setting with a per-instance default
     values: list[float] = field(default_factory=list)
 
-    # How much this object prints, the text it was built with: None follows
-    # the package (set_text). PPLog reads it under this name
-    classlog: bool | None = None
+    # How much this object prints, the text it was built with
+    classlog: TextValue = None
 
     # The factor last applied, which exists only once rescale has run
     last_factor: float = field(init=False, repr=False)
@@ -121,6 +124,16 @@ class ExampleMixin:
     state: ExampleState
 
     @property
+    def classlog(self) -> TextValue:
+        """Get the classlog attribute of the example state."""
+        return self.state.classlog
+
+    @classlog.setter
+    def classlog(self, value: TextValue) -> None:
+        """Set the classlog attribute of the example state."""
+        self.state.classlog = value
+
+    @property
     def label(self) -> str:
         """Get the label attribute of the example state."""
         return self.state.label
@@ -129,6 +142,26 @@ class ExampleMixin:
     def label(self, value: str) -> None:
         """Set the label attribute of the example state."""
         self.state.label = value
+
+    @property
+    def last_factor(self) -> float:
+        """Get the last_factor attribute of the example state."""
+        return self.state.last_factor
+
+    @last_factor.setter
+    def last_factor(self, value: float) -> None:
+        """Set the last_factor attribute of the example state."""
+        self.state.last_factor = value
+
+    @property
+    def values(self) -> list[float]:
+        """Get the values attribute of the example state."""
+        return self.state.values
+
+    @values.setter
+    def values(self, value: list[float]) -> None:
+        """Set the values attribute of the example state."""
+        self.state.values = value
 
 
 # ---------------------------------------------------------------------------
@@ -193,22 +226,14 @@ class ExampleManager(ExampleMixin):
         # reads; the outermost call (`_check=True`) warns about the others,
         # and a manager calling another passes `_check=False` (see below).
         #
-        # The source is parsed, never run, so write every key as a literal:
+        # The source is parsed but never run, so write every key as a literal:
         #
         #   kwargs["label"]      also kwargs.get/.pop/.setdefault("label")
         #   "label" in kwargs    also "label" not in kwargs
         #
         # A computed key (`kwargs[name]`) or a whole-mapping read
         # (`kwargs.items()`) is invisible, and the keyword is reported as
-        # unused although it worked. Two options declare keys by hand; both
-        # only count them as read, never change what the function receives:
-        #
-        #   @track_kwargs(extra_keys={"left", "right"})
-        #       always: computed keys, or keys forwarded to matplotlib
-        #       (as in create_axes)
-        #   @track_kwargs(switch_keys={"legpos": LegendManager.legend})
-        #       when `legpos` is in the call, even if no legend is drawn
-        #       (as in plot and scatter)
+        # unused although it worked.
         if (label := kwargs.get("label")) is not None:
             self.state.label = label
 
@@ -222,16 +247,20 @@ class ExampleManager(ExampleMixin):
                 f"factor cannot be negative, and it is {factor}."
             )
 
-        self.state.values = [v * factor for v in self.state.values]
+        self.state.values = self.scaled(self.state.values, factor)
 
         # Every warning goes through PPWarn.warn, written as warnings.warn is,
         # which points it at the user's own line, however deep inside pyPLUTO
-        # the call went. Its second argument is the category, which says what
-        # the warning is about:
-        #   PyPLUTOKeywordWarning      a keyword unused or in conflict
+        # the call went. Its second argument is the category, named after what
+        # went wrong (see utils/ppwarnings.py):
+        #   PyPLUTOBehaviorWarning     something the user may not expect
+        #   PyPLUTOConfigWarning       a setting from a file is ignored
+        #   PyPLUTOConflictWarning     two keywords contradict, one wins
+        #   PyPLUTODependencyWarning   an optional package is missing
         #   PyPLUTODeprecationWarning  a keyword or method being removed
-        #   PyPLUTOWarning             anything else (the default)
-        # All three derive from PyPLUTOWarning, the one exported, which the
+        #   PyPLUTOKeywordWarning      a keyword the method never reads
+        #   PyPLUTOOptionWarning       a value replaced or adjusted
+        # All derive from PyPLUTOWarning, the one exported, which the
         # warnings setting acts on: pp.configure(warnings="ignore")
         # Never call warnings.warn: a test in test_ppwarnings.py looks for it.
         if factor == 0.0:
@@ -257,14 +286,48 @@ class ExampleManager(ExampleMixin):
         # a field may be set, and after this line reading it no longer raises.
         self.state.last_factor = factor
 
-        # A manager that needs another manager's behavior takes an instance
-        # of it in __init__ (e.g. `self.RangeManager = RangeManager(state)`)
-        # and calls it here with `_check=False`, e.g.:
-        #     self.OtherManager.some_method(ax, _check=False, **kwargs)
+        # Two kinds of call between methods, one rule each:
+        #   - a public method, one users call and track_kwargs tracks,
+        #     calling another forwards kwargs whole with _check=False, so
+        #     only the outermost call reports unused keywords:
+        #         self.OtherManager.some_method(ax, _check=False, **kwargs)
+        #   - a helper, which only the code calls, takes the values it uses
+        #     as parameters, never kwargs, and at most four besides self
+        #     (ruff's PLR0913); related values travel together as a tuple,
+        #     as x and y in zoom's inset_bounds
 
         return self.state.values
 
         # End of the function
+
+    def scaled(self, values: list[float], factor: float) -> list[float]:
+        """Return the values multiplied by factor.
+
+        A helper: only the code calls it, so it takes the values it uses
+        as parameters, not the keywords of the call, and leaves the state
+        to its caller.
+
+        Parameters
+        ----------
+        - factor (not optional): float
+            The multiplicative factor.
+        - values (not optional): list[float]
+            The values to multiply.
+
+        Returns
+        -------
+        - list[float]
+            The values multiplied by factor.
+
+        Examples
+        --------
+        - Example #1: three values doubled
+
+            >>> ExampleManager(ExampleState()).scaled([1.0, 2.0, 3.0], 2.0)
+            [2.0, 4.0, 6.0]
+
+        """
+        return [v * factor for v in values]
 
 
 # ---------------------------------------------------------------------------

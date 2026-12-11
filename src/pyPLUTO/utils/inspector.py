@@ -22,8 +22,8 @@ and neither ever changes what the function receives:
 - `extra_keys`, always: keys the scan cannot see, such as computed ones or
   those forwarded unchanged to another library.
 - `switch_keys`, only when a given keyword is in the call: the keys read by
-  another method. `plot` declares `{"legpos": LegendManager.legend}`, so the
-  legend keywords given with `legpos` are legitimate even when no legend is
+  another method. Declaring `{"legpos": LegendManager.legend}` makes the
+  legend keywords given with `legpos` legitimate even when no legend is
   drawn, while without `legpos` a stray `legsize` is still reported.
 """
 
@@ -352,12 +352,12 @@ def track_kwargs(
     - Example #2: declaring keywords the scan cannot find
 
         >>> @track_kwargs(extra_keys={"left", "right"})
-        ... def create_axes(self, _check=True, **kwargs): ...
+        ... def method(self, _check=True, **kwargs): ...
 
     - Example #3: legend keywords legitimate whenever legpos is given
 
         >>> @track_kwargs(switch_keys={"legpos": LegendManager.legend})
-        ... def plot(self, x, y=None, _check=True, **kwargs): ...
+        ... def method(self, _check=True, **kwargs): ...
 
     """
 

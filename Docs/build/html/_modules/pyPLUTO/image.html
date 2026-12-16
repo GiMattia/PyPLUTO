@@ -459,6 +459,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.amr</span><span class="w"> </span><span class="kn">import</span> <span class="n">oplotbox</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagefuncs.colorbar</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorbarManager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagefuncs.colortools</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorToolsManager</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagefuncs.contour</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContourManager</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagefuncs.create_axes</span><span class="w"> </span><span class="kn">import</span> <span class="n">CreateAxesManager</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagefuncs.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">DisplayManager</span>
@@ -633,6 +634,7 @@
         <span class="c1"># how a figure drawn by one is seen by all the others.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">AxisManager</span> <span class="o">=</span> <span class="n">AxisManager</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">ColorbarManager</span> <span class="o">=</span> <span class="n">ColorbarManager</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ColorToolsManager</span> <span class="o">=</span> <span class="n">ColorToolsManager</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">ContourManager</span> <span class="o">=</span> <span class="n">ContourManager</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">CreateAxesManager</span> <span class="o">=</span> <span class="n">CreateAxesManager</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">DisplayManager</span> <span class="o">=</span> <span class="n">DisplayManager</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">)</span>

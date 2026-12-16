@@ -39,10 +39,9 @@ zooms with the main plot. The display method is used to plot the density
 (converted to g/cm³) in the main plot, while the zoom method is used to
 create the two zooms.  The image is then saved and shown on screen.
 
-Note that the second zoom requires the keyword ax to be passed to the
-zoom method, in order to associate the zoom with main plot. The zoom
-method is called twice, once for each zoom region. If no keyword ax was
-passed, the second zoom would be associated as a zoom of the first zoom.
+The zoom method is called twice, once for each zoom region, and both
+zoom into the main plot: the axis zoomed into stays the last considered
+one, so the keyword ax of the second zoom only makes that explicit.
 The second zoom is also plotted with a different variable with respect
 to the main plot, to show the flexibility of the zoom method in plotting
 different quantities in the same region.
@@ -51,7 +50,7 @@ different quantities in the same region.
    :align: center
    :width: 600px
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-113
+.. GENERATED FROM PYTHON SOURCE LINES 35-112
 
 .. code-block:: Python
 

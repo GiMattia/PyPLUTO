@@ -16,7 +16,7 @@ from matplotlib.contour import ContourSet
 from matplotlib.lines import Line2D
 from numpy.typing import ArrayLike
 
-from pyPLUTO.imagefuncs.imagetools import CSCALES, ImageToolsManager
+from pyPLUTO.imagefuncs.colortools import CSCALES, ColorToolsManager
 from pyPLUTO.imagemixin import ImageMixin
 from pyPLUTO.imagestate import ImageState
 from pyPLUTO.utils.pperrors import PyPLUTODataError
@@ -29,7 +29,7 @@ class ZoomToolsManager(ImageMixin):
     def __init__(self, state: ImageState) -> None:
         """Initialize the ZoomToolsManager with the given state."""
         self.state = state
-        self.ImageToolsManager = ImageToolsManager(state)
+        self.ColorToolsManager = ColorToolsManager(state)
 
     def zoomcopy(
         self, ax: Axes, axins: Axes, skip: Artist | None
@@ -310,7 +310,7 @@ class ZoomToolsManager(ImageMixin):
         else:
             value = max(abs(vmin), vmax) * 0.01
         mesh.set_norm(
-            self.ImageToolsManager.set_cscale(scale, vmin, vmax, value)
+            self.ColorToolsManager.set_cscale(scale, vmin, vmax, value)
         )
 
     def inset_bounds(

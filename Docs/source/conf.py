@@ -50,8 +50,13 @@ sphinx_gallery_conf = {
     "run_stale_examples": True,
 }
 
-# The gallery index repeats the heading of each topic page by design
-suppress_warnings = ["autosectionlabel.gallery/index"]
+# The gallery index repeats the heading of each topic page by design, and
+# the duplicate is reported on whichever of the two is read second
+suppress_warnings = ["autosectionlabel.gallery/index"] + [
+    f"autosectionlabel.gallery/{topic}/index"
+    for topic in os.listdir("../../Gallery")
+    if os.path.isdir(os.path.join("../../Gallery", topic))
+]
 
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),

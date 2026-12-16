@@ -7,6 +7,7 @@ from typing import Unpack
 from matplotlib.axes import Axes
 
 from pyPLUTO.imagefuncs.colorbar import ColorbarManager
+from pyPLUTO.imagefuncs.colortools import ColorToolsManager
 from pyPLUTO.imagefuncs.create_axes import CreateAxesManager
 from pyPLUTO.imagefuncs.display import DisplayManager
 from pyPLUTO.imagefuncs.imagetools import ImageToolsManager
@@ -33,6 +34,7 @@ class ZoomManager(ImageMixin):
         self.state = state
         self.AxisManager = AxisManager(state)
         self.ColorbarManager = ColorbarManager(state)
+        self.ColorToolsManager = ColorToolsManager(state)
         self.CreateAxesManager = CreateAxesManager(state)
         self.DisplayManager = DisplayManager(state)
         self.ImageToolsManager = ImageToolsManager(state)
@@ -347,7 +349,7 @@ class ZoomManager(ImageMixin):
             meshes = self.ZoomToolsManager.zoomcopy(ax, axins, None)
 
             # The map keywords restyle the copied maps
-            cmap = self.ImageToolsManager.find_cmap(kwargs.get("cmap"))
+            cmap = self.ColorToolsManager.find_cmap(kwargs.get("cmap"))
             if cmap is not None:
                 for mesh in meshes:
                     mesh.set_cmap(cmap)

@@ -93,7 +93,7 @@ inset; ``zoomlines=False`` leaves the mark and the lines out.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.406 seconds)
+   **Total running time of the script:** (0 minutes 0.201 seconds)
 
 
 .. _sphx_glr_download_gallery_zoom_zoom_lines.py:

@@ -107,12 +107,13 @@ NOT_DELEGATED = {"oplotbox"}
 
 # Every manager that Image.__init__ builds on the shared state.
 #
-# Longer than DELEGATION by three: FigureManager, RangeManager and TicksManager
-# are built and used internally but reached through no public method of their
-# own.
+# Longer than DELEGATION by four: ColorToolsManager, FigureManager,
+# RangeManager and TicksManager are built and used internally but reached
+# through no public method of their own.
 MANAGERS: list[str] = [
     "AxisManager",
     "ColorbarManager",
+    "ColorToolsManager",
     "ContourManager",
     "CreateAxesManager",
     "DisplayManager",

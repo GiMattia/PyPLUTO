@@ -10,6 +10,7 @@ from matplotlib.contour import QuadContourSet
 from numpy.typing import ArrayLike
 
 from pyPLUTO.imagefuncs.colorbar import ColorbarManager
+from pyPLUTO.imagefuncs.colortools import ColorToolsManager
 from pyPLUTO.imagefuncs.imagetools import ImageToolsManager
 from pyPLUTO.imagefuncs.range import RangeManager
 from pyPLUTO.imagefuncs.set_axis import AxisManager
@@ -33,6 +34,7 @@ class ContourManager(ImageMixin):
         self.state = state
         self.AxisManager = AxisManager(state)
         self.ColorbarManager = ColorbarManager(state)
+        self.ColorToolsManager = ColorToolsManager(state)
         self.ImageToolsManager = ImageToolsManager(state)
         self.RangeManager = RangeManager(state)
 
@@ -322,7 +324,7 @@ class ContourManager(ImageMixin):
 
         # Keyword for colorbar and colorscale
         colors = kwargs.get("c")
-        cmap = self.ImageToolsManager.find_cmap(kwargs.get("cmap"))
+        cmap = self.ColorToolsManager.find_cmap(kwargs.get("cmap"))
         cpos = kwargs.get("cpos")
         cscale = kwargs.get("cscale", "norm")
         tresh = kwargs.get("tresh", max(np.abs(vmin), vmax) * 0.01)
@@ -335,7 +337,7 @@ class ContourManager(ImageMixin):
             cmap = None
 
         # Set the colorbar scale (put in function)
-        norm = self.ImageToolsManager.set_cscale(cscale, vmin, vmax, tresh)
+        norm = self.ColorToolsManager.set_cscale(cscale, vmin, vmax, tresh)
 
         # Select shading
         alpha = kwargs.get("alpha", self.state.axalpha[nax])

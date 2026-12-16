@@ -27,6 +27,7 @@ from numpy.typing import ArrayLike
 
 from pyPLUTO.amr import oplotbox
 from pyPLUTO.imagefuncs.colorbar import ColorbarManager
+from pyPLUTO.imagefuncs.colortools import ColorToolsManager
 from pyPLUTO.imagefuncs.contour import ContourManager
 from pyPLUTO.imagefuncs.create_axes import CreateAxesManager
 from pyPLUTO.imagefuncs.display import DisplayManager
@@ -199,6 +200,7 @@ class Image(ImageMixin):
         # how a figure drawn by one is seen by all the others.
         self.AxisManager = AxisManager(self.state)
         self.ColorbarManager = ColorbarManager(self.state)
+        self.ColorToolsManager = ColorToolsManager(self.state)
         self.ContourManager = ContourManager(self.state)
         self.CreateAxesManager = CreateAxesManager(self.state)
         self.DisplayManager = DisplayManager(self.state)

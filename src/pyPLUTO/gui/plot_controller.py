@@ -284,7 +284,7 @@ class PlotController:
         vmin = app.datadict.pop("vmin", app.var.min())
         vmax = app.datadict.pop("vmax", app.var.max())
         ctresh = app.datadict.pop("tresh", max(np.abs(vmin), vmax) * 0.01)
-        norm = app.Image.ImageToolsManager.set_cscale(
+        norm = app.Image.ColorToolsManager.set_cscale(
             cscale,
             vmin,
             vmax,

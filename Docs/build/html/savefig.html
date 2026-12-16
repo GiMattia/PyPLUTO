@@ -485,7 +485,8 @@ file.</p>
 </dd>
 <dt><strong>- script_relative: bool, default False</strong></dt><dd><p>If True, the image is saved in the same directory as the script
 calling this method. If False, the image is saved in the current
-working directory.</p>
+working directory. If the script cannot be found, the image is
+saved in the working directory, with a warning.</p>
 </dd>
 <dt><strong>- dpi: int, default 300</strong></dt><dd><p>The resolution of the saved image in dots per inch (DPI).</p>
 </dd>

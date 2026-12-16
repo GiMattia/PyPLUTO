@@ -446,6 +446,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagemixin</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImageMixin</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.imagestate</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImageState</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.utils.inspector</span><span class="w"> </span><span class="kn">import</span> <span class="n">track_kwargs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyPLUTO.utils.ppwarnings</span><span class="w"> </span><span class="kn">import</span> <span class="n">PPWarn</span><span class="p">,</span> <span class="n">PyPLUTOBehaviorWarning</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">LegendManager</span><span class="p">(</span><span class="n">ImageMixin</span><span class="p">):</span>
@@ -645,6 +646,19 @@
 
         <span class="c1"># Finds the legend parameters (position, columns, size, spacing and pad)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">legpos</span><span class="p">[</span><span class="n">nax</span><span class="p">]</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"legpos"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">legpos</span><span class="p">[</span><span class="n">nax</span><span class="p">])</span>
+
+        <span class="c1"># A plot draws no legend without a position, or with nothing labeled</span>
+        <span class="k">if</span> <span class="n">fromplot</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">legpos</span><span class="p">[</span><span class="n">nax</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">return</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_legend_handles_labels</span><span class="p">()[</span><span class="mi">1</span><span class="p">]:</span>
+                <span class="n">warn</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="s2">"legpos is set but nothing on the axis has a label: "</span>
+                    <span class="s2">"no legend is drawn."</span>
+                <span class="p">)</span>
+                <span class="n">PPWarn</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">warn</span><span class="p">,</span> <span class="n">PyPLUTOBehaviorWarning</span><span class="p">)</span>
+                <span class="k">return</span>
+
         <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">legpar</span><span class="p">[</span><span class="n">nax</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
             <span class="s2">"legsize"</span><span class="p">,</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">legpar</span><span class="p">[</span><span class="n">nax</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span>

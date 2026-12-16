@@ -479,14 +479,15 @@
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
 <dt><strong>- ax: axis object, default None</strong></dt><dd><p>The axis where to insert the text box. If None, the last considered
-axis will be used.</p>
+axis will be used. Ignored, with a warning, when xycoords is
+‘figure’.</p>
 </dd>
-<dt><strong>- bbox: str | None, default None</strong></dt><dd><p>The bounding box for the text.</p>
+<dt><strong>- bbox: dict | None, default None</strong></dt><dd><p>The properties of the box drawn around the text, as matplotlib’s
+bbox (e.g. {‘boxstyle’: ‘round’, ‘facecolor’: ‘w’}). None draws
+no box.</p>
 </dd>
 <dt><strong>- bottom: float, default varies</strong></dt><dd><p>The bottom limit of the axis / axes set. For the figure layout it
-is the space from the bottom border to the plot (default 0.1); for
-an inset zoom it is the bottom position of the inset (default 0.6 +
-height).</p>
+is the space from the bottom border to the plot (default 0.1).</p>
 </dd>
 <dt><strong>- c: str, default ‘k’</strong></dt><dd><p>The text color.</p>
 </dd>
@@ -507,8 +508,7 @@ many spaces are considered, the program will remove the excess and
 fill the lacks with [0.1].</p>
 </dd>
 <dt><strong>- left: float, default varies</strong></dt><dd><p>The left limit of the axis / axes set. For the figure layout it is
-the space from the left border to the plot (default 0.125); for an
-inset zoom it is the left position of the inset (default 0.6).</p>
+the space from the left border to the plot (default 0.125).</p>
 </dd>
 <dt><strong>- ncol: int, default 1</strong></dt><dd><p>The number of columns of subplots.</p>
 </dd>
@@ -519,9 +519,7 @@ needed. WARNING: pyPLUTO does not support 3D plotting for now, only
 3D axes. The 3D plot feature will be available in future releases.</p>
 </dd>
 <dt><strong>- right: float, default varies</strong></dt><dd><p>The right limit of the axis / axes set. For the figure layout it is
-the space from the right border to the plot (default 0.9); for an
-inset zoom it is the right position of the inset (default left +
-0.15).</p>
+the space from the right border to the plot (default 0.9).</p>
 </dd>
 <dt><strong>- sharex: bool | int | ‘all’ | ‘row’ | ‘col’ | Axes, default None</strong></dt><dd><p>Shares the x-axis: True or ‘all’ with the first axis (in
 create_axes, the first of those it makes), an index with that
@@ -548,15 +546,13 @@ columns) the option is set by default to False since that option
 would not be available for standard matplotlib functions.</p>
 </dd>
 <dt><strong>- top: float, default varies</strong></dt><dd><p>The top limit of the axis / axes set. For the figure layout it is
-the space from the top border to the plot (default 0.9); for an
-inset zoom it is the top position of the inset (default bottom +
-height).</p>
+the space from the top border to the plot (default 0.9).</p>
 </dd>
 <dt><strong>- veralign: str, default ‘baseline’</strong></dt><dd><p>The vertical alignment. Possible values are ‘baseline’, ‘bottom’,
 ‘center’, ‘center_baseline’, ‘top’.</p>
 </dd>
-<dt><strong>- x: float, default 0.85</strong></dt><dd><p>The horizontal starting position of the text box, in units of figure
-size.</p>
+<dt><strong>- x: float, default 0.85</strong></dt><dd><p>The horizontal starting position of the text box, in the units
+xycoords sets (by default a fraction of the axis).</p>
 </dd>
 <dt><strong>- wratio: [float], default [1.0]</strong></dt><dd><p>Ratio between the columns of the plot. The default is that every
 plot column has the same width.</p>
@@ -565,13 +561,15 @@ plot column has the same width.</p>
 too many spaces are considered, the program will remove the excess
 and fill the lacks with [0.1].</p>
 </dd>
-<dt><strong>- xycoords: {‘fraction’,’points’,’figure’}, default ‘fraction’</strong></dt><dd><p>The coordinate system used. ‘fraction’ sets the position as a
+<dt><strong>- xycoords: {‘fraction’,’data’,’figure’}, default ‘fraction’</strong></dt><dd><p>The coordinate system used. ‘fraction’ sets the position as a
 fraction of the axis (inside the axis lie values between 0 and 1),
-‘points’ sets the position in units of the x/y coordinate system,
-and ‘figure’ sets the position as a fraction of the figure.</p>
+‘data’ sets the position in units of the x/y coordinate system,
+and ‘figure’ sets the position as a fraction of the figure, with
+the text on the figure and no axis involved. ‘points’ is
+deprecated, use ‘data’.</p>
 </dd>
-<dt><strong>- y: float, default 0.85</strong></dt><dd><p>The vertical starting position of the text box, in units of figure
-size.</p>
+<dt><strong>- y: float, default 0.85</strong></dt><dd><p>The vertical starting position of the text box, in the units
+xycoords sets (by default a fraction of the axis).</p>
 </dd>
 </dl>
 </dd>
@@ -609,15 +607,28 @@ size.</p>
 </dd>
 </dl>
 </li>
-<li><p>Example #5: Insert text inside the last axis with a points position</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">I</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"text"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">xycoords</span><span class="o">=</span><span class="s2">"points"</span><span class="p">)</span>
+<li><p>Example #5: Insert text inside the last axis with a data position</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">I</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"text"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">xycoords</span><span class="o">=</span><span class="s2">"data"</span><span class="p">)</span>
 </pre></div>
 </div>
 </li>
 </ul>
 </dd></dl>
 
-<div class="line-block">
+<p class="rubric">Examples in the gallery</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A text is placed by one point, (x, y), and horalign and veralign say which part of the text sits on it. Here the same text is written nine times, each on the point marked by its dot: horalign changes along the columns and veralign along the rows."><img alt="" src="_images/sphx_glr_alignment_thumb.png" />
+<p><a class="reference internal" href="gallery/text/alignment.html"><span class="doc">Alignment</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Alignment</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="By default x and y are fractions of the axis, from 0 to 1 across it; with xycoords=&quot;data&quot; they are in the units of the data. Here the same curve on two panels, the second with a wider xrange: the text in fractions stays in the same corner, the text in data units follows the peak."><img alt="" src="_images/sphx_glr_axis_or_data_thumb.png" />
+<p><a class="reference internal" href="gallery/text/axis_or_data.html"><span class="doc">Fraction of the axis or data units</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Fraction of the axis or data units</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="With xycoords=&quot;figure&quot; the position is a fraction of the whole figure, and the text goes on the figure itself, not on an axis: no ax is needed, and no axis is created or chosen. Here it is one label under two panels with the same horizontal axis."><img alt="" src="_images/sphx_glr_figure_text_thumb.png" />
+<p><a class="reference internal" href="gallery/text/figure_text.html"><span class="doc">A text on the figure</span></a></p>
+  <div class="sphx-glr-thumbnail-title">A text on the figure</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="textsize sets the size of the text, by default the fontsize of the figure, and c its color, by default black. bbox draws a box around it, from a dictionary of matplotlib&#x27;s box properties: on a dark map, a light color or a box keeps the text readable."><img alt="" src="_images/sphx_glr_size_color_box_thumb.png" />
+<p><a class="reference internal" href="gallery/text/size_color_box.html"><span class="doc">Size, color and box</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Size, color and box</div>
+</div></div><div class="line-block">
 <div class="line"><br /></div>
 </div>
 <hr class="docutils" />

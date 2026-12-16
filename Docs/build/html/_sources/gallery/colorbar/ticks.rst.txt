@@ -41,7 +41,7 @@ ten.
  .. code-block:: none
 
 
-    <matplotlib.colorbar.Colorbar object at 0x71cbc47841a0>
+    <matplotlib.colorbar.Colorbar object at 0x75ad7146bb60>
 
 
 
@@ -94,7 +94,7 @@ ten.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.701 seconds)
+   **Total running time of the script:** (0 minutes 0.364 seconds)
 
 
 .. _sphx_glr_download_gallery_colorbar_ticks.py:

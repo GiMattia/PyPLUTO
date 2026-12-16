@@ -4,8 +4,8 @@
 
 | Status | Files |
 |---|---|
-| completed | 1 |
-| reviewed | 34 |
+| completed | 5 |
+| reviewed | 32 |
 | almost | 0 |
 | to review | 35 |
 | to write | 5 |
@@ -60,12 +60,13 @@ test, or a test would compare the code with itself.
 | `gui/state_accessors.py` | `gui/test_state_accessors.py` | 100% | to review |
 | `image.py` | `test_image.py` | 100% | reviewed |
 | `imagefuncs/colorbar.py` | `imagefuncs/test_colorbar.py` | 100% | completed |
+| `imagefuncs/colortools.py` | `imagefuncs/test_colortools.py` | 100% | completed |
 | `imagefuncs/contour.py` | `imagefuncs/test_contour.py` | 100% | reviewed |
 | `imagefuncs/create_axes.py` | `imagefuncs/test_create_axes.py` | 100% | reviewed |
 | `imagefuncs/display.py` | `imagefuncs/test_display.py` | 100% | reviewed |
 | `imagefuncs/figure.py` | `imagefuncs/test_figure.py` | 100% | reviewed |
 | `imagefuncs/gridplot.py` | `imagefuncs/test_gridplot.py` | 100% | reviewed |
-| `imagefuncs/imagetools.py` | `imagefuncs/test_imagetools.py` | 100% | reviewed |
+| `imagefuncs/imagetools.py` | `imagefuncs/test_imagetools.py` | 100% | completed |
 | `imagefuncs/interactive.py` | `imagefuncs/test_interactive.py` | 75% | to review |
 | `imagefuncs/legend.py` | `imagefuncs/test_legend.py` | 100% | reviewed |
 | `imagefuncs/plot.py` | `imagefuncs/test_plot.py` | 100% | reviewed |
@@ -142,6 +143,19 @@ Two constraints hold throughout: Python 3.11 stays supported, so there is no
    something much bigger and better, so it waits for a redesign rather
    than a review; `volume` and `volengine` are to be read together first
    and then decided on -- they are among the first parts planned in Rust.
+   Then each reviewed image file is completed (see *Completing a file*),
+   in this order (decided 2026-12-14): `colorbar`, `zoom`, `zoomtools`,
+   `imagetools` and `colortools` (split from `imagetools` in its pass) are
+   done; next `range` → `figure` → `create_axes` →
+   `ticks` (reviewed and completed in one pass) → `set_axis` → `legend` →
+   `plot` → `scatter` → `display` → `contour` → `streamplot`, and last the
+   family files `imagestate` → `imagemixin` → `imagekwargs` → `image.py`,
+   which every manager's pass touches. The parked files wait. Carried into
+   the passes, as recorded below: the `tresh` fix in `display` (reaching
+   `zoomtools`), the `cscale` and `tresh` entries, the inset clause of
+   `left`/`right`/`top`/`bottom` (its row also names `colorbar`, already
+   completed), the explicit keywords for the internal methods, and the
+   `__setattr__` docstring in `image.py`. `loadfuncs/` follows.
 2. **`loadfuncs/`** — in the order of the load pipeline, where most open
    bugs are. `initload` → `findformat` → `findfiles` → `descriptor` →
    `readdefplini` → `codeselection` → `loadvars` → `offsetdata` →
@@ -592,7 +606,7 @@ from scratch each time.
 | `_test_examples.py:313` | The `mkdtemp` folder that keeps differing images is never removed, so each `--check` with differences leaves a directory behind in `/tmp`. |
 | `imagefuncs/display.py:345`, `imagefuncs/zoomtools.py` (`rescale`) | **Without `tresh`, twoslope and power get 1% of the largest limit.** Right for symlog, but as the center of twoslope it is 0.01 instead of 0 on a field from -1 to 1, and as the exponent of power 0.025, which paints nearly the whole field in the top color. Decided: twoslope centered at 0, power with exponent 1 and a warning; zoom's `rescale` falls back the same way and follows the fix. Strict xfail `test_without_tresh_a_scale_takes_its_neutral_parameter`, on the values only. |
 | `imagefuncs/display.py`, `contour.py`, `scatter.py`, `streamplot.py` | The `cscale` entries list 4 of the 6 scales, without `power` and `asinh`, and `tresh` names only twoslope and symlog. Fixed in each file's own pass (user, 2026-11-20). |
-| `imagefuncs/create_axes.py`, `plot.py`, `display.py`, `contour.py`, `scatter.py`, `streamplot.py`, `colorbar.py`, `legend.py`, `set_axis.py`, `imagetools.py` (twice) | The `left`, `right`, `top` and `bottom` entries also describe the inset of a zoom, which these methods never place, `bottom` with a default of "0.6 + height". The clause is removed in each file's own pass (user, 2026-11-23). |
+| `imagefuncs/create_axes.py`, `plot.py`, `display.py`, `contour.py`, `scatter.py`, `streamplot.py`, `colorbar.py`, `legend.py`, `set_axis.py` | The `left`, `right`, `top` and `bottom` entries also describe the inset of a zoom, which these methods never place, `bottom` with a default of "0.6 + height". The clause is removed in each file's own pass (user, 2026-11-23). |
 
 ## Potential improvements
 
@@ -626,7 +640,7 @@ afternoon, and none is urgent.
 | `utils/inspector.py` | Every decorated function is read and parsed at import time (`inspect.getsource` + `ast.parse`, cached by text). Measure `import pyPLUTO`; if the scan is a visible share, do it lazily on first call. Moot once `kwarden` lands. |
 | `utils/resolver.py` | On Windows `mmap.madvise` does not exist, so `_dontneed` is a silent no-op and mapped pages are never released. Not fixable from Python; worth a line in the docs so the memory growth is not reported as a bug. |
 | `gui/plot_controller.py:281` | The GUI offers matplotlib colormaps only, by design: it applies them with `artist.set_cmap` rather than through `find_cmap`. An "external cmap" option would let a GUI user reach the colormap packages as well, and would then route through `find_cmap` for the lookup and the warning. |
-| `imagefuncs/imagetools.py` | cmasher and cmocean are left out of `CMAP_PROVIDERS` because importing them raises matplotlib deprecation warnings (114 and 88, from passing `N` to `ListedColormap`, removed in matplotlib 3.13). Both register their colormaps with matplotlib, so the procedure today is `import cmasher as cmr` in the script and then `cmap="cmr.rainforest"`, which resolves with no import from us. Put them back in `CMAP_PROVIDERS` and in the `cmaps` extra once upstream stops passing `N`; an issue on each is worth opening. |
+| `imagefuncs/colortools.py` | cmasher and cmocean are left out of `CMAP_PROVIDERS` because importing them raises matplotlib deprecation warnings (114 and 88, from passing `N` to `ListedColormap`, removed in matplotlib 3.13). Both register their colormaps with matplotlib, so the procedure today is `import cmasher as cmr` in the script and then `cmap="cmr.rainforest"`, which resolves with no import from us. Put them back in `CMAP_PROVIDERS` and in the `cmaps` extra once upstream stops passing `N`; an issue on each is worth opening. |
 | `imagefuncs/imagetools.py`, `interactive.py`, `utils/pytools.py` | The `script_relative` path logic (`Path(name)`, `is_absolute`, `inspect.stack()[n].filename`) is written three times, each with its own frame index, so each works only at one call depth. One helper would do. |
 | `imagefuncs/imagetools.py:40` | Every `ImageToolsManager` builds a `CreateAxesManager`, and thirteen managers build an `ImageToolsManager`, so one `Image` holds fourteen of them. Harmless, since they share the state, but pure duplication. |
 | `_test_examples.py` | Fourteen subprocesses run one after another (73 s). Each is fully isolated in its own `tmp_path`, so `pytest-xdist` would run them in parallel with no change to the file. |
@@ -638,6 +652,7 @@ afternoon, and none is urgent.
 
 | Where | What |
 |---|---|
+| `imagefuncs/imagetools.py` | **An axis of the figure that the image did not make failed with a bare `ValueError`.** Found in the completing pass (2026-12-15). A colorbar's axis passes the figure check, then `self.state.ax.index(ax)` raised `list.index(x): x not in list`; it is now a `PyPLUTOAxisError`. In the same pass: `savefig(script_relative=True)` took the script as a fixed two frames up, right only through `Image.savefig`, and now walks to the first frame outside the package, warning when there is none; the `x`/`y` entries of `text` said "in units of figure size" whatever `xycoords` said, and its `bbox` entry said a string where matplotlib takes a dictionary. |
 | `imagestate.py`, `imagemixin.py`, `utils/pperrors.py`, `imagefuncs/figure.py` and the image managers | **`Image.fig` could be missing or replaced.** `fig` defaulted to `None`, so the managers guarded against a figure that `Image` always creates, and `I.fig = ...` swapped the figure, leaving the axes on the old one. Now `fig` has no default, like `lastax` (decided 2026-11-01): `create_figure` sets it, and the eleven guards against a missing figure are removed with their tests. `IMMUTABLE` in `imagestate.py` lists the fields set once, each with what to do instead, and `ImageState.__setattr__` refuses to replace them with a `PyPLUTOAttributeError`; this covers `I.fig = ...` too, since the Image forwards every assignment to its state (decided 2026-11-02). Guarded by `test_unset_until_created`, `test_the_figure_is_set_once` and `test_the_figure_cannot_be_replaced`. |
 | `imagefuncs/colorbar.py`, `imagekwargs.py`, the docstrings of `contour`, `display`, `scatter`, `streamplot`, `zoom`, `interactive` | **The colorbar did not know where it stood.** Found in the completing pass (2026-10-31). An unknown `cpos` was drawn anyway, on matplotlib's default side; `cax` could be the axis described, drawing the bar over its own map; the gap was measured from the frame, so on the left and on top the bar covered the tick labels, the axis title and the panel title; on the left and on top the ticks and label faced the axis, since matplotlib puts them on the right or at the bottom; a second bar on an axis was cut from a divider of its own, placed without knowing of the first, and landed on the tick labels; contour lines always got the continuous bar, with no way to matplotlib's own. Now `cpos` is checked first and a wrong one raises a `PyPLUTOOptionError`; `cax` equal to the axis described raises a `PyPLUTOAxisError`; `side_space` measures what the axis draws on that side (the facing axis, and on top the title) and the gap `cpad` starts there, in inches; `location=cpos` puts the ticks and label on the outer side, also in a given `cax`; the divider of an axis that has a bar is found again in its locator, so the next bar is cut from it and the map shrinks for both; `fillmap` (default `True`, decided 2026-10-31) gives contour lines the continuous bar, and `False` matplotlib's own. `find_ax` is public. The `extend` and `extendrect` entries said the opposite of what they do in every docstring repeating them. ruff's branch count on `colorbar` (13 > 12) is accepted until `_check` is removed. Guarded by `test_the_default_side_is_the_documented_one`, `test_colorbar_positions`, `test_the_bar_covers_nothing_the_axis_draws`, `test_the_gap_is_in_inches`, `test_no_space_where_nothing_is_drawn`, `test_the_title_takes_space_on_top`, `test_two_bars_on_one_map`, `test_a_side_that_does_not_exist`, `test_a_given_axis_takes_the_side_of_its_ticks`, `test_the_axis_described_is_not_a_place_for_the_bar` and `test_fillmap_off_gives_the_bar_of_the_lines`. |
 | `imagefuncs/zoom.py` | **After a zoom, the next call without `ax` went into the inset.** `zoom` sets up and fills the inset through `set_axis` and `zoomcopy`, whose managers recorded it as the last considered axis, so `zoom(...)` followed by `colorbar()` put the bar beside the inset. An inset is a detail of its panel (decided 2026-10-31): the panel stays the last considered axis. Guarded by `test_the_parent_stays_the_last_considered_axis`. |

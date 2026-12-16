@@ -10,6 +10,7 @@ from matplotlib.collections import QuadMesh
 from numpy.typing import ArrayLike
 
 from pyPLUTO.imagefuncs.colorbar import ColorbarManager
+from pyPLUTO.imagefuncs.colortools import ColorToolsManager
 from pyPLUTO.imagefuncs.imagetools import ImageToolsManager
 from pyPLUTO.imagefuncs.range import RangeManager
 from pyPLUTO.imagefuncs.set_axis import AxisManager
@@ -31,6 +32,7 @@ class DisplayManager(ImageMixin):
         """Initialize the DisplayManager with the given state."""
         self.state = state
         self.ColorbarManager = ColorbarManager(state)
+        self.ColorToolsManager = ColorToolsManager(state)
         self.ImageToolsManager = ImageToolsManager(state)
         self.RangeManager = RangeManager(state)
         self.AxisManager = AxisManager(state)
@@ -346,13 +348,13 @@ class DisplayManager(ImageMixin):
         self.vlims[nax] = [vmin, vmax, tresh]
 
         # Set the colorbar scale (put in function)
-        norm = self.ImageToolsManager.set_cscale(cscale, vmin, vmax, tresh)
+        norm = self.ColorToolsManager.set_cscale(cscale, vmin, vmax, tresh)
 
         # Select shading
         shade = kwargs.get("shading", "auto")
         alpha = kwargs.get("alpha", self.state.axalpha[nax])
 
-        cmap = self.ImageToolsManager.find_cmap(kwargs.get("cmap", "plasma"))
+        cmap = self.ColorToolsManager.find_cmap(kwargs.get("cmap", "plasma"))
 
         # Display the image
         pcm = ax.pcolormesh(

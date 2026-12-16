@@ -39,7 +39,7 @@ with it by ``display(cpos=...)``: the two give the same bar.
  .. code-block:: none
 
 
-    <matplotlib.collections.QuadMesh object at 0x71cbc49e39d0>
+    <matplotlib.collections.QuadMesh object at 0x75ad717334d0>
 
 
 
@@ -84,7 +84,7 @@ with it by ``display(cpos=...)``: the two give the same bar.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.417 seconds)
+   **Total running time of the script:** (0 minutes 0.207 seconds)
 
 
 .. _sphx_glr_download_gallery_colorbar_one_colorbar.py:

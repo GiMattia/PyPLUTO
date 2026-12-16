@@ -94,7 +94,7 @@ class TextKwargs(CreateAxesKwargs, total=False):
     horalign: str
     textsize: float
     veralign: str
-    xycoords: Literal["fraction", "points", "figure"]
+    xycoords: Literal["fraction", "data", "figure", "points"]
 
 
 class SetScalesKwargs(TypedDict, total=False):

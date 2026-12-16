@@ -402,6 +402,13 @@
 <li class="toctree-l3"><a class="reference internal" href="../gallery/colorbar/zoom.html">The colorbar of a zoom</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/text/index.html">Texts</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/text/alignment.html">Alignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/text/axis_or_data.html">Fraction of the axis or data units</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/text/figure_text.html">A text on the figure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/text/size_color_box.html">Size, color and box</a></li>
+</ul>
+</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/zoom/index.html">Zooms</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../gallery/zoom/a_curve.html">Zoom into a curve</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../gallery/zoom/another_quantity.html">Another quantity in the inset</a></li>
@@ -519,10 +526,9 @@ The create_axes method is used here to make easier to associate the
 zooms with the main plot. The display method is used to plot the density
 (converted to g/cm³) in the main plot, while the zoom method is used to
 create the two zooms.  The image is then saved and shown on screen.</p>
-<p>Note that the second zoom requires the keyword ax to be passed to the
-zoom method, in order to associate the zoom with main plot. The zoom
-method is called twice, once for each zoom region. If no keyword ax was
-passed, the second zoom would be associated as a zoom of the first zoom.
+<p>The zoom method is called twice, once for each zoom region, and both
+zoom into the main plot: the axis zoomed into stays the last considered
+one, so the keyword ax of the second zoom only makes that explicit.
 The second zoom is also plotted with a different variable with respect
 to the main plot, to show the flexibility of the zoom method in plotting
 different quantities in the same region.</p>

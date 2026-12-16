@@ -12,6 +12,7 @@ from matplotlib.path import Path
 from matplotlib.typing import MarkerType
 
 from pyPLUTO.imagefuncs.colorbar import ColorbarManager
+from pyPLUTO.imagefuncs.colortools import ColorToolsManager
 from pyPLUTO.imagefuncs.imagetools import ImageToolsManager
 from pyPLUTO.imagefuncs.legend import LegendManager
 from pyPLUTO.imagefuncs.range import RangeManager
@@ -39,6 +40,7 @@ class ScatterManager(ImageMixin):
 
         self.AxisManager = AxisManager(state)
         self.ColorbarManager = ColorbarManager(state)
+        self.ColorToolsManager = ColorToolsManager(state)
         self.ImageToolsManager = ImageToolsManager(state)
         self.LegendManager = LegendManager(state)
         self.RangeManager = RangeManager(state)
@@ -351,8 +353,8 @@ class ScatterManager(ImageMixin):
 
         # Set the colorbar scale
         if cdata is not None:
-            norm = self.ImageToolsManager.set_cscale(cscale, vmin, vmax, tresh)
-            cmap = self.ImageToolsManager.find_cmap(kwargs.get("cmap"))
+            norm = self.ColorToolsManager.set_cscale(cscale, vmin, vmax, tresh)
+            cmap = self.ColorToolsManager.find_cmap(kwargs.get("cmap"))
         else:
             norm = None
             cmap = None

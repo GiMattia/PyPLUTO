@@ -202,6 +202,98 @@ it goes, what it describes, and how its ticks are chosen.
 
     </div>
 
+Texts
+-----
+
+A text written on an axis or on the figure: in which units it is placed,
+how it is aligned, and how it looks.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A text is placed by one point, (x, y), and horalign and veralign say which part of the text sits on it. Here the same text is written nine times, each on the point marked by its dot: horalign changes along the columns and veralign along the rows.">
+
+.. only:: html
+
+  .. image:: /gallery/text/images/thumb/sphx_glr_alignment_thumb.png
+    :alt:
+
+  :doc:`/gallery/text/alignment`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Alignment</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="By default x and y are fractions of the axis, from 0 to 1 across it; with xycoords=&quot;data&quot; they are in the units of the data. Here the same curve on two panels, the second with a wider xrange: the text in fractions stays in the same corner, the text in data units follows the peak.">
+
+.. only:: html
+
+  .. image:: /gallery/text/images/thumb/sphx_glr_axis_or_data_thumb.png
+    :alt:
+
+  :doc:`/gallery/text/axis_or_data`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fraction of the axis or data units</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="With xycoords=&quot;figure&quot; the position is a fraction of the whole figure, and the text goes on the figure itself, not on an axis: no ax is needed, and no axis is created or chosen. Here it is one label under two panels with the same horizontal axis.">
+
+.. only:: html
+
+  .. image:: /gallery/text/images/thumb/sphx_glr_figure_text_thumb.png
+    :alt:
+
+  :doc:`/gallery/text/figure_text`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A text on the figure</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="textsize sets the size of the text, by default the fontsize of the figure, and c its color, by default black. bbox draws a box around it, from a dictionary of matplotlib&#x27;s box properties: on a dark map, a light color or a box keeps the text readable.">
+
+.. only:: html
+
+  .. image:: /gallery/text/images/thumb/sphx_glr_size_color_box_thumb.png
+    :alt:
+
+  :doc:`/gallery/text/size_color_box`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Size, color and box</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
 Zooms
 -----
 
@@ -352,6 +444,7 @@ copies, and how its map is restyled or replaced.
 
 
    /gallery/colorbar/index.rst
+   /gallery/text/index.rst
    /gallery/zoom/index.rst
 
 

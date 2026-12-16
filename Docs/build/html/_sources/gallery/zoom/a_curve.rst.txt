@@ -91,7 +91,7 @@ ticks unless asked for, as in the second panel.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.421 seconds)
+   **Total running time of the script:** (0 minutes 0.207 seconds)
 
 
 .. _sphx_glr_download_gallery_zoom_a_curve.py:

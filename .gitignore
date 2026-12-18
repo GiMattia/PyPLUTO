@@ -1,6 +1,8 @@
 
 dist/
 Docs/Figures/__pycache__/
+Docs/build/
+Docs/_build/
 Docs/source/gallery/
 Docs/source/pluto_tests/
 Docs/source/gen_modules/

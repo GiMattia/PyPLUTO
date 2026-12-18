@@ -48,6 +48,8 @@ sphinx_gallery_conf = {
     "remove_config_comments": True,
     # The images depend on pyPLUTO too, so unchanged scripts run again
     "run_stale_examples": True,
+    # Run the scripts on the cores Sphinx is given with -j
+    "parallel": True,
 }
 
 # The gallery index repeats the heading of each topic page by design, and

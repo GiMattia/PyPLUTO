@@ -542,14 +542,44 @@ one file at a time (decided 2026-10-31):
    that repeat its keywords, its page in the docs. Each fix says which
    other files it reaches.
 3. **Fixes** — one file at a time, each guarded by a test.
-4. **Gallery** — scripts in `Gallery/<topic>/`, written from the same
-   template, their references made with `python Tests/test_gallery.py
-   --update`, and a box of examples on the page of each method they call.
+4. **Gallery** — scripts in `Gallery/<topic>/`, following the *Gallery
+   conventions* below, their references made with `python
+   Tests/test_gallery.py --update`, and a box of examples on the page of
+   each method they call.
 5. **Tests** — the user reads the test file; coverage stays at 100%, and a
    copy of the test file is clean under pyright and ty.
 6. **Gallery pages** — the user checks the built pages.
 7. **Closing** — `_test_examples.py --check`, the full suite, the CHANGELOG
    and this recap, in the same commit as the work.
+
+### Gallery conventions
+
+Decided 2026-12-18, so that each pass fills in the pattern instead of
+designing it again.
+
+- **Which methods** — the public ones only, those `pp.Image` exposes:
+  internal helpers (`assign_ax`, `hide_text`, the color tools) get no
+  script. Neither does a method whose result is not a figure, such as
+  `savefig`: the scripts save nothing, and a saved file shows nothing on
+  the page.
+- **How many** — 3 to 5 scripts per method, one per group of keywords
+  (placement, units, look), never one per keyword.
+- **The topic** — one folder per method, `Gallery/<topic>/`, with a
+  `GALLERY_HEADER.rst`: a heading and one sentence on what the scripts
+  cover. The heading is plural (Colorbars, Zooms, Texts), so the label
+  Sphinx makes from it never equals the label of a method page.
+- **The script** — a docstring with a title underlined by `=` and two or
+  three sentences on what the figure shows; `import pyPLUTO`, with
+  `import numpy as np` above it when needed; one block of synthetic data,
+  with a comment saying what it is; `Image = pyPLUTO.Image(...)`, with a
+  `figsize` when the default does not fit; a one-line comment over each
+  block that draws. Nothing is saved, and the script runs without
+  warnings.
+- **Checking** — each figure is rendered and looked at before its script
+  is written; `python Tests/test_gallery.py --check` lists only the new
+  figures before `--update` writes their references.
+- **The method page** — the rubric "Examples in the gallery" and
+  `.. minigallery:: pyPLUTO.Image.<method>` under its `automethod`.
 
 ## Deferred structural improvements
 

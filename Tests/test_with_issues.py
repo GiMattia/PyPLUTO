@@ -26,6 +26,7 @@ import numpy as np
 import pytest
 from helper_image import DELEGATION, DOCUMENTED_KWARGS
 from helper_image import KWARGS as IMAGE_KWARGS
+from numpy.typing import NDArray
 
 import pyPLUTO as pp
 import pyPLUTO.image as image_mod
@@ -294,6 +295,28 @@ def test_every_declared_keyword_is_documented(method: str, table: str) -> None:
     figure_level = set(typing.get_type_hints(image_kwargs.FigureKwargs))
 
     assert not declared - documented - figure_level
+
+
+@pytest.mark.xfail(strict=True, reason="the tick keywords declare no array")
+@pytest.mark.parametrize(
+    ("table", "keyword"),
+    [
+        pytest.param("AxisKwargs", "xticks", id="xticks"),
+        pytest.param("AxisKwargs", "yticks", id="yticks"),
+        pytest.param("BarKwargs", "cticks", id="cticks"),
+    ],
+)
+def test_the_tick_keywords_take_an_array(table: str, keyword: str) -> None:
+    """Check a tick keyword declares an array among its types.
+
+    The ticks are set through matplotlib, which takes an array, and
+    `test_ticks_and_labels_from_an_array` passes one to `cticks`; the
+    declared type is a list only, so the checkers reject the call. A failure
+    means the keyword still declares no array.
+    """
+    hint = typing.get_type_hints(getattr(image_kwargs, table))[keyword]
+
+    assert NDArray[typing.Any] in typing.get_args(hint)
 
 
 # ---- imagefuncs/imagetools.py, range.py ----

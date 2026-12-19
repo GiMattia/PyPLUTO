@@ -40,8 +40,8 @@ To keep PyPLUTO maintainable, autonomous agents must not contribute without huma
 
 ## Local Setup
 
-> **First time?** You only need `git` and `uv`: uv installs Python and
-> everything else for you.
+> **First time?** You only need `git`, `uv` and a GitHub account: uv installs
+> Python and everything else for you.
 >
 > 1. Install uv (other methods, Windows included, are on the
 >    [uv installation page](https://docs.astral.sh/uv/getting-started/installation/)):
@@ -52,12 +52,30 @@ To keep PyPLUTO maintainable, autonomous agents must not contribute without huma
 >    wget -qO- https://astral.sh/uv/install.sh | sh
 >    ```
 >
-> 2. Fork PyPLUTO on GitHub, then clone your fork and set it up:
+> 2. Fork the repository: on https://github.com/GiMattia/PyPLUTO, click the
+>    **Fork** button in the top right corner of the page.
+>
+> 3. Clone your fork: on your fork's page, click the green **Code** button,
+>    copy the URL and run:
 >
 >    ```bash
->    git clone https://github.com/<your-username>/PyPLUTO.git
+>    git clone <url you just copied>
 >    cd PyPLUTO
+>    ```
+>
+> 4. Add the main repository as `upstream`, to get its new changes later:
+>
+>    ```bash
+>    git remote add upstream https://github.com/GiMattia/PyPLUTO.git
+>    git fetch upstream
+>    ```
+>
+> 5. Set up the environment:
+>
+>    ```bash
 >    ./dev-sync.sh
+>    # or, without bash (Windows PowerShell or cmd):
+>    uv sync --all-extras --all-groups
 >    ```
 >
 > pixi is optional: you never need it to contribute.
@@ -93,20 +111,20 @@ pixi run -e local-dev pytest -v ./Tests
 Install hooks:
 
 ```bash
-pre-commit install
-pre-commit install --hook-type pre-push
+uv run pre-commit install
+uv run pre-commit install --hook-type pre-push
 ```
 
 Run all standard checks locally:
 
 ```bash
-pre-commit run --all-files
+uv run pre-commit run --all-files
 ```
 
 Run manual-stage checks before opening a PR:
 
 ```bash
-pre-commit run --all-files --hook-stage manual
+uv run pre-commit run --all-files --hook-stage manual
 ```
 
 Current checks include:
@@ -124,7 +142,7 @@ PyPLUTO uses **[pyright](https://github.com/microsoft/pyright)** as its standard
 type checker. Run it locally with the `dev` dependency group installed:
 
 ```bash
-pyright
+uv run pyright
 ```
 
 The configuration lives in the `[tool.pyright]` section of `pyproject.toml`, so
@@ -154,13 +172,14 @@ checking via a file-level `# type: ignore` until they are reworked.
 Run the full suite:
 
 ```bash
-pytest -v ./Tests
+uv run pytest -v ./Tests
 ```
 
 Run with coverage:
 
 ```bash
-pytest --cov=pyPLUTO --cov-report=term-missing Tests/
+uv run coverage run -m pytest Tests/
+uv run coverage report -m
 ```
 
 ## Documentation
@@ -173,13 +192,26 @@ make -C Docs html
 
 ## Workflow for Pull Requests
 
-1. Create a branch from `master`.
+1. Create a branch from the latest `master`:
+
+   ```bash
+   git fetch upstream
+   git switch -c <your-branch> upstream/master
+   ```
+
 2. Keep changes focused and small when possible.
 3. Add or update tests for behavioral changes.
 4. Run:
-   - `pre-commit run --all-files`
-   - `pre-commit run --all-files --hook-stage manual`
-5. Push and open a pull request with:
+   - `uv run pre-commit run --all-files`
+   - `uv run pre-commit run --all-files --hook-stage manual`
+5. Push your branch to your fork:
+
+   ```bash
+   git push -u origin <your-branch>
+   ```
+
+6. Open the pull request: on your fork's page, click the **Compare & pull
+   request** button GitHub shows after the push, and write in it:
    - a clear summary of changes
    - why the change is needed
    - notes on tests performed

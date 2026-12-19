@@ -1,6 +1,6 @@
 # Tests recap
 
-19 known bugs as expected failures · in-scope coverage **84.9%** (88.6% without the parked files) · target 100%
+16 known bugs as expected failures · in-scope coverage **84.9%** (88.6% without the parked files) · target 100%
 
 | Status | Files |
 |---|---|
@@ -154,8 +154,9 @@ Two constraints hold throughout: Python 3.11 stays supported, so there is no
    the passes, as recorded below: the `tresh` fix in `display` (reaching
    `zoomtools`), the `cscale` and `tresh` entries, the inset clause of
    `left`/`right`/`top`/`bottom` (its row also names `colorbar`, already
-   completed), the explicit keywords for the internal methods, and the
-   `__setattr__` docstring in `image.py`. `loadfuncs/` follows.
+   completed), the explicit keywords for the internal methods, the array
+   type of the tick keywords (in `ticks`), and the `__setattr__` docstring
+   in `image.py`. `loadfuncs/` follows.
 2. **`loadfuncs/`** — in the order of the load pipeline, where most open
    bugs are. `initload` → `findformat` → `findfiles` → `descriptor` →
    `readdefplini` → `codeselection` → `loadvars` → `offsetdata` →
@@ -637,6 +638,7 @@ from scratch each time.
 | `imagefuncs/display.py:345`, `imagefuncs/zoomtools.py` (`rescale`) | **Without `tresh`, twoslope and power get 1% of the largest limit.** Right for symlog, but as the center of twoslope it is 0.01 instead of 0 on a field from -1 to 1, and as the exponent of power 0.025, which paints nearly the whole field in the top color. Decided: twoslope centered at 0, power with exponent 1 and a warning; zoom's `rescale` falls back the same way and follows the fix. Strict xfail `test_without_tresh_a_scale_takes_its_neutral_parameter`, on the values only. |
 | `imagefuncs/display.py`, `contour.py`, `scatter.py`, `streamplot.py` | The `cscale` entries list 4 of the 6 scales, without `power` and `asinh`, and `tresh` names only twoslope and symlog. Fixed in each file's own pass (user, 2026-11-20). |
 | `imagefuncs/create_axes.py`, `plot.py`, `display.py`, `contour.py`, `scatter.py`, `streamplot.py`, `colorbar.py`, `legend.py`, `set_axis.py` | The `left`, `right`, `top` and `bottom` entries also describe the inset of a zoom, which these methods never place, `bottom` with a default of "0.6 + height". The clause is removed in each file's own pass (user, 2026-11-23). |
+| `imagekwargs.py` (`AxisKwargs`, `BarKwargs`), `imagefuncs/ticks.py`, `imagestate.py:22` | **The tick keywords take an array, but their type does not.** `xticks`, `yticks` and `cticks` are declared `list[float] \| bool \| None`, and so are `tc` in `set_ticks`, `check_labels` and `apply_ticks` and the `Ticks` alias; matplotlib takes an array, and `test_ticks_and_labels_from_an_array` passes one to `cticks` under ignore comments. Fixed in the ticks pass for the three keywords, as `list[float] \| NDArray[Any] \| bool \| None`, removing those comments (user, 2026-12-18). Strict xfail `test_the_tick_keywords_take_an_array`. |
 
 ## Potential improvements
 

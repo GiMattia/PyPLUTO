@@ -14,7 +14,7 @@ import inspect
 import sys
 import warnings
 from pathlib import Path
-from typing import Any, Literal
+from typing import Literal
 
 import numpy as np
 import pytest
@@ -492,12 +492,11 @@ def test_an_unknown_coordinate_system_creates_no_axis() -> None:
     the axis used to be created before the check, and stayed behind.
     """
     image = quiet_image()
-    wrong: Any = "figure fraction"
 
     with pytest.raises(
         PyPLUTOOptionError, match="use 'fraction', 'data' or 'figure'"
     ):
-        image.text(text="hi", x=0.5, y=0.5, xycoords=wrong)
+        image.text(text="hi", x=0.5, y=0.5, xycoords="figure fraction")  # pyright: ignore[reportArgumentType] # ty: ignore[invalid-argument-type]
 
     assert image.ax == []
 

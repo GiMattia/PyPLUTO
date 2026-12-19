@@ -23,7 +23,6 @@ the canvas before reading any box.
 import inspect
 import warnings
 from collections.abc import Callable
-from typing import Any
 
 import numpy as np
 import numpy.testing as npt
@@ -530,12 +529,11 @@ def test_ticks_and_labels_from_an_array() -> None:
     """Fix the ticks with an array and label them.
 
     The labels used to be applied through `cticks or ...`, which an array
-    refuses: its truth value is ambiguous. An array is not among the
-    declared types of cticks, hence `Any`.
+    refuses: its truth value is ambiguous. An array is not yet among the
+    declared types of cticks (an open bug), hence the ignore comments.
     """
     image = bowl_image()
-    ticks: Any = np.array([0.5, 1.0])
-    cbar = image.colorbar(cticks=ticks, ctickslabels=["a", "b"])
+    cbar = image.colorbar(cticks=np.array([0.5, 1.0]), ctickslabels=["a", "b"])  # pyright: ignore[reportArgumentType]  # ty: ignore[invalid-argument-type]
     box(cbar.ax)
 
     npt.assert_allclose(cbar.ax.get_yticks(), [0.5, 1.0])
@@ -667,13 +665,12 @@ def test_the_title_takes_space_on_top() -> None:
 def test_check_must_be_a_flag() -> None:
     """Pass a non-boolean `_check` and check it is refused.
 
-    The value is deliberately of the wrong type, hence `Any`.
+    The value is deliberately of the wrong type, hence the ignore comments.
     """
     image = bowl_image()
-    wrong: Any = "yes"
 
     with pytest.raises(PyPLUTOInternalError, match="_check must be a boolean"):
-        image.colorbar(_check=wrong)
+        image.colorbar(_check="yes")  # pyright: ignore[reportArgumentType]  # ty: ignore[invalid-argument-type]
 
 
 LONG_LABEL = "a very long colorbar label indeed " * 2

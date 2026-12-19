@@ -85,7 +85,6 @@ dev = [
 typefuture = [
     "pyrefly>=1.5.0.1",
     "ty>=1.5.0",
-    "zuban>=0.11.2",
 ]
 
 notebook = [
@@ -120,8 +119,8 @@ name = "pyPLUTO"
 
 [project.urls]
 Homepage = "https://github.com/GiMattia/PyPLUTO"
-Changelog = "https://github.com/GiMattia/PyPLUTO/blob/main/CHANGELOG.md"
-Examples = "https://github.com/GiMattia/PyPLUTO/tree/main/Examples"
+Changelog = "https://github.com/GiMattia/PyPLUTO/blob/master/CHANGELOG.md"
+Examples = "https://github.com/GiMattia/PyPLUTO/tree/master/Examples"
 
 [tool.coverage.run]
 source = ["src"]
